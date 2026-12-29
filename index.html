@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -91,6 +91,14 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    *::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
     }
 
     html, body {
@@ -101,6 +109,18 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
       -webkit-font-smoothing: antialiased;
       min-height: 100%;
+      touch-action: pan-y;
+      overflow-x: hidden;
+      overscroll-behavior-x: none;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    input, select, textarea {
+      font-size: 16px;
+    }
+
+    button, .chip, .seg-btn, .calc-key, .cal-cell, .nav-btn, .icon-btn, .month-btn, .mini-btn, .btn-sm {
+      touch-action: manipulation;
     }
 
     body {
@@ -256,7 +276,7 @@
       border: 1px solid transparent;
       background: transparent;
       color: var(--text);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 650;
       font-family: inherit;
       padding: 4px 6px;
@@ -538,7 +558,7 @@
       border: 1px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 15px;
+      font-size: 16px;
       font-family: inherit;
       height: 42px;
       line-height: 42px;
@@ -556,7 +576,7 @@
       line-height: 42px;
       padding: 0 12px;
       box-sizing: border-box;
-      font-size: 15px;
+      font-size: 16px;
       border-radius: 10px;
       -webkit-appearance: none;
       appearance: none;
@@ -1286,7 +1306,425 @@
       max-width: calc(100vw - 32px);
       overflow: hidden;
       text-overflow: ellipsis;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
     }
+
+    .toast-undo {
+      appearance: none;
+      border: 1px solid currentColor;
+      background: transparent;
+      color: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* v1.1.0 Styles */
+    .ledger-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      max-width: 110px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .eye-btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .eye-btn:active { background: var(--surface-subtle); }
+    .eye-btn svg { width: 18px; height: 18px; }
+
+    .currency-select {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 3px 6px;
+      font-family: inherit;
+      flex-shrink: 0;
+      height: 32px;
+    }
+
+    .fx-preview {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin: -6px 2px 9px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .fx-preview[hidden] { display: none; }
+
+    /* Recap Frosted Glass Stacked Deck Overlay */
+    .recap-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 140;
+      background: #0d0f14;
+      color: #f9fafb;
+      display: flex;
+      flex-direction: column;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(20px, env(safe-area-inset-bottom));
+      overflow-y: auto;
+    }
+
+    .recap-overlay[hidden] { display: none; }
+
+    .recap-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+
+    .recap-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .recap-period-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 14px;
+      font-size: 15px;
+      font-weight: 650;
+      flex-shrink: 0;
+    }
+
+    .recap-stage {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 36vh;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .recap-deck {
+      position: relative;
+      width: 100%;
+      height: 36vh;
+      min-height: 250px;
+      max-height: 340px;
+      touch-action: pan-y;
+    }
+
+    .recap-deck.expanded {
+      height: auto;
+      max-height: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-bottom: 24px;
+    }
+
+    .recap-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .recap-deck.expanded .recap-card {
+      position: relative;
+      inset: auto;
+      height: 32vh;
+      min-height: 220px;
+      max-height: 280px;
+      transform: none !important;
+      opacity: 1 !important;
+      z-index: auto !important;
+      pointer-events: auto !important;
+    }
+
+    .recap-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .recap-bg-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.32) 60%, rgba(0, 0, 0, 0.18) 100%);
+      z-index: 1;
+    }
+
+    .recap-watermark {
+      position: absolute;
+      right: -14%;
+      bottom: -22%;
+      width: 68%;
+      height: 68%;
+      transform: rotate(-45deg);
+      opacity: 0.22;
+      z-index: 1;
+      pointer-events: none;
+      color: rgba(255, 255, 255, 0.92);
+      filter: blur(0.6px);
+    }
+
+    .recap-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      max-width: 78%;
+    }
+
+    .recap-cat-tag {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.9;
+      margin-bottom: 6px;
+    }
+
+    .recap-sub-label {
+      font-size: 12px;
+      font-weight: 400;
+      opacity: 0.72;
+      letter-spacing: 0.02em;
+    }
+
+    .recap-total {
+      font-size: 36px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      margin-top: 4px;
+    }
+
+    .recap-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .recap-stat-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .recap-stat-key { opacity: 0.75; flex-shrink: 0; }
+    .recap-stat-val { font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .recap-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 16px;
+      flex-shrink: 0;
+    }
+
+    .recap-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .recap-dot.active { width: 20px; background: #ffffff; }
+
+    /* PIN Lock Overlay */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .pin-overlay[hidden] { display: none; }
+
+    .pin-dots {
+      display: flex;
+      gap: 14px;
+      margin: 22px 0 28px;
+    }
+
+    .pin-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid var(--text-secondary);
+      transition: background 0.15s ease;
+    }
+
+    .pin-dot.filled { background: var(--accent); border-color: var(--accent); }
+
+    .pin-pad {
+      display: grid;
+      grid-template-columns: repeat(3, 72px);
+      gap: 14px;
+    }
+
+    .pin-key {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 72px;
+      height: 72px;
+      border-radius: 999px;
+      font-size: 24px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .pin-key:active { background: var(--surface-subtle); }
+
+    /* First-launch Chat Bubble Tour */
+    .tour-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 240;
+      background: rgba(0, 0, 0, 0.52);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 20px 16px calc(var(--nav-h) + 28px);
+    }
+
+    .tour-overlay[hidden] { display: none; }
+
+    .tour-bubble {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px 18px;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.35);
+    }
+
+    .tour-step-tag {
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--income);
+      margin-bottom: 6px;
+    }
+
+    .tour-text {
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 14px;
+    }
+
+    .csv-preview-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 10px 0;
+    }
+
+    .csv-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .csv-table th, .csv-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+    }
+
+    .csv-table th { background: var(--surface-subtle); font-weight: 600; }
+
+    .guide-text {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-item {
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .guide-item:last-child { border-bottom: none; padding-bottom: 0; }
 
     .toast[hidden] { display: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
@@ -1308,6 +1746,7 @@
           </svg>
         </span>
         <span>极简记账</span>
+        <button type="button" class="ledger-pill" id="ledger-pill" title="切换账本">日常账本 ▾</button>
       </div>
       <div class="header-actions">
         <button type="button" class="icon-btn" id="salary-btn" title="工资设置" aria-label="工资设置">
@@ -1336,7 +1775,12 @@
             <input type="month" class="month-input" id="month-picker" aria-label="筛选月份">
             <button type="button" class="month-btn" id="next-month" aria-label="下个月">›</button>
           </div>
-          <button type="button" class="today-jump" id="jump-current-month" hidden>回到本月</button>
+          <div style="display:flex;align-items:center;gap:4px">
+            <button type="button" class="today-jump" id="jump-current-month" hidden>回到本月</button>
+            <button type="button" class="eye-btn" id="privacy-eye-btn" aria-label="隐藏或显示金额" title="隐藏/显示金额">
+              <svg id="privacy-eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
         </div>
         <div class="summary-grid">
           <button type="button" class="stat" data-go-tab="analytics" aria-label="查看支出统计">
@@ -1359,12 +1803,12 @@
             <button type="button" class="link-btn accent" id="open-init-bal-btn">校准</button>
           </span>
         </div>
-        <div class="budget-strip" id="home-budget-strip" title="点击设置预算">
+        <div class="budget-strip" id="home-budget-strip" hidden style="cursor:default">
           <div class="budget-strip-top">
-            <span id="budget-strip-left">月度预算：未设置</span>
-            <span id="budget-strip-right">点击设置 ›</span>
+            <span id="budget-strip-left">本月预算</span>
+            <span id="budget-strip-right"></span>
           </div>
-          <div class="progress-track" id="budget-track" hidden>
+          <div class="progress-track" id="budget-track">
             <div class="progress-fill" id="budget-fill" style="width:0%"></div>
           </div>
         </div>
@@ -1387,10 +1831,19 @@
             <button type="button" class="seg-btn" data-type="transfer" role="tab" aria-selected="false">转账</button>
           </div>
           <div class="amount-wrap">
-            <span class="currency">¥</span>
+            <select class="currency-select" id="entry-currency" aria-label="币种">
+              <option value="CNY">¥ CNY</option>
+              <option value="USD">$ USD</option>
+              <option value="HKD">HKD</option>
+              <option value="TWD">TWD</option>
+              <option value="JPY">JPY</option>
+              <option value="EUR">EUR</option>
+              <option value="GBP">GBP</option>
+            </select>
             <input type="number" class="amount-input" id="entry-amount" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00" required aria-label="金额">
             <button type="button" class="calc-trigger" data-calc-target="entry-amount" title="打开计算器">计算器</button>
           </div>
+          <div class="fx-preview" id="entry-fx-preview" hidden></div>
 
           <div id="entry-cat-section">
             <div class="chip-group" id="entry-categories" aria-label="一级分类"></div>
@@ -1532,6 +1985,13 @@
 
     <!-- TAB 2: ANALYTICS (统计 & 图表 & 股票风日历) -->
     <main class="tab-pane" id="tab-analytics" hidden>
+      <section class="card" id="recap-entry-card" style="cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font-size:15px;font-weight:700">月度 / 年度复盘报告</div>
+          <div class="muted" style="margin-top:2px">毛玻璃叠卡 · 滑动查看各分类最高/最低消费</div>
+        </div>
+        <button type="button" class="btn-sm primary" id="open-recap-btn">开启复盘 ›</button>
+      </section>
       <section class="card">
         <div class="segmented quad" id="period-tabs" role="tablist">
           <button type="button" class="seg-btn" data-period="day">日</button>
@@ -1606,6 +2066,7 @@
           <span class="period-label" id="cal-month-label">2026年12月</span>
           <button type="button" class="month-btn" id="cal-next">›</button>
         </div>
+        <div class="muted" id="cal-salary-summary" style="text-align:center;margin:-4px 0 8px;font-variant-numeric:tabular-nums" hidden></div>
         <div class="cal-weekdays">
           <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
         </div>
@@ -1644,7 +2105,36 @@
         <div id="accounts-list"></div>
       </section>
 
-      <section class="card" id="installments-card">
+      <section class="card">
+        <div class="card-head">
+          <h3 class="card-title">零基分配（本月）</h3>
+        </div>
+        <div class="summary-grid">
+          <div class="stat static">
+            <div class="stat-label">可用资金</div>
+            <div class="stat-value income" id="zb-available">¥0.00</div>
+          </div>
+          <div class="stat static">
+            <div class="stat-label">已分配</div>
+            <div class="stat-value" id="zb-allocated">¥0.00</div>
+          </div>
+          <div class="stat static">
+            <div class="stat-label">待分配</div>
+            <div class="stat-value" id="zb-unallocated">¥0.00</div>
+          </div>
+        </div>
+        <div class="muted" id="zb-note" style="margin-top:8px">可用资金 = 本月收入 + 上月结转 - 本月固定支出</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h3 class="card-title">存钱目标</h3>
+          <button type="button" class="btn-sm primary" id="add-goal-btn">+ 新目标</button>
+        </div>
+        <div id="goals-list"></div>
+      </section>
+
+      <section class="card">
         <div class="card-head">
           <h3 class="card-title">信用卡分期计划</h3>
         </div>
@@ -1719,18 +2209,71 @@
       </section>
 
       <section class="card">
+        <h3 class="card-title" style="margin-bottom:10px">账本与币种</h3>
+        <div class="setting-row" id="manage-ledgers">
+          <div>
+            <div style="font-size:14px;font-weight:600">多账本管理</div>
+            <div class="muted" id="manage-ledgers-sub">当前：日常账本</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+        <div class="setting-row" id="manage-rates">
+          <div>
+            <div style="font-size:14px;font-weight:600">多币种汇率设置</div>
+            <div class="muted" id="manage-rates-sub">离线参考汇率</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+        <div class="setting-row" id="manage-rules">
+          <div>
+            <div style="font-size:14px;font-weight:600">智能商户记忆 / 自动分类</div>
+            <div class="muted" id="manage-rules-sub">0 条规则</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title" style="margin-bottom:10px">隐私、回收站与帮助</h3>
+        <div class="setting-row" id="manage-pin">
+          <div>
+            <div style="font-size:14px;font-weight:600">隐私密码锁（4 位 PIN）</div>
+            <div class="muted" id="manage-pin-sub">已关闭（默认不强制）</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+        <div class="setting-row" id="manage-trash">
+          <div>
+            <div style="font-size:14px;font-weight:600">回收站（保留 30 天）</div>
+            <div class="muted" id="manage-trash-sub">0 条可恢复账单</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+        <div class="setting-row" id="manage-guide">
+          <div>
+            <div style="font-size:14px;font-weight:600">使用教程</div>
+            <div class="muted">纯文本功能说明</div>
+          </div>
+          <span class="muted">›</span>
+        </div>
+      </section>
+
+      <section class="card">
         <h3 class="card-title" style="margin-bottom:10px">数据备份与导出</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
           <button type="button" class="secondary-btn" id="manage-export-json" style="font-size:12.5px;padding:10px 6px">导出 JSON</button>
           <button type="button" class="secondary-btn" id="manage-import-json" style="font-size:12.5px;padding:10px 6px">导入 JSON</button>
           <button type="button" class="secondary-btn" id="manage-export-csv" style="font-size:12.5px;padding:10px 6px">导出 CSV</button>
+          <button type="button" class="secondary-btn" id="manage-import-csv" style="font-size:12.5px;padding:10px 6px">导入 CSV</button>
         </div>
-        <div class="muted" style="margin-top:8px">JSON 备份完整包含账单、账户、预算、周期规则、分类/二级分类、标签、分期、工资及初始余额。</div>
+        <input type="file" id="import-csv-file" accept=".csv,text/csv" class="sr-only">
+        <div class="muted" style="margin-top:8px">JSON 备份包含全部账本、账单、目标、规则、汇率、预算、周期规则、分类/标签、账户、工资与回收站；CSV 支持微信/支付宝/通用账单导入。</div>
       </section>
     </main>
 
     <div class="footer-wrap">
       <div style="margin-top: 6px; opacity: 0.7; font-size: 12px; text-align: center;">Designed by Blueboy · Powered by Gemini</div>
+      <div style="margin-top: 4px; opacity: 0.5; font-size: 11px; text-align: center;">@ 2026 - v1.1.0</div>
     </div>
   </div>
 
@@ -2009,6 +2552,14 @@
           <label class="field-label" for="budget-monthly-input">月度总预算（元，留空或 0 表示不限制）</label>
           <input type="number" class="field-input" id="budget-monthly-input" inputmode="decimal" step="1" min="0" placeholder="例如 4000">
         </div>
+        <div class="field-block" style="display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--surface-subtle);border-radius:10px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer">
+            <input type="checkbox" id="budget-rollover-toggle"> 开启月度预算结转（Rollover）
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-secondary);cursor:pointer;padding-left:20px">
+            <input type="checkbox" id="budget-rollover-neg"> 包含超支负结转（上月超支从本月扣除）
+          </label>
+        </div>
         <div class="field-label" style="margin-top:8px">各一级分类月度预算</div>
         <div id="budget-cat-fields" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
         <div class="modal-actions">
@@ -2141,6 +2692,235 @@
     </div>
   </div>
 
+  <!-- v1.1.0: Monthly / Yearly Recap Frosted Glass Stacked Deck Overlay -->
+  <div class="recap-overlay" id="recap-overlay" hidden role="dialog" aria-modal="true" aria-label="复盘报告">
+    <div class="recap-topbar">
+      <button type="button" class="recap-btn" id="recap-close">‹ 返回</button>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="recap-btn" id="recap-mode-month">月度</button>
+        <button type="button" class="recap-btn" id="recap-mode-year">年度</button>
+      </div>
+      <button type="button" class="recap-btn" id="recap-expand-btn">展开全部</button>
+    </div>
+    <div class="recap-period-bar">
+      <button type="button" class="recap-btn" id="recap-prev">‹</button>
+      <span id="recap-period-label">2026年12月</span>
+      <button type="button" class="recap-btn" id="recap-next">›</button>
+    </div>
+    <div class="recap-stage">
+      <div class="recap-deck" id="recap-deck"></div>
+      <div class="recap-dots" id="recap-dots"></div>
+      <div id="recap-tip" style="text-align:center;font-size:11.5px;opacity:0.65;margin-top:10px">左右滑动切换分类 · 点击卡片展开全部</div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Goals Modal -->
+  <div class="modal-backdrop" id="goal-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="goal-modal-title">新增存钱目标</h3>
+        <button type="button" class="mini-btn" id="goal-close">×</button>
+      </div>
+      <form id="goal-form" novalidate>
+        <div class="field-block">
+          <label class="field-label" for="goal-name">目标名称</label>
+          <input type="text" class="field-input" id="goal-name" placeholder="例如 换新手机 / 旅游基金" maxlength="24" required>
+        </div>
+        <div class="field-row equal">
+          <div>
+            <label class="field-label" for="goal-target">目标金额（元）</label>
+            <input type="number" class="field-input" id="goal-target" inputmode="decimal" step="0.01" min="0.01" required>
+          </div>
+          <div>
+            <label class="field-label" for="goal-saved">当前已存（元）</label>
+            <input type="number" class="field-input" id="goal-saved" inputmode="decimal" step="0.01" min="0" value="0">
+          </div>
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="goal-date">目标日期（可选）</label>
+          <input type="date" class="field-input" id="goal-date">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="goal-cancel">取消</button>
+          <button type="submit" class="submit-btn">保存目标</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Smart Merchant Rules Modal -->
+  <div class="modal-backdrop" id="rules-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">智能商户记忆 / 自动分类</h3>
+        <button type="button" class="mini-btn" id="rules-close">×</button>
+      </div>
+      <div id="rules-list" style="margin-bottom:12px"></div>
+      <div style="border-top:1px solid var(--border);padding-top:12px">
+        <div class="field-label">手动新增映射规则</div>
+        <div class="field-row equal">
+          <input type="text" class="field-input" id="rule-kw" placeholder="关键词（如 瑞幸）" maxlength="20">
+          <select class="field-select" id="rule-type">
+            <option value="expense">支出</option>
+            <option value="income">收入</option>
+          </select>
+        </div>
+        <div class="field-row equal">
+          <select class="field-select" id="rule-cat"></select>
+          <select class="field-select" id="rule-acc"></select>
+        </div>
+        <button type="button" class="submit-btn" id="rule-add-btn">添加规则</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Multi-Ledger Modal -->
+  <div class="modal-backdrop" id="ledgers-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">多账本管理</h3>
+        <button type="button" class="mini-btn" id="ledgers-close">×</button>
+      </div>
+      <div id="ledgers-list" style="margin-bottom:12px"></div>
+      <div class="cat-add-row">
+        <input type="text" class="field-input" id="ledger-new-name" placeholder="新账本（如 旅行账本）" maxlength="16">
+        <button type="button" class="cat-add-btn" id="ledger-add-btn">新建</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Multi-Currency Rates Modal -->
+  <div class="modal-backdrop" id="rates-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">多币种汇率（对 CNY）</h3>
+        <button type="button" class="mini-btn" id="rates-close">×</button>
+      </div>
+      <div class="muted" id="rates-updated" style="margin-bottom:10px">内置离线参考汇率</div>
+      <div id="rates-fields" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px"></div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="rates-online-btn">联网更新</button>
+        <button type="button" class="submit-btn" id="rates-save-btn">保存汇率</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: CSV Import Modal -->
+  <div class="modal-backdrop" id="csv-import-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">导入 CSV 账单</h3>
+        <button type="button" class="mini-btn" id="csv-import-close">×</button>
+      </div>
+      <div class="muted" id="csv-meta-info">已读取文件</div>
+      <div class="csv-preview-wrap" id="csv-preview-wrap"></div>
+      <div class="field-row equal">
+        <div><label class="field-label" for="csv-col-date">日期列</label><select class="field-select" id="csv-col-date"></select></div>
+        <div><label class="field-label" for="csv-col-amount">金额列</label><select class="field-select" id="csv-col-amount"></select></div>
+      </div>
+      <div class="field-row equal">
+        <div><label class="field-label" for="csv-col-type">收支类型列</label><select class="field-select" id="csv-col-type"></select></div>
+        <div><label class="field-label" for="csv-col-cat">分类列</label><select class="field-select" id="csv-col-cat"></select></div>
+      </div>
+      <div class="field-row equal">
+        <div><label class="field-label" for="csv-col-merchant">商户列</label><select class="field-select" id="csv-col-merchant"></select></div>
+        <div><label class="field-label" for="csv-col-note">备注列</label><select class="field-select" id="csv-col-note"></select></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:6px;font-size:13px;margin-bottom:10px;cursor:pointer">
+        <input type="checkbox" id="csv-dedupe" checked> 自动跳过重复账单（同日期/金额/备注）
+      </label>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="csv-import-cancel">取消</button>
+        <button type="button" class="submit-btn" id="csv-import-confirm">确认导入</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Trash Modal -->
+  <div class="modal-backdrop" id="trash-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">回收站（保留 30 天）</h3>
+        <button type="button" class="mini-btn" id="trash-close">×</button>
+      </div>
+      <div id="trash-list" style="margin-bottom:12px"></div>
+      <button type="button" class="secondary-btn" id="trash-empty-btn" style="width:100%;color:var(--danger)">一键清空回收站</button>
+    </div>
+  </div>
+
+  <!-- v1.1.0: PIN Settings Modal -->
+  <div class="modal-backdrop" id="pin-settings-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">隐私密码锁（4 位 PIN）</h3>
+        <button type="button" class="mini-btn" id="pin-settings-close">×</button>
+      </div>
+      <div class="muted" style="margin-bottom:10px">默认关闭、不强制设置。开启后每次打开 App 需输入 4 位数字解锁（本地哈希存储）。</div>
+      <div class="field-block">
+        <label class="field-label" for="pin-new-input">设置或修改 4 位数字密码</label>
+        <input type="password" inputmode="numeric" maxlength="4" class="field-input" id="pin-new-input" placeholder="输入 4 位数字">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="secondary-btn" id="pin-disable-btn">关闭密码锁</button>
+        <button type="button" class="submit-btn" id="pin-enable-btn">保存并开启</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: Plain-Text Guide Modal -->
+  <div class="modal-backdrop" id="guide-backdrop" hidden role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title">使用教程</h3>
+        <button type="button" class="mini-btn" id="guide-close">×</button>
+      </div>
+      <div class="guide-text">
+        <div class="guide-item"><strong>1. 快速记账与计算器</strong><br>在「记账」页切换支出/收入/转账，输入金额或点「计算器」直接做四则运算；支持多币种记账、二级分类、多标签以及 ?raw= 截图 OCR 快捷导入。</div>
+        <div class="guide-item"><strong>2. 隐藏金额与密码锁</strong><br>主页月份右侧的小眼睛图标可一键把敏感金额显示为 ****；如需进一步保护隐私，可在「管理 → 隐私密码锁」中自主开启 4 位 PIN。</div>
+        <div class="guide-item"><strong>3. 回收站与撤销</strong><br>删除账单后不会立即永久丢失，而是移入保留 30 天的回收站，底部提示可点「撤销」秒恢复，也可在「管理 → 回收站」中恢复或清空。</div>
+        <div class="guide-item"><strong>4. 统计、排行与复盘叠卡</strong><br>在「统计」页查看日/月/季/年收支、占比环图、趋势图、消费排行榜（高↔低）与股票风每日日历（不预扣未来日期自动日薪），还可打开「月度/年度复盘」横滑浏览各分类毛玻璃叠卡。</div>
+        <div class="guide-item"><strong>5. 预算、结转与存钱目标</strong><br>在「管理 → 预算管理」中配置月度/分类预算并可开启上月结转；在「资产」页追踪多账户、信用卡账单/分期、报销/借贷/AA、零基分配和存钱目标。</div>
+        <div class="guide-item"><strong>6. 周期记账与智能记忆</strong><br>在「管理 → 周期记账」配置固定收支（仅到期才入账，不预扣未来）；日常记账会自动学习常用商户对应分类，也可在规则列表手动维护。</div>
+        <div class="guide-item"><strong>7. 多账本、导入与备份</strong><br>点击顶部账本名可新建/切换独立账本；所有数据保存在本机浏览器，可在「管理 → 数据备份」中导入/导出 JSON 与 CSV。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.1.0: PIN Unlock Overlay -->
+  <div class="pin-overlay" id="pin-lock-overlay" hidden role="dialog" aria-modal="true" aria-label="输入解锁密码">
+    <div style="font-size:18px;font-weight:700">输入 4 位解锁密码</div>
+    <div class="muted" id="pin-error-msg" style="margin-top:6px">极简记账已开启隐私保护</div>
+    <div class="pin-dots" id="pin-dots">
+      <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="pin-pad" id="pin-pad">
+      <button type="button" class="pin-key" data-pk="1">1</button>
+      <button type="button" class="pin-key" data-pk="2">2</button>
+      <button type="button" class="pin-key" data-pk="3">3</button>
+      <button type="button" class="pin-key" data-pk="4">4</button>
+      <button type="button" class="pin-key" data-pk="5">5</button>
+      <button type="button" class="pin-key" data-pk="6">6</button>
+      <button type="button" class="pin-key" data-pk="7">7</button>
+      <button type="button" class="pin-key" data-pk="8">8</button>
+      <button type="button" class="pin-key" data-pk="9">9</button>
+      <button type="button" class="pin-key" data-pk="C" style="font-size:15px">清空</button>
+      <button type="button" class="pin-key" data-pk="0">0</button>
+      <button type="button" class="pin-key" data-pk="DEL" style="font-size:18px">⌫</button>
+    </div>
+  </div>
+
+  <!-- v1.1.0: First-Launch Chat Bubble Tour -->
+  <div class="tour-overlay" id="tour-overlay" hidden role="dialog" aria-modal="true">
+    <div class="tour-bubble">
+      <div class="tour-step-tag" id="tour-step-tag">新手引导 1/4</div>
+      <p class="tour-text" id="tour-text"></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <button type="button" class="link-btn" id="tour-skip">跳过</button>
+        <button type="button" class="btn-sm primary" id="tour-next">知道了</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
   <script>
     (function () {
@@ -2158,6 +2938,27 @@
       const RECURRING_KEY = 'minimal_ledger_recurring_v1';
       const INIT_BAL_KEY = 'minimal_ledger_init_balance_v1';
       const INSTALLMENTS_KEY = 'minimal_ledger_installments_v1';
+      const GOALS_KEY = 'minimal_ledger_goals_v1';
+      const RULES_KEY = 'minimal_ledger_rules_v1';
+      const LEDGERS_KEY = 'minimal_ledger_ledgers_v1';
+      const RATES_KEY = 'minimal_ledger_rates_v1';
+      const PRIVACY_KEY = 'minimal_ledger_privacy_v1';
+      const TRASH_KEY = 'minimal_ledger_trash_v1';
+      const TOUR_KEY = 'minimal_ledger_tour_done_v1';
+
+      const DEFAULT_RATES = {
+        CNY: 1, USD: 7.25, HKD: 0.93, TWD: 0.225, JPY: 0.048, EUR: 7.85, GBP: 9.15
+      };
+
+      const RECAP_THEMES = {
+        '餐饮': { key: 'dining', bg: 'linear-gradient(135deg, #451a03 0%, #9a3412 55%, #ea580c 100%)', icon: '<path d="M4 11h16M6 11a6 6 0 0012 0M9 6c0-1.5 1-2.5 1-4M14 6c0-1.5 1-2.5 1-4M5 17h14"/>' },
+        '交通': { key: 'transport', bg: 'linear-gradient(135deg, #0c2a4a 0%, #1d4ed8 55%, #0284c7 100%)', icon: '<rect x="4" y="4" width="16" height="12" rx="3"/><path d="M4 11h16M8 16l-2 4M16 16l2 4M8 13h.01M16 13h.01"/>' },
+        '购物': { key: 'shopping', bg: 'linear-gradient(135deg, #3b0764 0%, #7e22ce 55%, #c026d3 100%)', icon: '<path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 016 0v2"/>' },
+        '日用': { key: 'daily', bg: 'linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #14b8a6 100%)', icon: '<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/>' },
+        '娱乐': { key: 'fun', bg: 'linear-gradient(135deg, #4c0519 0%, #be123c 55%, #e11d48 100%)', icon: '<rect x="3" y="7" width="18" height="10" rx="5"/><path d="M7 12h4M9 10v4M15 11h.01M17 13h.01"/>' },
+        '居住': { key: 'housing', bg: 'linear-gradient(135deg, #1e1b4b 0%, #3730a3 55%, #4f46e5 100%)', icon: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z"/>' },
+        '医疗': { key: 'medical', bg: 'linear-gradient(135deg, #042f2e 0%, #047857 55%, #10b981 100%)', icon: '<rect x="3" y="6" width="18" height="14" rx="2"/><path d="M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2M12 10v6M9 13h6"/>' }
+      };
 
       const DEFAULT_CATEGORIES = {
         expense: ['餐饮', '交通', '购物', '日用', '娱乐', '居住', '医疗'],
@@ -2226,6 +3027,21 @@
         initialBalance: { amount: 0, baseDate: getTodayStr().slice(0, 7) + '-01' },
         installments: [],
         salary: { ...DEFAULT_SALARY },
+        goals: [],
+        merchantRules: [],
+        ledgers: { activeId: 'default', list: [{ id: 'default', name: '日常账本' }] },
+        ratesData: { updatedAt: '', rates: { ...DEFAULT_RATES } },
+        privacy: { hideAmounts: false, pinEnabled: false, pinHash: '' },
+        trash: [],
+        editingGoalId: null,
+        recapMode: 'month',
+        recapYear: Number(getTodayStr().slice(0, 4)),
+        recapMonth: Number(getTodayStr().slice(5, 7)),
+        recapIndex: 0,
+        recapExpanded: false,
+        csvParsed: null,
+        pinBuffer: '',
+        tourStep: 0,
 
         selectedMonth: getTodayStr().slice(0, 7),
         entryType: 'expense',
@@ -2322,10 +3138,15 @@
         return Math.round((new Date(y2, m2 - 1, d2) - new Date(y1, m1 - 1, d1)) / 86400000);
       }
 
-      function formatMoney(num) {
+      function formatMoneyRaw(num) {
         const val = Number(num) || 0;
         const abs = Math.abs(val).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
         return val < 0 ? `-¥${abs}` : `¥${abs}`;
+      }
+
+      function formatMoney(num) {
+        if (state.privacy && state.privacy.hideAmounts) return '****';
+        return formatMoneyRaw(num);
       }
 
       function formatCompactMoney(num) {
@@ -2361,12 +3182,18 @@
         return ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][new Date(y, m - 1, d).getDay()];
       }
 
-      function showToast(msg) {
+      function showToast(msg, undoCb) {
         const el = document.getElementById('toast');
-        el.textContent = msg;
+        if (typeof undoCb === 'function') {
+          el.innerHTML = `<span>${escapeHtml(msg)}</span><button type="button" class="toast-undo" id="toast-undo-btn">撤销</button>`;
+          const uBtn = document.getElementById('toast-undo-btn');
+          if (uBtn) uBtn.addEventListener('click', () => { el.hidden = true; undoCb(); });
+        } else {
+          el.textContent = msg;
+        }
         el.hidden = false;
         if (state.toastTimer) clearTimeout(state.toastTimer);
-        state.toastTimer = setTimeout(() => { el.hidden = true; }, 2600);
+        state.toastTimer = setTimeout(() => { el.hidden = true; }, undoCb ? 4500 : 2600);
       }
 
       function syncSegmented(containerEl, attrName, value) {
@@ -2549,7 +3376,7 @@
       }
 
       function normalizeBudgets(raw) {
-        if (!raw || typeof raw !== 'object') return { monthly: 0, categories: {} };
+        if (!raw || typeof raw !== 'object') return { monthly: 0, rollover: false, rolloverNegative: false, categories: {} };
         const categories = {};
         if (raw.categories && typeof raw.categories === 'object') {
           for (const [k, v] of Object.entries(raw.categories)) {
@@ -2557,7 +3384,12 @@
             if (num > 0) categories[k] = num;
           }
         }
-        return { monthly: Math.max(0, Number(raw.monthly) || 0), categories };
+        return {
+          monthly: Math.max(0, Number(raw.monthly) || 0),
+          rollover: Boolean(raw.rollover),
+          rolloverNegative: Boolean(raw.rolloverNegative),
+          categories
+        };
       }
 
       function normalizeInitBal(raw) {
@@ -2631,7 +3463,102 @@
         if (item.installmentId) rec.installmentId = String(item.installmentId);
         if (item.installmentIndex) rec.installmentIndex = Number(item.installmentIndex);
         if (item.installmentTotal) rec.installmentTotal = Number(item.installmentTotal);
+        rec.ledgerId = (typeof item.ledgerId === 'string' && item.ledgerId.trim()) ? item.ledgerId.trim() : 'default';
+        rec.currency = (typeof item.currency === 'string' && DEFAULT_RATES[item.currency]) ? item.currency : 'CNY';
+        rec.origAmount = Number.isFinite(Number(item.origAmount)) && Number(item.origAmount) > 0 ? Math.round(Number(item.origAmount) * 100) / 100 : rec.amount;
+        rec.rate = Number.isFinite(Number(item.rate)) && Number(item.rate) > 0 ? Number(item.rate) : (state.ratesData.rates[rec.currency] || 1);
         return rec;
+      }
+
+      /* ---------- v1.1.0 Helpers: Ledgers, FX, Privacy, Trash, Rules, Budget Rollover ---------- */
+      function activeLedgerId() {
+        return (state.ledgers && state.ledgers.activeId) || 'default';
+      }
+
+      function ledgerRecords() {
+        const lid = activeLedgerId();
+        return state.records.filter((r) => (r.ledgerId || 'default') === lid);
+      }
+
+      function simpleHashPin(pin) {
+        const str = `ledger-pin-v1:${String(pin)}`;
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16);
+      }
+
+      function pruneTrash() {
+        const cutoff = Date.now() - 30 * 86400000;
+        const before = state.trash.length;
+        state.trash = state.trash.filter((it) => it && it.record && it.deletedAt >= cutoff);
+        if (state.trash.length !== before) writeJSON(TRASH_KEY, state.trash);
+      }
+
+      function updatePrivacyEyeUI() {
+        const hidden = Boolean(state.privacy && state.privacy.hideAmounts);
+        const icon = document.getElementById('privacy-eye-icon');
+        if (!icon) return;
+        icon.innerHTML = hidden
+          ? '<path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
+          : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      }
+
+      function updateLedgerPillUI() {
+        const pill = document.getElementById('ledger-pill');
+        if (!pill) return;
+        const cur = state.ledgers.list.find((l) => l.id === activeLedgerId()) || state.ledgers.list[0];
+        pill.textContent = `${cur ? cur.name : '日常账本'} ▾`;
+      }
+
+      function updateFxPreview(currencyId, amountId, previewId) {
+        const cur = document.getElementById(currencyId).value || 'CNY';
+        const amt = parseFloat(document.getElementById(amountId).value) || 0;
+        const el = document.getElementById(previewId);
+        if (!el) return;
+        if (cur === 'CNY' || amt <= 0) { el.hidden = true; return; }
+        const rate = state.ratesData.rates[cur] || 1;
+        el.hidden = false;
+        el.textContent = `按汇率 ${rate} 折合本位币：约 ${formatMoneyRaw(amt * rate)}`;
+      }
+
+      function computeBudgetWithRollover(monthYm) {
+        const base = Number(state.budgets.monthly) || 0;
+        if (base <= 0) return { base: 0, rollover: 0, effective: 0 };
+        if (!state.budgets.rollover) return { base, rollover: 0, effective: base };
+        const prevYm = shiftMonth(monthYm, -1);
+        const today = getTodayStr();
+        let prevExp = 0;
+        for (const r of ledgerRecords()) {
+          if (r.type === 'expense' && r.date.startsWith(`${prevYm}-`) && !isFutureRecurringRecord(r, today)) {
+            prevExp += r.amount;
+          }
+        }
+        let carry = Math.round((base - prevExp) * 100) / 100;
+        if (!state.budgets.rolloverNegative && carry < 0) carry = 0;
+        return { base, rollover: carry, effective: Math.max(0, Math.round((base + carry) * 100) / 100) };
+      }
+
+      function matchMerchantRule(text) {
+        const t = String(text || '').trim().toLowerCase();
+        if (!t || !state.merchantRules.length) return null;
+        const sorted = state.merchantRules.slice().sort((a, b) => (b.keyword || '').length - (a.keyword || '').length);
+        return sorted.find((r) => r.keyword && t.includes(r.keyword.toLowerCase())) || null;
+      }
+
+      function learnMerchantRule(note, type, category, subCategory, accountId) {
+        const kw = String(note || '').trim().slice(0, 20);
+        if (!kw || kw.length < 2 || kw.startsWith('[周期]') || type === 'transfer') return;
+        const existing = state.merchantRules.find((r) => r.keyword.toLowerCase() === kw.toLowerCase());
+        if (existing) {
+          existing.type = type; existing.category = category; existing.subCategory = subCategory || ''; existing.accountId = accountId || '';
+        } else {
+          state.merchantRules.unshift({ id: generateId('mr'), keyword: kw, type, category, subCategory: subCategory || '', accountId: accountId || '', autoLearned: true });
+          if (state.merchantRules.length > 60) state.merchantRules.pop();
+        }
+        writeJSON(RULES_KEY, state.merchantRules);
       }
 
       function normalizeRecurring(raw) {
@@ -2701,6 +3628,7 @@
         const s = salary || state.salary;
         const net = getNetMonthlySalary(s);
         if (net <= 0 || !isValidDateStr(dateStr)) return 0;
+        if (dateStr > getTodayStr()) return 0;
         const [y, m, d] = dateStr.split('-').map(Number);
         if (s.payRule === 'daily') return net / getDaysInMonth(y, m);
         const dow = new Date(y, m - 1, d).getDay();
@@ -2715,6 +3643,10 @@
         return addMonthsClamped(dateStr, 1);
       }
 
+      function isFutureRecurringRecord(r, today) {
+        return Boolean(r && r.recurringRuleId && r.date > (today || getTodayStr()));
+      }
+
       function runRecurringRules() {
         const today = getTodayStr();
         let generated = 0;
@@ -2725,51 +3657,81 @@
             .map((r) => `${r.recurringRuleId}|${r.recurringDate}`)
         );
 
+        const createFromRule = (rule, dueDate) => {
+          const key = `${rule.id}|${dueDate}`;
+          if (dueDate > today || existingKeys.has(key)) return false;
+          const rec = normalizeRecord({
+            id: generateId('rec-tx'),
+            type: rule.type,
+            amount: rule.amount,
+            category: rule.category,
+            subCategory: rule.subCategory || '',
+            note: `[周期] ${rule.name}`,
+            date: dueDate,
+            accountId: rule.accountId || '',
+            createdAt: Date.now() + generated,
+            recurringRuleId: rule.id,
+            recurringDate: dueDate
+          });
+          if (rec) {
+            state.records.push(rec);
+            existingKeys.add(key);
+            generated++;
+            rule.lastGeneratedDate = dueDate;
+            return true;
+          }
+          return false;
+        };
+
         for (const rule of state.recurring) {
           if (!rule.enabled) continue;
+          if (!isValidDateStr(rule.nextDate) || rule.nextDate > today) continue;
+
+          const dueDates = [];
+          let cursor = rule.nextDate;
           let guard = 0;
-          while (rule.nextDate <= today && guard < 24) {
-            const key = `${rule.id}|${rule.nextDate}`;
-            if (!existingKeys.has(key)) {
-              const rec = normalizeRecord({
-                id: generateId('rec-tx'),
-                type: rule.type,
-                amount: rule.amount,
-                category: rule.category,
-                subCategory: rule.subCategory || '',
-                note: `[周期] ${rule.name}`,
-                date: rule.nextDate,
-                accountId: rule.accountId || '',
-                createdAt: Date.now() + generated,
-                recurringRuleId: rule.id,
-                recurringDate: rule.nextDate
-              });
-              if (rec) {
-                state.records.push(rec);
-                existingKeys.add(key);
-                generated++;
-              }
-            }
-            rule.lastGeneratedDate = rule.nextDate;
-            rule.nextDate = advanceRecurringDate(rule.nextDate, rule.freq);
-            rulesChanged = true;
+          while (cursor <= today && guard < 24) {
+            dueDates.push(cursor);
+            cursor = advanceRecurringDate(cursor, rule.freq);
             guard++;
+          }
+          // Ensure nextDate always moves strictly past today
+          while (cursor <= today) {
+            cursor = advanceRecurringDate(cursor, rule.freq);
+          }
+
+          if (dueDates.length === 1) {
+            createFromRule(rule, dueDates[0]);
+            rule.nextDate = cursor;
+            rulesChanged = true;
+          } else if (dueDates.length > 1) {
+            const latestDue = dueDates[dueDates.length - 1];
+            const shouldRecordLatest = window.confirm(
+              `周期规则「${rule.name}」有 ${dueDates.length} 期未入账（最早 ${dueDates[0]}，最近 ${latestDue}）。\n\n为避免一次性误扣多期历史账单：\n点击「确定」：仅补录最近 1 期（${latestDue}），跳过更早历史\n点击「取消」：全部跳过，仅从下一期（${cursor}）开始执行`
+            );
+            if (shouldRecordLatest) {
+              createFromRule(rule, latestDue);
+            }
+            rule.nextDate = cursor;
+            rulesChanged = true;
           }
         }
         if (generated > 0) writeJSON(STORAGE_KEY, state.records);
         if (rulesChanged) writeJSON(RECURRING_KEY, state.recurring);
         if (generated > 0) {
-          setTimeout(() => showToast(`已自动生成 ${generated} 笔周期账单`), 350);
+          setTimeout(() => showToast(`已自动生成 ${generated} 笔到期周期账单`), 350);
         }
       }
 
       /* ---------- Account Balance & Credit Card Billing ---------- */
       function computeAccountBalances() {
+        const today = getTodayStr();
         const map = {};
         for (const a of state.accounts) {
           map[a.id] = Number(a.initialBalance) || 0;
         }
         for (const r of state.records) {
+          if (isFutureRecurringRecord(r, today)) continue;
           if (r.type === 'transfer') {
             if (r.accountId && map[r.accountId] !== undefined) map[r.accountId] -= r.amount;
             if (r.toAccountId && map[r.toAccountId] !== undefined) map[r.toAccountId] += r.amount;
@@ -2828,10 +3790,11 @@
       }
 
       function computeCumulativeBalance() {
+        const today = getTodayStr();
         const base = state.initialBalance.baseDate || '1970-01-01';
         let delta = 0;
         for (const r of state.records) {
-          if (r.date < base || r.type === 'transfer') continue;
+          if (r.date < base || r.type === 'transfer' || isFutureRecurringRecord(r, today)) continue;
           if (r.type === 'income') delta += r.amount;
           else delta -= r.amount;
         }
@@ -3250,7 +4213,8 @@
         document.getElementById('income-label').textContent = isCurrent ? '本月收入' : '该月收入';
         document.getElementById('jump-current-month').hidden = isCurrent;
 
-        const monthRecords = state.records.filter((r) => r.date.startsWith(`${month}-`));
+        const todayStr = getTodayStr();
+        const monthRecords = ledgerRecords().filter((r) => r.date.startsWith(`${month}-`) && !isFutureRecurringRecord(r, todayStr));
         let expenseSum = 0;
         let incomeSum = 0;
         for (const r of monthRecords) {
@@ -3270,29 +4234,31 @@
         cumEl.textContent = formatMoney(cum);
         cumEl.className = `cum-val${cum > 0 ? ' income' : cum < 0 ? ' expense' : ''}`;
 
-        // Monthly budget bar
-        const budget = state.budgets.monthly || 0;
-        const track = document.getElementById('budget-track');
+        // Monthly budget status bar (read-only on Home; config lives in Manage tab)
+        const bInfo = computeBudgetWithRollover(month);
+        const stripEl = document.getElementById('home-budget-strip');
         const fill = document.getElementById('budget-fill');
         const bLeft = document.getElementById('budget-strip-left');
         const bRight = document.getElementById('budget-strip-right');
-        if (budget > 0) {
-          track.hidden = false;
-          const pct = Math.min(100, (expenseSum / budget) * 100);
-          const remain = budget - expenseSum;
+        if (bInfo.base > 0) {
+          stripEl.hidden = false;
+          const pct = bInfo.effective > 0 ? Math.min(100, (expenseSum / bInfo.effective) * 100) : 100;
+          const remain = bInfo.effective - expenseSum;
           const [my, mm] = month.split('-').map(Number);
           const totalDays = getDaysInMonth(my, mm);
           const today = getTodayStr();
           const remainDays = isCurrent ? Math.max(1, totalDays - Number(today.slice(8, 10)) + 1) : totalDays;
           fill.style.width = `${pct.toFixed(1)}%`;
           fill.className = `progress-fill${pct >= 100 ? ' over' : pct >= 80 ? ' warn' : ''}`;
-          bLeft.textContent = remain >= 0 ? `预算剩余 ${formatMoney(remain)}` : `已超支 ${formatMoney(-remain)}`;
-          bRight.textContent = remain >= 0 ? `日均 ${formatMoney(remain / remainDays)} · ${(pct).toFixed(0)}%` : `${((expenseSum / budget) * 100).toFixed(0)}%`;
+          const rollTag = state.budgets.rollover && bInfo.rollover !== 0 ? `（含上月结转 ${bInfo.rollover >= 0 ? '+' : ''}${formatMoney(bInfo.rollover)}）` : '';
+          bLeft.textContent = (remain >= 0 ? `预算剩余 ${formatMoney(remain)}` : `已超支 ${formatMoney(-remain)}`) + rollTag;
+          bRight.textContent = remain >= 0 ? `日均 ${formatMoney(remain / remainDays)} · ${pct.toFixed(0)}%` : `${((expenseSum / Math.max(1, bInfo.effective)) * 100).toFixed(0)}%`;
         } else {
-          track.hidden = true;
-          bLeft.textContent = '月度预算：未设置';
-          bRight.textContent = '点击设置 ›';
+          stripEl.hidden = true;
         }
+
+        updatePrivacyEyeUI();
+        updateLedgerPillUI();
 
         // Salary hint
         const rates = getSalaryRates(state.salary);
@@ -3304,7 +4270,7 @@
         populateFilterDropdowns();
         const filters = getActiveFilters();
         const listSource = filters.any
-          ? state.records.filter((r) => recordMatchesFilters(r, filters))
+          ? ledgerRecords().filter((r) => recordMatchesFilters(r, filters))
           : monthRecords;
 
         const sorted = listSource.slice().sort((a, b) => (a.date !== b.date ? b.date.localeCompare(a.date) : b.createdAt - a.createdAt));
@@ -3532,9 +4498,10 @@
       }
 
       function sumRecordsInRange(start, end) {
+        const today = getTodayStr();
         let expense = 0, income = 0;
         for (const r of state.records) {
-          if (r.date < start || r.date > end || r.type === 'transfer') continue;
+          if (r.date < start || r.date > end || r.type === 'transfer' || isFutureRecurringRecord(r, today)) continue;
           if (r.type === 'income') income += r.amount;
           else expense += effectiveExpense(r);
         }
@@ -3887,32 +4854,57 @@
         const today = getTodayStr();
         const dayMap = new Map();
         for (const r of state.records) {
-          if (!r.date.startsWith(`${state.calMonth}-`) || r.type === 'transfer') continue;
+          if (!r.date.startsWith(`${state.calMonth}-`) || r.type === 'transfer' || isFutureRecurringRecord(r, today)) continue;
           if (!dayMap.has(r.date)) dayMap.set(r.date, { income: 0, expense: 0, items: [] });
           const e = dayMap.get(r.date);
           if (r.type === 'income') e.income += r.amount;
           else e.expense += effectiveExpense(r);
           e.items.push(r);
         }
+
+        let monthAccruedSalary = 0;
         let html = '';
         for (let i = 0; i < leadingBlanks; i++) html += '<div class="cal-cell empty"></div>';
         for (let d = 1; d <= daysInMonth; d++) {
           const ds = `${y}-${pad2(m)}-${pad2(d)}`;
+          const isFuture = ds > today;
           const data = dayMap.get(ds) || { income: 0, expense: 0, items: [] };
-          const autoSal = getDailySalaryForDate(ds, state.salary);
-          const totInc = autoSal + data.income;
-          const bal = totInc - data.expense;
-          const has = totInc > 0 || data.expense > 0;
           const cls = ['cal-cell'];
-          if (has) cls.push(bal >= 0 ? 'pos' : 'neg');
+          let valText = '';
+
+          if (isFuture) {
+            cls.push('future');
+            if (data.items.length > 0) valText = `记${data.items.length}`;
+          } else {
+            const autoSal = getDailySalaryForDate(ds, state.salary);
+            monthAccruedSalary += autoSal;
+            const totInc = autoSal + data.income;
+            const bal = totInc - data.expense;
+            const has = totInc > 0 || data.expense > 0;
+            if (has) {
+              cls.push(bal >= 0 ? 'pos' : 'neg');
+              valText = `${bal >= 0 ? '+' : ''}${formatCompactMoney(bal)}`;
+            }
+          }
           if (ds === today) cls.push('today');
           if (ds === state.calSelectedDate) cls.push('selected');
-          if (ds > today) cls.push('future');
           html += `<button type="button" class="${cls.join(' ')}" data-cal-date="${ds}">
             <span class="cal-day-num">${d}</span>
-            <span class="cal-day-val">${has ? (bal >= 0 ? '+' : '') + formatCompactMoney(bal) : ''}</span>
+            <span class="cal-day-val">${escapeHtml(valText)}</span>
           </button>`;
         }
+
+        const salSumEl = document.getElementById('cal-salary-summary');
+        if (salSumEl) {
+          if (monthAccruedSalary > 0) {
+            salSumEl.hidden = false;
+            const labelPrefix = state.calMonth === today.slice(0, 7) ? '本月截至今日累计日薪' : '该月累计日薪';
+            salSumEl.textContent = `${labelPrefix}：${formatMoney(monthAccruedSalary)}`;
+          } else {
+            salSumEl.hidden = true;
+          }
+        }
+
         const grid = document.getElementById('cal-grid');
         grid.innerHTML = html;
         grid.querySelectorAll('[data-cal-date]').forEach((b) => {
@@ -3921,16 +4913,25 @@
 
         const box = document.getElementById('cal-day-detail');
         const ds = state.calSelectedDate;
+        const isFutureSelected = ds > today;
         const data = dayMap.get(ds) || { income: 0, expense: 0, items: [] };
+        const itemsHtml = [];
+        for (const r of data.items.slice().sort((a, b) => b.createdAt - a.createdAt)) {
+          itemsHtml.push(`<div class="tx-row" style="cursor:default"><div class="tx-badge ${r.type}">${escapeHtml(firstGlyph(r.category))}</div><div class="tx-main"><div class="tx-title">${escapeHtml(r.note || r.category)}</div><div class="tx-sub">${escapeHtml(r.category)}</div></div><div class="tx-right"><span class="tx-amount ${r.type}">${r.type === 'income' ? '+' : '-'}¥${r.amount.toFixed(2)}</span></div></div>`);
+        }
+
+        if (isFutureSelected) {
+          box.innerHTML = `<div class="day-detail-head"><span>${Number(ds.slice(5, 7))}月${Number(ds.slice(8, 10))}日 ${formatWeekday(ds)}</span><span class="pill">未来日期</span></div>
+            <div class="empty-state" style="padding:12px 6px">未来日期，暂不计入自动日薪</div>
+            ${itemsHtml.join('')}`;
+          return;
+        }
+
         const autoSal = getDailySalaryForDate(ds, state.salary);
         const totInc = autoSal + data.income;
         const bal = totInc - data.expense;
-        const itemsHtml = [];
         if (autoSal > 0) {
-          itemsHtml.push(`<div class="tx-row" style="cursor:default"><div class="tx-badge income">薪</div><div class="tx-main"><div class="tx-title">自动日薪</div><div class="tx-sub">${state.salary.payRule === 'daily' ? '每天均摊' : '工作日计薪'}</div></div><div class="tx-right"><span class="tx-amount income">+¥${autoSal.toFixed(2)}</span></div></div>`);
-        }
-        for (const r of data.items.slice().sort((a, b) => b.createdAt - a.createdAt)) {
-          itemsHtml.push(`<div class="tx-row" style="cursor:default"><div class="tx-badge ${r.type}">${escapeHtml(firstGlyph(r.category))}</div><div class="tx-main"><div class="tx-title">${escapeHtml(r.note || r.category)}</div><div class="tx-sub">${escapeHtml(r.category)}</div></div><div class="tx-right"><span class="tx-amount ${r.type}">${r.type === 'income' ? '+' : '-'}¥${r.amount.toFixed(2)}</span></div></div>`);
+          itemsHtml.unshift(`<div class="tx-row" style="cursor:default"><div class="tx-badge income">薪</div><div class="tx-main"><div class="tx-title">自动日薪</div><div class="tx-sub">${state.salary.payRule === 'daily' ? '每天均摊' : '工作日计薪'}</div></div><div class="tx-right"><span class="tx-amount income">+¥${autoSal.toFixed(2)}</span></div></div>`);
         }
         box.innerHTML = `<div class="day-detail-head"><span>${Number(ds.slice(5, 7))}月${Number(ds.slice(8, 10))}日 ${formatWeekday(ds)}</span><span style="color:${bal >= 0 ? 'var(--income)' : 'var(--expense)'}">${bal >= 0 ? '+' : ''}${formatMoney(bal)}</span></div>
           <div class="day-detail-stats">
@@ -4080,30 +5081,55 @@
       function renderManageTab() {
         const cum = computeCumulativeBalance();
         document.getElementById('manage-init-bal-sub').textContent = `起始 ${formatMoney(state.initialBalance.amount)}（基准日 ${state.initialBalance.baseDate}）· 累计 ${formatMoney(cum)}`;
-        document.getElementById('manage-budget-sub').textContent = state.budgets.monthly > 0 ? `月度总预算 ${formatMoney(state.budgets.monthly)} · ${Object.keys(state.budgets.categories).length} 个分类预算` : '未设置月度预算';
+        document.getElementById('manage-budget-sub').textContent = state.budgets.monthly > 0 ? `月度总预算 ${formatMoney(state.budgets.monthly)}${state.budgets.rollover ? '（已开结转）' : ''} · ${Object.keys(state.budgets.categories).length} 个分类预算` : '未设置月度预算';
         const rates = getSalaryRates(state.salary);
         document.getElementById('manage-salary-sub').textContent = rates.hourly > 0 ? `时薪 ${formatMoney(rates.hourly)} · 日薪 ${formatMoney(rates.dailyBase)}` : '未设置';
         document.getElementById('manage-tags-sub').textContent = `${state.tags.length} 个标签`;
+        const curLedger = state.ledgers.list.find((l) => l.id === activeLedgerId()) || state.ledgers.list[0];
+        document.getElementById('manage-ledgers-sub').textContent = `当前：${curLedger ? curLedger.name : '日常账本'}（共 ${state.ledgers.list.length} 个）`;
+        document.getElementById('manage-rates-sub').textContent = state.ratesData.updatedAt ? `更新于 ${state.ratesData.updatedAt}` : '内置离线参考汇率';
+        document.getElementById('manage-rules-sub').textContent = `${state.merchantRules.length} 条规则`;
+        document.getElementById('manage-pin-sub').textContent = state.privacy.pinEnabled ? '已开启（4 位 PIN）' : '已关闭（默认不强制）';
+        document.getElementById('manage-trash-sub').textContent = `${state.trash.length} 条可恢复账单`;
 
         const recEl = document.getElementById('recurring-list');
         if (state.recurring.length === 0) {
           recEl.innerHTML = '<div class="muted">暂无周期规则（如房租、订阅会员、固定工资）</div>';
         } else {
-          recEl.innerHTML = state.recurring.map((r) => `<div class="item-row">
+          const today = getTodayStr();
+          recEl.innerHTML = state.recurring.map((r) => {
+            const genCount = state.records.filter((x) => x.recurringRuleId === r.id).length;
+            const notCounted = !r.enabled || r.nextDate > today;
+            const actionLabel = r.type === 'income' ? '下次入账' : '下次扣款';
+            return `<div class="item-row" style="flex-wrap:wrap;row-gap:8px">
             <div class="item-main">
               <div class="item-title">
                 <span>${escapeHtml(r.name)}</span>
                 <span class="pill">${FREQ_LABELS[r.freq] || '每月'}</span>
                 ${r.enabled ? '<span class="pill done">启用</span>' : '<span class="pill">停用</span>'}
+                ${notCounted ? '<span class="pill">暂未计入资产</span>' : ''}
               </div>
-              <div class="item-sub">${r.type === 'income' ? '+' : '-'}${formatMoney(r.amount)} · ${escapeHtml(r.category)} · 下次 ${r.nextDate}</div>
+              <div class="item-sub">${r.type === 'income' ? '+' : '-'}${formatMoney(r.amount)} · ${escapeHtml(r.category)} · ${actionLabel}：${r.nextDate}</div>
             </div>
-            <div class="item-right">
+            <div class="item-right" style="flex-wrap:wrap">
+              ${genCount > 0 ? `<button type="button" class="btn-sm danger" data-purge-rec="${escapeHtml(r.id)}" title="删除该规则已生成的历史账单">清历史(${genCount})</button>` : ''}
               <button type="button" class="btn-sm" data-toggle-rec="${escapeHtml(r.id)}">${r.enabled ? '停用' : '启用'}</button>
               <button type="button" class="btn-sm" data-edit-rec="${escapeHtml(r.id)}">编辑</button>
               <button type="button" class="btn-sm danger" data-del-rec="${escapeHtml(r.id)}">删</button>
             </div>
-          </div>`).join('');
+          </div>`;
+          }).join('') + '<div class="muted" style="margin-top:8px">仅在执行日期 ≤ 今天时自动入账；未到期规则不会提前计入资产。如需删除单条误生成的账单，也可在「记账」页搜索“[周期]”。</div>';
+          recEl.querySelectorAll('[data-purge-rec]').forEach((b) => b.addEventListener('click', () => {
+            const rule = state.recurring.find((x) => x.id === b.dataset.purgeRec);
+            if (!rule) return;
+            const count = state.records.filter((x) => x.recurringRuleId === rule.id).length;
+            if (!count) return;
+            if (!window.confirm(`确定删除规则「${rule.name}」已生成的 ${count} 条历史账单吗？\n删除后将重新计算账户余额与统计。`)) return;
+            state.records = state.records.filter((x) => x.recurringRuleId !== rule.id);
+            writeJSON(STORAGE_KEY, state.records);
+            renderManageTab();
+            showToast(`已清理 ${count} 条历史周期账单`);
+          }));
           recEl.querySelectorAll('[data-toggle-rec]').forEach((b) => b.addEventListener('click', () => {
             const rule = state.recurring.find((x) => x.id === b.dataset.toggleRec);
             if (!rule) return;
@@ -4259,6 +5285,8 @@
 
       function openBudgetModal() {
         document.getElementById('budget-monthly-input').value = state.budgets.monthly > 0 ? String(state.budgets.monthly) : '';
+        document.getElementById('budget-rollover-toggle').checked = Boolean(state.budgets.rollover);
+        document.getElementById('budget-rollover-neg').checked = Boolean(state.budgets.rolloverNegative);
         const box = document.getElementById('budget-cat-fields');
         box.innerHTML = state.categories.expense.map((c) => `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
@@ -4392,15 +5420,24 @@
       function deleteRecord(id) {
         const rec = state.records.find((r) => r.id === id);
         if (!rec) return;
-        if (!window.confirm(`确定删除「${rec.note || rec.category}」¥${rec.amount.toFixed(2)} 吗？`)) return;
         state.records = state.records.filter((r) => r.id !== id);
+        state.trash.unshift({ record: rec, deletedAt: Date.now() });
+        pruneTrash();
         if (state.expandedTxId === id) state.expandedTxId = null;
         writeJSON(STORAGE_KEY, state.records);
+        writeJSON(TRASH_KEY, state.trash);
         renderHome();
-        showToast('已删除');
+        showToast('已移至回收站', () => {
+          state.trash = state.trash.filter((t) => t.record && t.record.id !== rec.id);
+          state.records.push(rec);
+          writeJSON(STORAGE_KEY, state.records);
+          writeJSON(TRASH_KEY, state.trash);
+          renderHome();
+          showToast('已恢复账单');
+        });
       }
 
-      /* ---------- Export JSON (v3) / Import JSON (v1/v2/v3/array) / Export CSV ---------- */
+      /* ---------- Export JSON (v4) / Import JSON (v1-v4/array) / Export CSV ---------- */
       function downloadFile(content, filename, mime) {
         const blob = new Blob([content], { type: mime });
         const url = URL.createObjectURL(blob);
@@ -4412,7 +5449,7 @@
 
       function exportBackup() {
         const payload = {
-          version: 3,
+          version: 4,
           exportedAt: new Date().toISOString(),
           records: state.records,
           salary: state.salary,
@@ -4423,7 +5460,12 @@
           budgets: state.budgets,
           recurring: state.recurring,
           initialBalance: state.initialBalance,
-          installments: state.installments
+          installments: state.installments,
+          goals: state.goals,
+          merchantRules: state.merchantRules,
+          ledgers: state.ledgers,
+          ratesData: state.ratesData,
+          trash: state.trash
         };
         downloadFile(JSON.stringify(payload, null, 2), `ledger-backup-${getTodayStr()}.json`, 'application/json;charset=utf-8');
         showToast(`已导出 ${state.records.length} 条记录及全部配置`);
@@ -4596,6 +5638,9 @@
           const toAccId = document.getElementById('entry-to-account').value;
           if (isTr && accId === toAccId) { showToast('转出和转入账户不能相同'); return; }
           const noteVal = document.getElementById('entry-note').value;
+          const curCode = document.getElementById('entry-currency').value || 'CNY';
+          const fxRate = curCode === 'CNY' ? 1 : (state.ratesData.rates[curCode] || 1);
+          const baseAmount = Math.round(amountVal * fxRate * 100) / 100;
 
           const spType = isTr ? '' : document.getElementById('entry-special-type').value;
           let special = null;
@@ -4605,9 +5650,9 @@
               party: document.getElementById('entry-special-party').value,
               status: 'pending',
               people: document.getElementById('entry-special-people').value,
-              total: amountVal,
+              total: baseAmount,
               myShare: document.getElementById('entry-special-share').value !== '' ? parseFloat(document.getElementById('entry-special-share').value) : undefined
-            }, amountVal);
+            }, baseAmount);
           }
 
           // Credit card installment split
@@ -4619,12 +5664,12 @@
 
           if (periods > 1) {
             const instId = generateId('inst');
-            state.installments.push({ id: instId, accountId: accId, note: noteVal, category: state.entryCategory, totalAmount: amountVal, periods, feeTotal, startDate: dateVal, createdAt: Date.now() });
+            state.installments.push({ id: instId, accountId: accId, note: noteVal, category: state.entryCategory, totalAmount: baseAmount, periods, feeTotal, startDate: dateVal, createdAt: Date.now() });
             writeJSON(INSTALLMENTS_KEY, state.installments);
-            const perPrincipal = Math.floor((amountVal / periods) * 100) / 100;
+            const perPrincipal = Math.floor((baseAmount / periods) * 100) / 100;
             const perFee = Math.round((feeTotal / periods) * 100) / 100;
             for (let i = 0; i < periods; i++) {
-              const pAmt = i === periods - 1 ? Math.round((amountVal - perPrincipal * (periods - 1) + perFee) * 100) / 100 : Math.round((perPrincipal + perFee) * 100) / 100;
+              const pAmt = i === periods - 1 ? Math.round((baseAmount - perPrincipal * (periods - 1) + perFee) * 100) / 100 : Math.round((perPrincipal + perFee) * 100) / 100;
               state.records.push(normalizeRecord({
                 id: generateId('tx'),
                 type: 'expense',
@@ -4636,6 +5681,10 @@
                 accountId: accId,
                 tags: state.entryTags.slice(),
                 createdAt: Date.now() + i,
+                ledgerId: activeLedgerId(),
+                currency: curCode,
+                origAmount: curCode === 'CNY' ? pAmt : Math.round((amountVal / periods) * 100) / 100,
+                rate: fxRate,
                 installmentId: instId,
                 installmentIndex: i + 1,
                 installmentTotal: periods
@@ -4646,7 +5695,7 @@
             const rec = normalizeRecord({
               id: generateId('tx'),
               type: state.entryType,
-              amount: amountVal,
+              amount: baseAmount,
               category: isTr ? '转账' : state.entryCategory,
               subCategory: isTr ? '' : state.entrySubCategory,
               note: noteVal,
@@ -4655,9 +5704,16 @@
               toAccountId: isTr ? toAccId : '',
               tags: state.entryTags.slice(),
               special,
+              ledgerId: activeLedgerId(),
+              currency: curCode,
+              origAmount: amountVal,
+              rate: fxRate,
               createdAt: Date.now()
             });
             state.records.push(rec);
+            if (!isTr && noteVal.trim()) {
+              learnMerchantRule(noteVal, state.entryType, state.entryCategory, state.entrySubCategory, accId);
+            }
             showToast(isTr ? `已转账 ${formatMoney(rec.amount)}` : `已记录 ${rec.type === 'income' ? '+' : '-'}${formatMoney(rec.amount)}`);
           }
 
@@ -4665,6 +5721,8 @@
           state.selectedMonth = dateVal.slice(0, 7);
           document.getElementById('entry-amount').value = '';
           document.getElementById('entry-note').value = '';
+          document.getElementById('entry-currency').value = 'CNY';
+          document.getElementById('entry-fx-preview').hidden = true;
           document.getElementById('entry-inst-periods').value = '1';
           document.getElementById('entry-inst-fee').value = '';
           document.getElementById('entry-special-type').value = '';
@@ -4680,9 +5738,8 @@
         document.getElementById('month-picker').addEventListener('change', (e) => { if (/^\d{4}-\d{2}$/.test(e.target.value)) { state.selectedMonth = e.target.value; renderHome(); } });
         document.getElementById('jump-current-month').addEventListener('click', () => { state.selectedMonth = getTodayStr().slice(0, 7); renderHome(); });
 
-        // Home shortcuts
+        // Home shortcuts (budget settings moved exclusively to Manage tab)
         document.getElementById('open-init-bal-btn').addEventListener('click', openInitBalModal);
-        document.getElementById('home-budget-strip').addEventListener('click', openBudgetModal);
         document.getElementById('open-cat-quick').addEventListener('click', () => openCategoryModal(state.entryType === 'income' ? 'income' : 'expense'));
 
         // Filter panel
@@ -4912,7 +5969,12 @@
             const v = parseFloat(inp.value) || 0;
             if (v > 0) cats[inp.dataset.budgetCat] = v;
           });
-          state.budgets = { monthly: Math.max(0, parseFloat(document.getElementById('budget-monthly-input').value) || 0), categories: cats };
+          state.budgets = {
+            monthly: Math.max(0, parseFloat(document.getElementById('budget-monthly-input').value) || 0),
+            rollover: document.getElementById('budget-rollover-toggle').checked,
+            rolloverNegative: document.getElementById('budget-rollover-neg').checked,
+            categories: cats
+          };
           writeJSON(BUDGETS_KEY, state.budgets);
           document.getElementById('budget-backdrop').hidden = true;
           switchTab(state.activeTab);
@@ -5076,7 +6138,640 @@
 
         // Check ?raw= OCR parameter
         const rawParam = extractRawQueryParam();
-        if (rawParam) openModal('ocr', parseOcrText(rawParam));
+        if (rawParam) {
+          const parsedOcr = parseOcrText(rawParam);
+          const ruleHit = matchMerchantRule(`${parsedOcr.note || ''} ${parsedOcr.raw || ''}`);
+          if (ruleHit) {
+            parsedOcr.type = ruleHit.type;
+            parsedOcr.category = ruleHit.category;
+            parsedOcr.subCategory = ruleHit.subCategory || '';
+            if (ruleHit.accountId) parsedOcr.accountId = ruleHit.accountId;
+          }
+          openModal('ocr', parsedOcr);
+        }
+
+        /* ---------- v1.1.0 Initialization & Feature Wiring ---------- */
+        const loadedGoals = readJSON(GOALS_KEY, []);
+        state.goals = Array.isArray(loadedGoals) ? loadedGoals : [];
+        const loadedRules = readJSON(RULES_KEY, []);
+        state.merchantRules = Array.isArray(loadedRules) ? loadedRules : [];
+        const loadedLedgers = readJSON(LEDGERS_KEY, null);
+        if (loadedLedgers && Array.isArray(loadedLedgers.list) && loadedLedgers.list.length) {
+          state.ledgers = loadedLedgers;
+        }
+        const loadedRates = readJSON(RATES_KEY, null);
+        if (loadedRates && loadedRates.rates) {
+          state.ratesData = { updatedAt: loadedRates.updatedAt || '', rates: { ...DEFAULT_RATES, ...loadedRates.rates } };
+        }
+        const loadedPriv = readJSON(PRIVACY_KEY, null);
+        if (loadedPriv && typeof loadedPriv === 'object') {
+          state.privacy = { hideAmounts: Boolean(loadedPriv.hideAmounts), pinEnabled: Boolean(loadedPriv.pinEnabled), pinHash: loadedPriv.pinHash || '' };
+        }
+        const loadedTrash = readJSON(TRASH_KEY, []);
+        state.trash = Array.isArray(loadedTrash) ? loadedTrash : [];
+        pruneTrash();
+
+        updatePrivacyEyeUI();
+        updateLedgerPillUI();
+
+        // Privacy Eye
+        document.getElementById('privacy-eye-btn').addEventListener('click', () => {
+          state.privacy.hideAmounts = !state.privacy.hideAmounts;
+          writeJSON(PRIVACY_KEY, state.privacy);
+          updatePrivacyEyeUI();
+          switchTab(state.activeTab);
+        });
+
+        // Multi-currency preview & merchant rule auto-match
+        document.getElementById('entry-currency').addEventListener('change', () => updateFxPreview('entry-currency', 'entry-amount', 'entry-fx-preview'));
+        document.getElementById('entry-amount').addEventListener('input', () => updateFxPreview('entry-currency', 'entry-amount', 'entry-fx-preview'));
+        document.getElementById('entry-note').addEventListener('input', (e) => {
+          const hit = matchMerchantRule(e.target.value);
+          if (!hit || state.entryType === 'transfer') return;
+          state.entryType = hit.type;
+          state.entryCategory = hit.category;
+          state.entrySubCategory = hit.subCategory || '';
+          refreshEntryFormUI();
+          if (hit.accountId && getAccountById(hit.accountId)) {
+            document.getElementById('entry-account').value = hit.accountId;
+          }
+        });
+
+        // Ledger Pill & Multi-Ledger Manager
+        const renderLedgersModal = () => {
+          const listEl = document.getElementById('ledgers-list');
+          listEl.innerHTML = state.ledgers.list.map((l) => {
+            const cnt = state.records.filter((r) => (r.ledgerId || 'default') === l.id).length;
+            const isActive = l.id === activeLedgerId();
+            return `<div class="item-row">
+              <div class="item-main">
+                <div class="item-title"><span>${escapeHtml(l.name)}</span>${isActive ? '<span class="pill done">当前</span>' : ''}</div>
+                <div class="item-sub">${cnt} 条账单</div>
+              </div>
+              <div class="item-right">
+                ${!isActive ? `<button type="button" class="btn-sm primary" data-use-ledger="${escapeHtml(l.id)}">切换</button>` : ''}
+                ${l.id !== 'default' ? `<button type="button" class="btn-sm danger" data-del-ledger="${escapeHtml(l.id)}">删</button>` : ''}
+              </div>
+            </div>`;
+          }).join('');
+          listEl.querySelectorAll('[data-use-ledger]').forEach((b) => b.addEventListener('click', () => {
+            state.ledgers.activeId = b.dataset.useLedger;
+            writeJSON(LEDGERS_KEY, state.ledgers);
+            updateLedgerPillUI();
+            renderLedgersModal();
+            switchTab(state.activeTab);
+            showToast('已切换账本');
+          }));
+          listEl.querySelectorAll('[data-del-ledger]').forEach((b) => b.addEventListener('click', () => {
+            if (!window.confirm('删除账本将保留原账单在「日常账本」中，确定删除？')) return;
+            const lid = b.dataset.delLedger;
+            state.records.forEach((r) => { if ((r.ledgerId || 'default') === lid) r.ledgerId = 'default'; });
+            state.ledgers.list = state.ledgers.list.filter((l) => l.id !== lid);
+            if (state.ledgers.activeId === lid) state.ledgers.activeId = 'default';
+            writeJSON(STORAGE_KEY, state.records);
+            writeJSON(LEDGERS_KEY, state.ledgers);
+            updateLedgerPillUI();
+            renderLedgersModal();
+            switchTab(state.activeTab);
+          }));
+        };
+        const openLedgersModal = () => { renderLedgersModal(); document.getElementById('ledgers-backdrop').hidden = false; };
+        document.getElementById('ledger-pill').addEventListener('click', openLedgersModal);
+        document.getElementById('manage-ledgers').addEventListener('click', openLedgersModal);
+        document.getElementById('ledgers-close').addEventListener('click', () => { document.getElementById('ledgers-backdrop').hidden = true; });
+        document.getElementById('ledger-add-btn').addEventListener('click', () => {
+          const inp = document.getElementById('ledger-new-name');
+          const name = inp.value.trim().slice(0, 16);
+          if (!name) return;
+          const id = generateId('led');
+          state.ledgers.list.push({ id, name });
+          state.ledgers.activeId = id;
+          writeJSON(LEDGERS_KEY, state.ledgers);
+          inp.value = '';
+          updateLedgerPillUI();
+          renderLedgersModal();
+          switchTab(state.activeTab);
+          showToast(`已新建并切换到「${name}」`);
+        });
+
+        // Multi-Currency Rates Manager
+        const renderRatesModal = () => {
+          document.getElementById('rates-updated').textContent = state.ratesData.updatedAt ? `最近更新：${state.ratesData.updatedAt}` : '内置离线参考汇率（可手动修改）';
+          const box = document.getElementById('rates-fields');
+          box.innerHTML = Object.keys(DEFAULT_RATES).filter((c) => c !== 'CNY').map((c) => `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+              <span style="font-size:13.5px;font-weight:600">1 ${c} = ? CNY</span>
+              <input type="number" class="field-input" style="max-width:140px" data-rate-code="${c}" step="0.0001" min="0.0001" value="${state.ratesData.rates[c] || DEFAULT_RATES[c]}">
+            </div>`).join('');
+        };
+        document.getElementById('manage-rates').addEventListener('click', () => { renderRatesModal(); document.getElementById('rates-backdrop').hidden = false; });
+        document.getElementById('rates-close').addEventListener('click', () => { document.getElementById('rates-backdrop').hidden = true; });
+        document.getElementById('rates-save-btn').addEventListener('click', () => {
+          document.querySelectorAll('[data-rate-code]').forEach((inp) => {
+            const v = parseFloat(inp.value);
+            if (Number.isFinite(v) && v > 0) state.ratesData.rates[inp.dataset.rateCode] = v;
+          });
+          state.ratesData.updatedAt = getTodayStr() + ' 手动';
+          writeJSON(RATES_KEY, state.ratesData);
+          document.getElementById('rates-backdrop').hidden = true;
+          renderManageTab();
+          showToast('汇率已保存');
+        });
+        document.getElementById('rates-online-btn').addEventListener('click', async () => {
+          try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 5000);
+            const res = await fetch('https://open.er-api.com/v6/latest/CNY', { signal: ctrl.signal });
+            clearTimeout(timer);
+            const data = await res.json();
+            if (data && data.rates) {
+              Object.keys(DEFAULT_RATES).filter((c) => c !== 'CNY').forEach((c) => {
+                if (data.rates[c] > 0) state.ratesData.rates[c] = Math.round((1 / data.rates[c]) * 10000) / 10000;
+              });
+              state.ratesData.updatedAt = getTodayStr();
+              writeJSON(RATES_KEY, state.ratesData);
+              renderRatesModal();
+              showToast('汇率已联网更新');
+            }
+          } catch (err) {
+            showToast('离线或网络超时，保持本地汇率');
+          }
+        });
+
+        // Smart Merchant Rules Manager
+        const renderRulesModal = () => {
+          const type = document.getElementById('rule-type').value;
+          const catSel = document.getElementById('rule-cat');
+          catSel.innerHTML = (state.categories[type] || []).map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          fillAccountSelect(document.getElementById('rule-acc'), '', true, '不指定账户');
+          const el = document.getElementById('rules-list');
+          el.innerHTML = state.merchantRules.length
+            ? state.merchantRules.map((r) => `<div class="item-row">
+                <div class="item-main">
+                  <div class="item-title">${escapeHtml(r.keyword)} ${r.autoLearned ? '<span class="pill">自动学习</span>' : ''}</div>
+                  <div class="item-sub">${r.type === 'income' ? '收入' : '支出'} → ${escapeHtml(r.category)}${r.accountId ? ' · ' + escapeHtml(getAccountName(r.accountId)) : ''}</div>
+                </div>
+                <button type="button" class="btn-sm danger" data-del-rule="${escapeHtml(r.id)}">删</button>
+              </div>`).join('')
+            : '<div class="muted">暂无规则（日常记账后自动学习常用商户）</div>';
+          el.querySelectorAll('[data-del-rule]').forEach((b) => b.addEventListener('click', () => {
+            state.merchantRules = state.merchantRules.filter((x) => x.id !== b.dataset.delRule);
+            writeJSON(RULES_KEY, state.merchantRules);
+            renderRulesModal();
+            renderManageTab();
+          }));
+        };
+        document.getElementById('manage-rules').addEventListener('click', () => { renderRulesModal(); document.getElementById('rules-backdrop').hidden = false; });
+        document.getElementById('rules-close').addEventListener('click', () => { document.getElementById('rules-backdrop').hidden = true; });
+        document.getElementById('rule-type').addEventListener('change', renderRulesModal);
+        document.getElementById('rule-add-btn').addEventListener('click', () => {
+          const kw = document.getElementById('rule-kw').value.trim();
+          if (!kw) return;
+          learnMerchantRule(kw, document.getElementById('rule-type').value, document.getElementById('rule-cat').value, '', document.getElementById('rule-acc').value);
+          document.getElementById('rule-kw').value = '';
+          renderRulesModal();
+          renderManageTab();
+          showToast('已保存规则');
+        });
+
+        // Goals & Zero-Based Allocation in Assets Tab
+        const renderGoalsAndZeroBased = () => {
+          const month = state.selectedMonth;
+          const today = getTodayStr();
+          const mRecs = ledgerRecords().filter((r) => r.date.startsWith(`${month}-`) && !isFutureRecurringRecord(r, today));
+          const mInc = mRecs.filter((r) => r.type === 'income').reduce((s, r) => s + r.amount, 0);
+          const mFixed = mRecs.filter((r) => r.type === 'expense' && r.recurringRuleId).reduce((s, r) => s + r.amount, 0);
+          const bInfo = computeBudgetWithRollover(month);
+          const available = mInc + (state.budgets.rollover ? bInfo.rollover : 0) - mFixed;
+          const goalSavedSum = state.goals.reduce((s, g) => s + (Number(g.savedAmount) || 0), 0);
+          const allocated = (Number(state.budgets.monthly) || 0) + goalSavedSum;
+          const unalloc = available - allocated;
+          const zbAv = document.getElementById('zb-available');
+          if (zbAv) {
+            zbAv.textContent = formatMoney(available);
+            document.getElementById('zb-allocated').textContent = formatMoney(allocated);
+            const uEl = document.getElementById('zb-unallocated');
+            uEl.textContent = formatMoney(unalloc);
+            uEl.className = `stat-value${unalloc >= 0 ? ' income' : ' expense'}`;
+          }
+          const gList = document.getElementById('goals-list');
+          if (!gList) return;
+          if (!state.goals.length) {
+            gList.innerHTML = '<div class="muted">暂无存钱目标，点击右上角新建</div>';
+            return;
+          }
+          gList.innerHTML = state.goals.map((g) => {
+            const pct = g.targetAmount > 0 ? Math.min(100, (g.savedAmount / g.targetAmount) * 100) : 0;
+            const remain = Math.max(0, g.targetAmount - g.savedAmount);
+            return `<div style="padding:10px 0;border-bottom:1px solid var(--border)">
+              <div class="item-row" style="border:none;padding:0 0 6px">
+                <div class="item-main">
+                  <div class="item-title">${escapeHtml(g.name)} <span class="pill">${pct.toFixed(0)}%</span></div>
+                  <div class="item-sub">已存 ${formatMoney(g.savedAmount)} / 目标 ${formatMoney(g.targetAmount)}${remain > 0 ? ' · 还差 ' + formatMoney(remain) : ' · 已达成'}${g.targetDate ? ' · 截止 ' + g.targetDate : ''}</div>
+                </div>
+                <div class="item-right">
+                  <button type="button" class="btn-sm income" data-dep-goal="${escapeHtml(g.id)}">划拨</button>
+                  <button type="button" class="btn-sm danger" data-del-goal="${escapeHtml(g.id)}">删</button>
+                </div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct.toFixed(1)}%"></div></div>
+            </div>`;
+          }).join('');
+          gList.querySelectorAll('[data-dep-goal]').forEach((b) => b.addEventListener('click', () => {
+            const g = state.goals.find((x) => x.id === b.dataset.depGoal);
+            if (!g) return;
+            const s = window.prompt(`向目标「${g.name}」划拨存入金额（元）：`, '100');
+            const v = parseFloat(s);
+            if (!Number.isFinite(v) || v === 0) return;
+            g.savedAmount = Math.max(0, Math.round(((g.savedAmount || 0) + v) * 100) / 100);
+            writeJSON(GOALS_KEY, state.goals);
+            renderGoalsAndZeroBased();
+            showToast('目标进度已更新');
+          }));
+          gList.querySelectorAll('[data-del-goal]').forEach((b) => b.addEventListener('click', () => {
+            state.goals = state.goals.filter((x) => x.id !== b.dataset.delGoal);
+            writeJSON(GOALS_KEY, state.goals);
+            renderGoalsAndZeroBased();
+          }));
+        };
+        const origRenderAssets = renderAssetsTab;
+        renderAssetsTab = function () { origRenderAssets(); renderGoalsAndZeroBased(); };
+        document.getElementById('add-goal-btn').addEventListener('click', () => {
+          document.getElementById('goal-name').value = '';
+          document.getElementById('goal-target').value = '';
+          document.getElementById('goal-saved').value = '0';
+          document.getElementById('goal-date').value = '';
+          document.getElementById('goal-backdrop').hidden = false;
+        });
+        document.getElementById('goal-close').addEventListener('click', () => { document.getElementById('goal-backdrop').hidden = true; });
+        document.getElementById('goal-cancel').addEventListener('click', () => { document.getElementById('goal-backdrop').hidden = true; });
+        document.getElementById('goal-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = document.getElementById('goal-name').value.trim();
+          const targetAmount = parseFloat(document.getElementById('goal-target').value);
+          if (!name || !Number.isFinite(targetAmount) || targetAmount <= 0) { showToast('请输入有效目标与金额'); return; }
+          state.goals.push({
+            id: generateId('goal'),
+            name,
+            targetAmount: Math.round(targetAmount * 100) / 100,
+            savedAmount: Math.max(0, parseFloat(document.getElementById('goal-saved').value) || 0),
+            targetDate: document.getElementById('goal-date').value || '',
+            createdAt: Date.now()
+          });
+          writeJSON(GOALS_KEY, state.goals);
+          document.getElementById('goal-backdrop').hidden = true;
+          renderGoalsAndZeroBased();
+          showToast('已添加存钱目标');
+        });
+
+        // CSV Import (RFC-4180 + UTF-8/GBK fallback + Mapping + Dedupe)
+        const parseCsvText = (text) => {
+          const rows = [];
+          let row = [], cell = '', inQ = false;
+          for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            if (inQ) {
+              if (ch === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+              else if (ch === '"') inQ = false;
+              else cell += ch;
+            } else {
+              if (ch === '"') inQ = true;
+              else if (ch === ',') { row.push(cell.trim()); cell = ''; }
+              else if (ch === '\n' || ch === '\r') {
+                if (ch === '\r' && text[i + 1] === '\n') i++;
+                row.push(cell.trim()); cell = '';
+                if (row.some((c) => c !== '')) rows.push(row);
+                row = [];
+              } else cell += ch;
+            }
+          }
+          if (cell !== '' || row.length) { row.push(cell.trim()); if (row.some((c) => c !== '')) rows.push(row); }
+          return rows;
+        };
+        document.getElementById('manage-import-csv').addEventListener('click', () => {
+          document.getElementById('import-csv-file').value = '';
+          document.getElementById('import-csv-file').click();
+        });
+        document.getElementById('import-csv-file').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            const buf = reader.result;
+            let text = '';
+            try { text = new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+            catch (err) { text = new TextDecoder('gbk').decode(buf); }
+            text = text.replace(/^\uFEFF/, '');
+            const allRows = parseCsvText(text);
+            let hIdx = allRows.findIndex((r) => r.length >= 3 && r.some((c) => /时间|日期|交易时间|date/i.test(c)) && r.some((c) => /金额|amount/i.test(c)));
+            if (hIdx === -1) hIdx = 0;
+            const headers = allRows[hIdx] || [];
+            const dataRows = allRows.slice(hIdx + 1).filter((r) => r.length >= 2);
+            if (!headers.length || !dataRows.length) { showToast('未识别到有效 CSV 数据'); return; }
+            state.csvParsed = { headers, dataRows };
+            document.getElementById('csv-meta-info').textContent = `已识别 ${dataRows.length} 行数据（表头第 ${hIdx + 1} 行）`;
+            const preview = dataRows.slice(0, 5);
+            document.getElementById('csv-preview-wrap').innerHTML = `<table class="csv-table"><thead><tr>${headers.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead><tbody>${preview.map((r) => `<tr>${headers.map((_, i) => `<td>${escapeHtml(r[i] || '')}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+            const fillMap = (id, regex) => {
+              const sel = document.getElementById(id);
+              sel.innerHTML = '<option value="-1">（不映射）</option>' + headers.map((h, i) => `<option value="${i}">${escapeHtml(h || '列' + (i + 1))}</option>`).join('');
+              const guess = headers.findIndex((h) => regex.test(h));
+              sel.value = String(guess);
+            };
+            fillMap('csv-col-date', /时间|日期|date/i);
+            fillMap('csv-col-amount', /金额|amount/i);
+            fillMap('csv-col-type', /收\/支|收支|类型|type/i);
+            fillMap('csv-col-cat', /分类|交易类型|category/i);
+            fillMap('csv-col-merchant', /交易对方|商户|merchant/i);
+            fillMap('csv-col-note', /商品|备注|说明|note/i);
+            document.getElementById('csv-import-backdrop').hidden = false;
+          };
+          reader.readAsArrayBuffer(file);
+        });
+        document.getElementById('csv-import-close').addEventListener('click', () => { document.getElementById('csv-import-backdrop').hidden = true; });
+        document.getElementById('csv-import-cancel').addEventListener('click', () => { document.getElementById('csv-import-backdrop').hidden = true; });
+        document.getElementById('csv-import-confirm').addEventListener('click', () => {
+          if (!state.csvParsed) return;
+          const ci = (id) => parseInt(document.getElementById(id).value, 10);
+          const iDate = ci('csv-col-date'), iAmt = ci('csv-col-amount'), iType = ci('csv-col-type');
+          const iCat = ci('csv-col-cat'), iMer = ci('csv-col-merchant'), iNote = ci('csv-col-note');
+          if (iAmt < 0) { showToast('请至少映射「金额列」'); return; }
+          const dedupe = document.getElementById('csv-dedupe').checked;
+          const existing = new Set(ledgerRecords().map((r) => `${r.date}|${r.amount.toFixed(2)}|${r.note}`));
+          let added = 0, skipped = 0;
+          for (const row of state.csvParsed.dataRows) {
+            const rawAmt = String(row[iAmt] || '').replace(/[¥￥,，\s]/g, '');
+            const num = parseFloat(rawAmt);
+            if (!Number.isFinite(num) || num === 0) continue;
+            const amount = Math.abs(num);
+            let type = 'expense';
+            if (iType >= 0) {
+              const tv = String(row[iType] || '');
+              if (/收|入|income/i.test(tv)) type = 'income';
+              else if (/不计|中性|转账|transfer/i.test(tv)) continue;
+            } else if (num > 0 && rawAmt.startsWith('+')) type = 'income';
+            let dateStr = getTodayStr();
+            if (iDate >= 0) {
+              const dm = String(row[iDate] || '').match(/(20\d{2})[-/.年](\d{1,2})[-/.月](\d{1,2})/);
+              if (dm) dateStr = `${dm[1]}-${pad2(dm[2])}-${pad2(dm[3])}`;
+            }
+            const note = [iMer >= 0 ? row[iMer] : '', iNote >= 0 ? row[iNote] : ''].filter(Boolean).join(' · ').slice(0, 80);
+            const sig = `${dateStr}|${amount.toFixed(2)}|${note}`;
+            if (dedupe && existing.has(sig)) { skipped++; continue; }
+            const cat = (iCat >= 0 && row[iCat]) ? String(row[iCat]).slice(0, 12) : suggestCategory(type, note);
+            state.records.push(normalizeRecord({ id: generateId('csv'), type, amount, category: cat, note, date: dateStr, ledgerId: activeLedgerId(), createdAt: Date.now() + added }));
+            existing.add(sig);
+            added++;
+          }
+          writeJSON(STORAGE_KEY, state.records);
+          document.getElementById('csv-import-backdrop').hidden = true;
+          renderHome();
+          showToast(`导入 ${added} 条${skipped ? '，跳过重复 ' + skipped + ' 条' : ''}`);
+        });
+
+        // Recap Frosted Glass Stacked Deck
+        const renderRecap = () => {
+          const isYear = state.recapMode === 'year';
+          document.getElementById('recap-mode-month').style.background = !isYear ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)';
+          document.getElementById('recap-mode-year').style.background = isYear ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)';
+          document.getElementById('recap-period-label').textContent = isYear ? `${state.recapYear}年度` : `${state.recapYear}年${state.recapMonth}月`;
+          document.getElementById('recap-expand-btn').textContent = state.recapExpanded ? '收起叠卡' : '展开全部';
+          const prefix = isYear ? `${state.recapYear}-` : `${state.recapYear}-${pad2(state.recapMonth)}-`;
+          const today = getTodayStr();
+          const exps = ledgerRecords().filter((r) => r.type === 'expense' && r.date.startsWith(prefix) && !isFutureRecurringRecord(r, today));
+          const catGroups = new Map();
+          for (const cat of Object.keys(RECAP_THEMES)) catGroups.set(cat, []);
+          for (const r of exps) {
+            if (!catGroups.has(r.category)) catGroups.set(r.category, []);
+            catGroups.get(r.category).push(r);
+          }
+          const cards = Array.from(catGroups.entries()).filter(([cat, arr]) => RECAP_THEMES[cat] || arr.length > 0).map(([cat, arr]) => {
+            const total = arr.reduce((s, x) => s + x.amount, 0);
+            const sorted = arr.slice().sort((a, b) => b.amount - a.amount);
+            const hi = sorted[0] || null;
+            const lo = sorted[sorted.length - 1] || null;
+            const theme = RECAP_THEMES[cat] || { key: 'other', bg: 'linear-gradient(135deg, #1f2937 0%, #374151 55%, #4b5563 100%)', icon: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>' };
+            return { cat, total, hi, lo, theme, count: arr.length };
+          });
+          if (state.recapIndex >= cards.length) state.recapIndex = 0;
+          const deck = document.getElementById('recap-deck');
+          deck.classList.toggle('expanded', state.recapExpanded);
+          deck.innerHTML = cards.map((c, idx) => {
+            const delta = idx - state.recapIndex;
+            const abs = Math.abs(delta);
+            let styleStr = `background:${c.theme.bg};`;
+            if (!state.recapExpanded) {
+              const tx = delta * 18;
+              const sc = Math.max(0.82, 1 - abs * 0.06);
+              const op = abs > 3 ? 0 : Math.max(0.25, 1 - abs * 0.25);
+              styleStr += `transform:translateX(${tx}px) scale(${sc});z-index:${cards.length - abs};opacity:${op};pointer-events:${idx === state.recapIndex ? 'auto' : 'none'};`;
+            }
+            const hiText = c.hi ? `${escapeHtml((c.hi.note || c.hi.category).slice(0, 10))} · ${formatMoney(c.hi.amount)}` : '暂无记录';
+            const loText = c.lo ? `${escapeHtml((c.lo.note || c.lo.category).slice(0, 10))} · ${formatMoney(c.lo.amount)}` : '暂无记录';
+            return `<div class="recap-card" style="${styleStr}" data-rc-idx="${idx}">
+              <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="" onerror="this.remove()">
+              <div class="recap-bg-scrim"></div>
+              <svg class="recap-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${c.theme.icon}</svg>
+              <div class="recap-content">
+                <div>
+                  <div class="recap-cat-tag">${escapeHtml(c.cat)} · ${c.count} 笔</div>
+                  <div class="recap-sub-label">${isYear ? '年度总花费' : '本月总花费'}</div>
+                  <div class="recap-total">${formatMoney(c.total)}</div>
+                </div>
+                <div class="recap-bottom">
+                  <div class="recap-stat-line"><span class="recap-stat-key">最高单笔</span><span class="recap-stat-val">${hiText}</span></div>
+                  <div class="recap-stat-line"><span class="recap-stat-key">最低单笔</span><span class="recap-stat-val">${loText}</span></div>
+                </div>
+              </div>
+            </div>`;
+          }).join('');
+          deck.querySelectorAll('.recap-card').forEach((card) => card.addEventListener('click', () => {
+            state.recapExpanded = !state.recapExpanded;
+            renderRecap();
+          }));
+          const dots = document.getElementById('recap-dots');
+          dots.hidden = state.recapExpanded;
+          dots.innerHTML = cards.map((_, i) => `<button type="button" class="recap-dot${i === state.recapIndex ? ' active' : ''}" data-rdot="${i}"></button>`).join('');
+          dots.querySelectorAll('[data-rdot]').forEach((d) => d.addEventListener('click', () => { state.recapIndex = Number(d.dataset.rdot); renderRecap(); }));
+        };
+        const openRecap = () => {
+          state.recapYear = state.analyticsYear;
+          state.recapMonth = state.analyticsMonth;
+          state.recapMode = state.analyticsPeriod === 'year' ? 'year' : 'month';
+          state.recapIndex = 0;
+          state.recapExpanded = false;
+          document.getElementById('recap-overlay').hidden = false;
+          renderRecap();
+        };
+        document.getElementById('recap-entry-card').addEventListener('click', openRecap);
+        document.getElementById('recap-close').addEventListener('click', () => { document.getElementById('recap-overlay').hidden = true; });
+        document.getElementById('recap-mode-month').addEventListener('click', () => { state.recapMode = 'month'; state.recapIndex = 0; renderRecap(); });
+        document.getElementById('recap-mode-year').addEventListener('click', () => { state.recapMode = 'year'; state.recapIndex = 0; renderRecap(); });
+        document.getElementById('recap-expand-btn').addEventListener('click', () => { state.recapExpanded = !state.recapExpanded; renderRecap(); });
+        document.getElementById('recap-prev').addEventListener('click', () => {
+          if (state.recapMode === 'year') state.recapYear--;
+          else { const ym = shiftMonth(`${state.recapYear}-${pad2(state.recapMonth)}`, -1); state.recapYear = Number(ym.slice(0, 4)); state.recapMonth = Number(ym.slice(5, 7)); }
+          renderRecap();
+        });
+        document.getElementById('recap-next').addEventListener('click', () => {
+          if (state.recapMode === 'year') state.recapYear++;
+          else { const ym = shiftMonth(`${state.recapYear}-${pad2(state.recapMonth)}`, 1); state.recapYear = Number(ym.slice(0, 4)); state.recapMonth = Number(ym.slice(5, 7)); }
+          renderRecap();
+        });
+        let recapStartX = 0;
+        const recapDeckEl = document.getElementById('recap-deck');
+        recapDeckEl.addEventListener('touchstart', (e) => { if (e.touches && e.touches.length === 1) recapStartX = e.touches[0].clientX; }, { passive: true });
+        recapDeckEl.addEventListener('touchend', (e) => {
+          if (state.recapExpanded || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - recapStartX;
+          const totalDots = document.querySelectorAll('#recap-dots .recap-dot').length;
+          if (Math.abs(dx) > 42 && totalDots > 0) {
+            if (dx < 0) state.recapIndex = (state.recapIndex + 1) % totalDots;
+            else state.recapIndex = (state.recapIndex - 1 + totalDots) % totalDots;
+            renderRecap();
+          }
+        }, { passive: true });
+
+        // Trash Manager
+        const renderTrashModal = () => {
+          pruneTrash();
+          const el = document.getElementById('trash-list');
+          el.innerHTML = state.trash.length
+            ? state.trash.map((it) => `<div class="item-row">
+                <div class="item-main">
+                  <div class="item-title">${escapeHtml(it.record.note || it.record.category)}</div>
+                  <div class="item-sub">${it.record.date} · ${formatMoney(it.record.amount)}</div>
+                </div>
+                <div class="item-right">
+                  <button type="button" class="btn-sm income" data-restore-trash="${escapeHtml(it.record.id)}">恢复</button>
+                  <button type="button" class="btn-sm danger" data-perm-trash="${escapeHtml(it.record.id)}">永久删</button>
+                </div>
+              </div>`).join('')
+            : '<div class="muted" style="text-align:center;padding:16px">回收站为空</div>';
+          el.querySelectorAll('[data-restore-trash]').forEach((b) => b.addEventListener('click', () => {
+            const found = state.trash.find((t) => t.record.id === b.dataset.restoreTrash);
+            if (!found) return;
+            state.trash = state.trash.filter((t) => t.record.id !== b.dataset.restoreTrash);
+            state.records.push(found.record);
+            writeJSON(STORAGE_KEY, state.records);
+            writeJSON(TRASH_KEY, state.trash);
+            renderTrashModal();
+            renderManageTab();
+            showToast('已恢复账单');
+          }));
+          el.querySelectorAll('[data-perm-trash]').forEach((b) => b.addEventListener('click', () => {
+            state.trash = state.trash.filter((t) => t.record.id !== b.dataset.permTrash);
+            writeJSON(TRASH_KEY, state.trash);
+            renderTrashModal();
+            renderManageTab();
+          }));
+        };
+        document.getElementById('manage-trash').addEventListener('click', () => { renderTrashModal(); document.getElementById('trash-backdrop').hidden = false; });
+        document.getElementById('trash-close').addEventListener('click', () => { document.getElementById('trash-backdrop').hidden = true; });
+        document.getElementById('trash-empty-btn').addEventListener('click', () => {
+          if (!state.trash.length || !window.confirm('确定永久清空回收站吗？')) return;
+          state.trash = [];
+          writeJSON(TRASH_KEY, state.trash);
+          renderTrashModal();
+          renderManageTab();
+          showToast('回收站已清空');
+        });
+
+        // Guide Modal
+        document.getElementById('manage-guide').addEventListener('click', () => { document.getElementById('guide-backdrop').hidden = false; });
+        document.getElementById('guide-close').addEventListener('click', () => { document.getElementById('guide-backdrop').hidden = true; });
+
+        // Optional 4-Digit PIN Settings & Lock Screen
+        document.getElementById('manage-pin').addEventListener('click', () => {
+          document.getElementById('pin-new-input').value = '';
+          document.getElementById('pin-settings-backdrop').hidden = false;
+        });
+        document.getElementById('pin-settings-close').addEventListener('click', () => { document.getElementById('pin-settings-backdrop').hidden = true; });
+        document.getElementById('pin-enable-btn').addEventListener('click', () => {
+          const pin = document.getElementById('pin-new-input').value.trim();
+          if (!/^\d{4}$/.test(pin)) { showToast('请输入 4 位纯数字'); return; }
+          state.privacy.pinEnabled = true;
+          state.privacy.pinHash = simpleHashPin(pin);
+          writeJSON(PRIVACY_KEY, state.privacy);
+          document.getElementById('pin-settings-backdrop').hidden = true;
+          renderManageTab();
+          showToast('已开启 4 位 PIN 密码锁');
+        });
+        document.getElementById('pin-disable-btn').addEventListener('click', () => {
+          state.privacy.pinEnabled = false;
+          state.privacy.pinHash = '';
+          writeJSON(PRIVACY_KEY, state.privacy);
+          document.getElementById('pin-settings-backdrop').hidden = true;
+          renderManageTab();
+          showToast('已关闭密码锁');
+        });
+        const updatePinDots = () => {
+          document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < state.pinBuffer.length));
+        };
+        if (state.privacy.pinEnabled && state.privacy.pinHash) {
+          document.getElementById('pin-lock-overlay').hidden = false;
+        }
+        document.getElementById('pin-pad').querySelectorAll('[data-pk]').forEach((btn) => btn.addEventListener('click', () => {
+          const k = btn.dataset.pk;
+          if (k === 'C') state.pinBuffer = '';
+          else if (k === 'DEL') state.pinBuffer = state.pinBuffer.slice(0, -1);
+          else if (state.pinBuffer.length < 4) state.pinBuffer += k;
+          updatePinDots();
+          if (state.pinBuffer.length === 4) {
+            if (simpleHashPin(state.pinBuffer) === state.privacy.pinHash) {
+              document.getElementById('pin-lock-overlay').hidden = true;
+              state.pinBuffer = '';
+              updatePinDots();
+            } else {
+              document.getElementById('pin-error-msg').textContent = '密码错误，请重试';
+              state.pinBuffer = '';
+              setTimeout(updatePinDots, 150);
+            }
+          }
+        }));
+
+        // First-launch Chat-Bubble Tour (basic features only)
+        const tourSteps = [
+          '顶部可以左右切换月份；最右侧的小眼睛图标可以一键隐藏/显示所有金额，防止旁人误看。',
+          '在「快速记账」卡片中输入金额（支持计算器）、选择分类、账户和日期，点「记一笔」即可完成。',
+          '下方「账单流水」支持点击查看详情与工时成本；误删账单会进入保留 30 天的回收站，底部可点「撤销」恢复。',
+          '底部导航可以切换到「统计」（图表/排行/复盘叠卡）、「资产」（多账户/目标）和「管理」（预算/设置/备份）。'
+        ];
+        const renderTourStep = () => {
+          document.getElementById('tour-step-tag').textContent = `快速上手 ${state.tourStep + 1}/${tourSteps.length}`;
+          document.getElementById('tour-text').textContent = tourSteps[state.tourStep];
+          document.getElementById('tour-next').textContent = state.tourStep === tourSteps.length - 1 ? '开始使用' : '知道了';
+        };
+        const finishTour = () => {
+          localStorage.setItem(TOUR_KEY, '1');
+          document.getElementById('tour-overlay').hidden = true;
+        };
+        document.getElementById('tour-skip').addEventListener('click', finishTour);
+        document.getElementById('tour-next').addEventListener('click', () => {
+          if (state.tourStep < tourSteps.length - 1) { state.tourStep++; renderTourStep(); }
+          else finishTour();
+        });
+        if (!localStorage.getItem(TOUR_KEY) && !state.privacy.pinEnabled) {
+          renderTourStep();
+          document.getElementById('tour-overlay').hidden = false;
+        }
+
+        // Prevent iOS Safari pinch-zoom and rapid double-tap zoom
+        document.addEventListener('gesturestart', (e) => { e.preventDefault(); });
+        document.addEventListener('gesturechange', (e) => { e.preventDefault(); });
+        document.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length > 1) e.preventDefault();
+        }, { passive: false });
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', (e) => {
+          const now = Date.now();
+          if (now - lastTouchEnd <= 300) {
+            const target = e.target;
+            const allowRapidTap = target && target.closest && target.closest('input, textarea, select, #calc-grid, .calc-key, .month-btn');
+            if (!allowRapidTap) e.preventDefault();
+          }
+          lastTouchEnd = now;
+        }, { passive: false });
 
         // Register Service Worker
         if ('serviceWorker' in navigator) {
