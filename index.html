@@ -1443,26 +1443,19 @@
     }
 
     .recap-deck {
+      --recap-card-h: clamp(220px, 32vh, 280px);
       position: relative;
       width: 100%;
-      height: 36vh;
-      min-height: 250px;
-      max-height: 340px;
+      height: calc(var(--recap-card-h) + 34px);
       touch-action: pan-y;
-    }
-
-    .recap-deck.expanded {
-      height: auto;
-      max-height: none;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-bottom: 24px;
     }
 
     .recap-card {
       position: absolute;
-      inset: 0;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--recap-card-h);
       border-radius: 24px;
       overflow: hidden;
       padding: 22px 20px;
@@ -1472,22 +1465,13 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      transform-origin: center bottom;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
       cursor: pointer;
       user-select: none;
       -webkit-user-select: none;
-    }
-
-    .recap-deck.expanded .recap-card {
-      position: relative;
-      inset: auto;
-      height: 32vh;
-      min-height: 220px;
-      max-height: 280px;
-      transform: none !important;
-      opacity: 1 !important;
-      z-index: auto !important;
-      pointer-events: auto !important;
     }
 
     .recap-bg-img {
@@ -6529,13 +6513,83 @@
           showToast(`导入 ${added} 条${skipped ? '，跳过重复 ' + skipped + ' 条' : ''}`);
         });
 
-        // Recap Frosted Glass Stacked Deck
-        const renderRecap = () => {
+        // Recap Frosted Glass Stacked Deck (60fps GPU-composited drag + momentum + stagger)
+        let recapCards = [];
+        let recapAnimTimer = null;
+        let recapSuppressClickUntil = 0;
+        let recapDrag = null;
+        const recapDeckEl = document.getElementById('recap-deck');
+        const RECAP_EASE_OUT = 'cubic-bezier(0.22, 1, 0.36, 1)';
+        const RECAP_EASE_SPRING = 'cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+        const getRecapCardEls = () => Array.from(recapDeckEl.querySelectorAll('.recap-card'));
+
+        const getStackPose = (depth) => {
+          if (depth === 0) return { x: 0, y: 0, s: 1, o: 1 };
+          if (depth === 1) return { x: 0, y: 12, s: 0.94, o: 0.82 };
+          if (depth === 2) return { x: 0, y: 24, s: 0.88, o: 0.56 };
+          return { x: 0, y: 32, s: 0.82, o: 0 };
+        };
+
+        const renderRecapDots = () => {
+          const dots = document.getElementById('recap-dots');
+          dots.hidden = state.recapExpanded || recapCards.length <= 1;
+          dots.innerHTML = recapCards.map((_, i) => `<button type="button" class="recap-dot${i === state.recapIndex ? ' active' : ''}" data-rdot="${i}"></button>`).join('');
+          dots.querySelectorAll('[data-rdot]').forEach((d) => d.addEventListener('click', () => {
+            if (recapAnimTimer) { clearTimeout(recapAnimTimer); recapAnimTimer = null; }
+            state.recapIndex = Number(d.dataset.rdot);
+            applyRecapLayout(true, 'ease');
+          }));
+        };
+
+        const applyRecapLayout = (animate, mode) => {
+          const els = getRecapCardEls();
+          const n = els.length;
+          if (!n) { recapDeckEl.style.height = '0px'; return; }
+
+          document.getElementById('recap-expand-btn').textContent = state.recapExpanded ? '收起叠卡' : '展开全部';
+          const tipEl = document.getElementById('recap-tip');
+          if (tipEl) tipEl.textContent = state.recapExpanded ? '点击任意卡片或顶部按钮收起叠卡' : '左右滑动切换分类 · 点击卡片展开全部';
+
+          const cardH = els[0].offsetHeight || Math.min(280, Math.max(220, Math.round(window.innerHeight * 0.32)));
+          const gap = 14;
+          recapDeckEl.classList.toggle('expanded', state.recapExpanded);
+          recapDeckEl.style.height = state.recapExpanded ? `${n * (cardH + gap) + 20}px` : `${cardH + 34}px`;
+
+          const timing = mode === 'spring'
+            ? `transform 420ms ${RECAP_EASE_SPRING}, opacity 300ms ease`
+            : `transform 400ms ${RECAP_EASE_OUT}, opacity 320ms ${RECAP_EASE_OUT}`;
+
+          els.forEach((el, idx) => {
+            if (state.recapExpanded) {
+              const delay = animate ? Math.min(idx, 6) * 35 : 0;
+              el.style.transition = animate ? timing : 'none';
+              el.style.transitionDelay = `${delay}ms`;
+              el.style.zIndex = String(n - idx);
+              el.style.opacity = '1';
+              el.style.pointerEvents = 'auto';
+              el.style.transform = `translate3d(0, ${idx * (cardH + gap)}px, 0) scale(1) rotate(0deg)`;
+            } else {
+              const depth = (idx - state.recapIndex + n) % n;
+              const pose = getStackPose(depth);
+              const delay = animate && mode !== 'spring' ? Math.min(depth, 5) * 30 : 0;
+              el.style.transition = animate ? timing : 'none';
+              el.style.transitionDelay = `${delay}ms`;
+              el.style.zIndex = String(n - depth);
+              el.style.opacity = String(pose.o);
+              el.style.pointerEvents = depth === 0 ? 'auto' : 'none';
+              el.style.transform = `translate3d(${pose.x}px, ${pose.y}px, 0) scale(${pose.s}) rotate(0deg)`;
+            }
+          });
+          renderRecapDots();
+        };
+
+        const buildRecapDeck = () => {
+          if (recapAnimTimer) { clearTimeout(recapAnimTimer); recapAnimTimer = null; }
           const isYear = state.recapMode === 'year';
           document.getElementById('recap-mode-month').style.background = !isYear ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)';
           document.getElementById('recap-mode-year').style.background = isYear ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.08)';
           document.getElementById('recap-period-label').textContent = isYear ? `${state.recapYear}年度` : `${state.recapYear}年${state.recapMonth}月`;
-          document.getElementById('recap-expand-btn').textContent = state.recapExpanded ? '收起叠卡' : '展开全部';
           const prefix = isYear ? `${state.recapYear}-` : `${state.recapYear}-${pad2(state.recapMonth)}-`;
           const today = getTodayStr();
           const exps = ledgerRecords().filter((r) => r.type === 'expense' && r.date.startsWith(prefix) && !isFutureRecurringRecord(r, today));
@@ -6545,7 +6599,7 @@
             if (!catGroups.has(r.category)) catGroups.set(r.category, []);
             catGroups.get(r.category).push(r);
           }
-          const cards = Array.from(catGroups.entries()).filter(([cat, arr]) => RECAP_THEMES[cat] || arr.length > 0).map(([cat, arr]) => {
+          recapCards = Array.from(catGroups.entries()).filter(([cat, arr]) => RECAP_THEMES[cat] || arr.length > 0).map(([cat, arr]) => {
             const total = arr.reduce((s, x) => s + x.amount, 0);
             const sorted = arr.slice().sort((a, b) => b.amount - a.amount);
             const hi = sorted[0] || null;
@@ -6553,22 +6607,12 @@
             const theme = RECAP_THEMES[cat] || { key: 'other', bg: 'linear-gradient(135deg, #1f2937 0%, #374151 55%, #4b5563 100%)', icon: '<circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/>' };
             return { cat, total, hi, lo, theme, count: arr.length };
           });
-          if (state.recapIndex >= cards.length) state.recapIndex = 0;
-          const deck = document.getElementById('recap-deck');
-          deck.classList.toggle('expanded', state.recapExpanded);
-          deck.innerHTML = cards.map((c, idx) => {
-            const delta = idx - state.recapIndex;
-            const abs = Math.abs(delta);
-            let styleStr = `background:${c.theme.bg};`;
-            if (!state.recapExpanded) {
-              const tx = delta * 18;
-              const sc = Math.max(0.82, 1 - abs * 0.06);
-              const op = abs > 3 ? 0 : Math.max(0.25, 1 - abs * 0.25);
-              styleStr += `transform:translateX(${tx}px) scale(${sc});z-index:${cards.length - abs};opacity:${op};pointer-events:${idx === state.recapIndex ? 'auto' : 'none'};`;
-            }
+          if (state.recapIndex >= recapCards.length) state.recapIndex = 0;
+
+          recapDeckEl.innerHTML = recapCards.map((c, idx) => {
             const hiText = c.hi ? `${escapeHtml((c.hi.note || c.hi.category).slice(0, 10))} · ${formatMoney(c.hi.amount)}` : '暂无记录';
             const loText = c.lo ? `${escapeHtml((c.lo.note || c.lo.category).slice(0, 10))} · ${formatMoney(c.lo.amount)}` : '暂无记录';
-            return `<div class="recap-card" style="${styleStr}" data-rc-idx="${idx}">
+            return `<div class="recap-card" style="background:${c.theme.bg};" data-rc-idx="${idx}">
               <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="" onerror="this.remove()">
               <div class="recap-bg-scrim"></div>
               <svg class="recap-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${c.theme.icon}</svg>
@@ -6585,15 +6629,148 @@
               </div>
             </div>`;
           }).join('');
-          deck.querySelectorAll('.recap-card').forEach((card) => card.addEventListener('click', () => {
+
+          recapDeckEl.querySelectorAll('.recap-card').forEach((card) => card.addEventListener('click', () => {
+            if (performance.now() < recapSuppressClickUntil) return;
             state.recapExpanded = !state.recapExpanded;
-            renderRecap();
+            applyRecapLayout(true, 'ease');
           }));
-          const dots = document.getElementById('recap-dots');
-          dots.hidden = state.recapExpanded;
-          dots.innerHTML = cards.map((_, i) => `<button type="button" class="recap-dot${i === state.recapIndex ? ' active' : ''}" data-rdot="${i}"></button>`).join('');
-          dots.querySelectorAll('[data-rdot]').forEach((d) => d.addEventListener('click', () => { state.recapIndex = Number(d.dataset.rdot); renderRecap(); }));
+
+          applyRecapLayout(false, 'ease');
         };
+
+        const renderRecap = () => buildRecapDeck();
+
+        const startRecapDrag = (clientX, clientY) => {
+          if (state.recapExpanded || recapCards.length <= 1) return;
+          if (recapAnimTimer) { clearTimeout(recapAnimTimer); recapAnimTimer = null; applyRecapLayout(false, 'ease'); }
+          recapDrag = {
+            startX: clientX,
+            startY: clientY,
+            dx: 0,
+            maxAbsDx: 0,
+            axisLock: null,
+            samples: [{ x: clientX, t: performance.now() }]
+          };
+        };
+
+        const moveRecapDrag = (clientX, clientY, ev) => {
+          if (!recapDrag || state.recapExpanded) return;
+          const dx = clientX - recapDrag.startX;
+          const dy = clientY - recapDrag.startY;
+          if (!recapDrag.axisLock) {
+            if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+            recapDrag.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
+          }
+          if (recapDrag.axisLock !== 'x') return;
+          if (ev && ev.cancelable) ev.preventDefault();
+
+          recapDrag.dx = dx;
+          recapDrag.maxAbsDx = Math.max(recapDrag.maxAbsDx, Math.abs(dx));
+          const now = performance.now();
+          recapDrag.samples.push({ x: clientX, t: now });
+          while (recapDrag.samples.length > 2 && now - recapDrag.samples[0].t > 100) recapDrag.samples.shift();
+
+          const els = getRecapCardEls();
+          const n = els.length;
+          if (!n) return;
+          const w = recapDeckEl.offsetWidth || 340;
+          const progress = Math.min(1, Math.abs(dx) / (w * 0.55));
+          const rot = Math.max(-6, Math.min(6, (dx / w) * 10));
+          const topIdx = state.recapIndex;
+          const nextIdx = dx < 0 ? (topIdx + 1) % n : (topIdx - 1 + n) % n;
+          const thirdIdx = dx < 0 ? (topIdx + 2) % n : (topIdx - 2 + n) % n;
+
+          const topEl = els[topIdx];
+          if (topEl) {
+            topEl.style.transition = 'none';
+            topEl.style.transitionDelay = '0ms';
+            topEl.style.zIndex = String(n + 2);
+            topEl.style.opacity = String(1 - Math.min(0.18, progress * 0.18));
+            topEl.style.transform = `translate3d(${dx}px, ${Math.min(18, Math.abs(dx) * 0.05)}px, 0) rotate(${rot}deg)`;
+          }
+          if (els[nextIdx] && nextIdx !== topIdx) {
+            const p1 = getStackPose(1);
+            const y = p1.y * (1 - progress);
+            const s = p1.s + (1 - p1.s) * progress;
+            const o = p1.o + (1 - p1.o) * progress;
+            els[nextIdx].style.transition = 'none';
+            els[nextIdx].style.transitionDelay = '0ms';
+            els[nextIdx].style.zIndex = String(n + 1);
+            els[nextIdx].style.opacity = String(o);
+            els[nextIdx].style.transform = `translate3d(0, ${y}px, 0) scale(${s}) rotate(0deg)`;
+          }
+          if (n > 2 && els[thirdIdx] && thirdIdx !== topIdx && thirdIdx !== nextIdx) {
+            const p2 = getStackPose(2);
+            const p1 = getStackPose(1);
+            const y = p2.y + (p1.y - p2.y) * progress;
+            const s = p2.s + (p1.s - p2.s) * progress;
+            const o = p2.o + (p1.o - p2.o) * progress;
+            els[thirdIdx].style.transition = 'none';
+            els[thirdIdx].style.transitionDelay = '0ms';
+            els[thirdIdx].style.zIndex = String(n);
+            els[thirdIdx].style.opacity = String(o);
+            els[thirdIdx].style.transform = `translate3d(0, ${y}px, 0) scale(${s}) rotate(0deg)`;
+          }
+        };
+
+        const endRecapDrag = () => {
+          if (!recapDrag) return;
+          const d = recapDrag;
+          recapDrag = null;
+          if (d.maxAbsDx > 8) recapSuppressClickUntil = performance.now() + 320;
+          if (d.axisLock !== 'x' || state.recapExpanded) return;
+
+          const els = getRecapCardEls();
+          const n = els.length;
+          if (n <= 1) return;
+          const w = recapDeckEl.offsetWidth || 340;
+          const first = d.samples[0];
+          const last = d.samples[d.samples.length - 1];
+          const dt = Math.max(1, last.t - first.t);
+          const vx = (last.x - first.x) / dt; // px/ms
+
+          const shouldCommit = Math.abs(d.dx) > w * 0.25 || Math.abs(vx) > 0.35;
+          if (shouldCommit) {
+            const dir = (Math.abs(vx) > 0.35 ? Math.sign(vx) : Math.sign(d.dx)) || -1;
+            const oldIdx = state.recapIndex;
+            const newIdx = dir < 0 ? (oldIdx + 1) % n : (oldIdx - 1 + n) % n;
+            const next2Idx = dir < 0 ? (newIdx + 1) % n : (newIdx - 1 + n) % n;
+
+            const oldEl = els[oldIdx];
+            if (oldEl) {
+              oldEl.style.transition = `transform 400ms ${RECAP_EASE_OUT}, opacity 340ms ${RECAP_EASE_OUT}`;
+              oldEl.style.transitionDelay = '0ms';
+              oldEl.style.transform = `translate3d(${dir * (w + 160)}px, 24px, 0) rotate(${dir * 10}deg)`;
+              oldEl.style.opacity = '0';
+            }
+            if (els[newIdx]) {
+              els[newIdx].style.transition = `transform 380ms ${RECAP_EASE_OUT}, opacity 320ms ${RECAP_EASE_OUT}`;
+              els[newIdx].style.transitionDelay = '0ms';
+              els[newIdx].style.zIndex = String(n + 1);
+              els[newIdx].style.transform = 'translate3d(0, 0, 0) scale(1) rotate(0deg)';
+              els[newIdx].style.opacity = '1';
+            }
+            if (n > 2 && els[next2Idx] && next2Idx !== oldIdx) {
+              const p1 = getStackPose(1);
+              els[next2Idx].style.transition = `transform 380ms ${RECAP_EASE_OUT}, opacity 320ms ${RECAP_EASE_OUT}`;
+              els[next2Idx].style.transitionDelay = '0ms';
+              els[next2Idx].style.zIndex = String(n);
+              els[next2Idx].style.transform = `translate3d(0, ${p1.y}px, 0) scale(${p1.s}) rotate(0deg)`;
+              els[next2Idx].style.opacity = String(p1.o);
+            }
+
+            state.recapIndex = newIdx;
+            renderRecapDots();
+            recapAnimTimer = setTimeout(() => {
+              recapAnimTimer = null;
+              applyRecapLayout(false, 'ease');
+            }, 390);
+          } else {
+            applyRecapLayout(true, 'spring');
+          }
+        };
+
         const openRecap = () => {
           state.recapYear = state.analyticsYear;
           state.recapMonth = state.analyticsMonth;
@@ -6601,36 +6778,53 @@
           state.recapIndex = 0;
           state.recapExpanded = false;
           document.getElementById('recap-overlay').hidden = false;
-          renderRecap();
+          buildRecapDeck();
         };
         document.getElementById('recap-entry-card').addEventListener('click', openRecap);
-        document.getElementById('recap-close').addEventListener('click', () => { document.getElementById('recap-overlay').hidden = true; });
-        document.getElementById('recap-mode-month').addEventListener('click', () => { state.recapMode = 'month'; state.recapIndex = 0; renderRecap(); });
-        document.getElementById('recap-mode-year').addEventListener('click', () => { state.recapMode = 'year'; state.recapIndex = 0; renderRecap(); });
-        document.getElementById('recap-expand-btn').addEventListener('click', () => { state.recapExpanded = !state.recapExpanded; renderRecap(); });
+        document.getElementById('recap-close').addEventListener('click', () => {
+          if (recapAnimTimer) { clearTimeout(recapAnimTimer); recapAnimTimer = null; }
+          document.getElementById('recap-overlay').hidden = true;
+        });
+        document.getElementById('recap-mode-month').addEventListener('click', () => { state.recapMode = 'month'; state.recapIndex = 0; buildRecapDeck(); });
+        document.getElementById('recap-mode-year').addEventListener('click', () => { state.recapMode = 'year'; state.recapIndex = 0; buildRecapDeck(); });
+        document.getElementById('recap-expand-btn').addEventListener('click', () => {
+          if (recapAnimTimer) { clearTimeout(recapAnimTimer); recapAnimTimer = null; }
+          state.recapExpanded = !state.recapExpanded;
+          applyRecapLayout(true, 'ease');
+        });
         document.getElementById('recap-prev').addEventListener('click', () => {
           if (state.recapMode === 'year') state.recapYear--;
           else { const ym = shiftMonth(`${state.recapYear}-${pad2(state.recapMonth)}`, -1); state.recapYear = Number(ym.slice(0, 4)); state.recapMonth = Number(ym.slice(5, 7)); }
-          renderRecap();
+          buildRecapDeck();
         });
         document.getElementById('recap-next').addEventListener('click', () => {
           if (state.recapMode === 'year') state.recapYear++;
           else { const ym = shiftMonth(`${state.recapYear}-${pad2(state.recapMonth)}`, 1); state.recapYear = Number(ym.slice(0, 4)); state.recapMonth = Number(ym.slice(5, 7)); }
-          renderRecap();
+          buildRecapDeck();
         });
-        let recapStartX = 0;
-        const recapDeckEl = document.getElementById('recap-deck');
-        recapDeckEl.addEventListener('touchstart', (e) => { if (e.touches && e.touches.length === 1) recapStartX = e.touches[0].clientX; }, { passive: true });
-        recapDeckEl.addEventListener('touchend', (e) => {
-          if (state.recapExpanded || !e.changedTouches || !e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - recapStartX;
-          const totalDots = document.querySelectorAll('#recap-dots .recap-dot').length;
-          if (Math.abs(dx) > 42 && totalDots > 0) {
-            if (dx < 0) state.recapIndex = (state.recapIndex + 1) % totalDots;
-            else state.recapIndex = (state.recapIndex - 1 + totalDots) % totalDots;
-            renderRecap();
-          }
+
+        // Touch events (mobile)
+        recapDeckEl.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) startRecapDrag(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
+        recapDeckEl.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches.length === 1) moveRecapDrag(e.touches[0].clientX, e.touches[0].clientY, e);
+        }, { passive: false });
+        recapDeckEl.addEventListener('touchend', endRecapDrag, { passive: true });
+        recapDeckEl.addEventListener('touchcancel', endRecapDrag, { passive: true });
+
+        // Pointer events (desktop mouse / pen)
+        recapDeckEl.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch' || e.button !== 0) return;
+          if (recapDeckEl.setPointerCapture) { try { recapDeckEl.setPointerCapture(e.pointerId); } catch (err) {} }
+          startRecapDrag(e.clientX, e.clientY);
+        });
+        recapDeckEl.addEventListener('pointermove', (e) => {
+          if (e.pointerType === 'touch') return;
+          moveRecapDrag(e.clientX, e.clientY, e);
+        });
+        recapDeckEl.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') endRecapDrag(); });
+        recapDeckEl.addEventListener('pointercancel', (e) => { if (e.pointerType !== 'touch') endRecapDrag(); });
 
         // Trash Manager
         const renderTrashModal = () => {
