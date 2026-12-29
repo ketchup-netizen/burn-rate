@@ -1,0 +1,19 @@
+{
+  "name": "极简记账",
+  "short_name": "记账",
+  "description": "极简离线记账 PWA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7f8",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111827'/%3E%3Cpath d='M52 54h76M52 80h76M90 80v54M62 104h56' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='90' cy='54' r='4' fill='%23ffffff'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
