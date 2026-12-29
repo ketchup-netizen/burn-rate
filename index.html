@@ -11,8 +11,8 @@
   <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)">
   <title>极简记账</title>
   <link rel="manifest" href="./manifest.json">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111827'/%3E%3Cpath d='M52 54h76M52 80h76M90 80v54M62 104h56' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
-  <link rel="apple-touch-icon" id="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111827'/%3E%3Cpath d='M52 54h76M52 80h76M90 80v54M62 104h56' stroke='%23ffffff' stroke-width='12' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e2430'/%3E%3Cstop offset='100%25' stop-color='%230c0e12'/%3E%3C/linearGradient%3E%3ClinearGradient id='spark' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%23e6fff5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Crect x='2' y='2' width='176' height='176' rx='40' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='2'/%3E%3Crect x='40' y='92' width='18' height='48' rx='9' fill='%23ffffff' fill-opacity='0.38'/%3E%3Crect x='68' y='70' width='18' height='70' rx='9' fill='%23ffffff' fill-opacity='0.68'/%3E%3Crect x='96' y='50' width='18' height='90' rx='9' fill='%23ffffff'/%3E%3Cpath d='M138 38l-16 40h20l-18 54 34-62h-22l12-32z' fill='url(%23spark)'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231e2430'/%3E%3Cstop offset='100%25' stop-color='%230c0e12'/%3E%3C/linearGradient%3E%3ClinearGradient id='spark' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='55%25' stop-color='%2334d399'/%3E%3Cstop offset='100%25' stop-color='%23e6fff5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='42' fill='url(%23bg)'/%3E%3Crect x='2' y='2' width='176' height='176' rx='40' fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='2'/%3E%3Crect x='40' y='92' width='18' height='48' rx='9' fill='%23ffffff' fill-opacity='0.38'/%3E%3Crect x='68' y='70' width='18' height='70' rx='9' fill='%23ffffff' fill-opacity='0.68'/%3E%3Crect x='96' y='50' width='18' height='90' rx='9' fill='%23ffffff'/%3E%3Cpath d='M138 38l-16 40h20l-18 54 34-62h-22l12-32z' fill='url(%23spark)'/%3E%3C/svg%3E">
   <style>
     :root {
       color-scheme: light dark;
@@ -25,9 +25,9 @@
       --accent: #111827;
       --accent-text: #ffffff;
       --expense: #dc2626;
-      --expense-soft: rgba(220, 38, 38, 0.08);
+      --expense-soft: rgba(220, 38, 38, 0.09);
       --income: #059669;
-      --income-soft: rgba(5, 150, 105, 0.1);
+      --income-soft: rgba(5, 150, 105, 0.11);
       --danger: #dc2626;
       --shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
       --radius: 16px;
@@ -45,9 +45,9 @@
         --accent: #f3f4f6;
         --accent-text: #111827;
         --expense: #f87171;
-        --expense-soft: rgba(248, 113, 113, 0.14);
+        --expense-soft: rgba(248, 113, 113, 0.15);
         --income: #34d399;
-        --income-soft: rgba(52, 211, 153, 0.14);
+        --income-soft: rgba(52, 211, 153, 0.15);
         --danger: #f87171;
         --shadow: none;
       }
@@ -64,9 +64,9 @@
       --accent: #f3f4f6;
       --accent-text: #111827;
       --expense: #f87171;
-      --expense-soft: rgba(248, 113, 113, 0.14);
+      --expense-soft: rgba(248, 113, 113, 0.15);
       --income: #34d399;
-      --income-soft: rgba(52, 211, 153, 0.14);
+      --income-soft: rgba(52, 211, 153, 0.15);
       --danger: #f87171;
       --shadow: none;
     }
@@ -107,31 +107,34 @@
       align-items: center;
       justify-content: space-between;
       padding: 4px 2px;
+      gap: 8px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 17px;
+      font-weight: 650;
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .brand-dot {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 8px;
-      background: var(--accent);
-      color: var(--accent-text);
       display: grid;
       place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
     }
 
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .icon-btn {
@@ -139,17 +142,18 @@
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      height: 36px;
-      min-width: 36px;
-      padding: 0 9px;
+      height: 34px;
+      min-width: 34px;
+      padding: 0 8px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      font-size: 13px;
-      font-weight: 500;
+      font-size: 12px;
+      font-weight: 550;
       cursor: pointer;
+      white-space: nowrap;
       transition: opacity 0.15s ease, background 0.15s ease;
     }
 
@@ -158,8 +162,8 @@
     }
 
     .icon-btn svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       flex-shrink: 0;
     }
 
@@ -225,6 +229,12 @@
       background: var(--surface-subtle);
     }
 
+    .month-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .today-jump {
       appearance: none;
       border: 1px solid var(--border);
@@ -248,10 +258,26 @@
     }
 
     .stat {
+      appearance: none;
+      border: 1px solid transparent;
       background: var(--surface-subtle);
       border-radius: 12px;
       padding: 12px 10px;
       min-width: 0;
+      text-align: left;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .stat:active {
+      transform: scale(0.98);
+      border-color: var(--border);
+    }
+
+    .stat:hover {
+      border-color: var(--border);
     }
 
     .stat-label {
@@ -261,10 +287,14 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2px;
     }
 
     .stat-value {
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 650;
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.02em;
@@ -279,6 +309,26 @@
 
     .stat-value.income {
       color: var(--income);
+    }
+
+    .summary-hint {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .summary-hint-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11px;
+      font-weight: 550;
+      padding: 0;
+      cursor: pointer;
     }
 
     /* Quick Entry Form */
@@ -299,6 +349,10 @@
       padding: 3px;
       gap: 3px;
       margin-bottom: 12px;
+    }
+
+    .segmented.tri {
+      grid-template-columns: 1fr 1fr 1fr;
     }
 
     .seg-btn {
@@ -393,11 +447,33 @@
       color: var(--accent-text);
     }
 
+    .chip.chip-add {
+      border-style: dashed;
+      color: var(--text);
+      font-weight: 550;
+    }
+
     .field-row {
       display: grid;
       grid-template-columns: 1.4fr 1fr;
       gap: 8px;
       margin-bottom: 12px;
+    }
+
+    .field-row.equal {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .field-block {
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 550;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }
 
     .field-input {
@@ -433,6 +509,18 @@
 
     .submit-btn:active {
       opacity: 0.82;
+    }
+
+    .secondary-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
     }
 
     /* List Section */
@@ -476,16 +564,20 @@
       gap: 10px;
     }
 
+    .tx-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .tx-item:last-child {
+      border-bottom: none;
+    }
+
     .tx-row {
       display: flex;
       align-items: center;
       gap: 10px;
       padding: 10px 2px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tx-row:last-child {
-      border-bottom: none;
+      cursor: pointer;
     }
 
     .tx-badge {
@@ -494,7 +586,7 @@
       border-radius: 10px;
       display: grid;
       place-items: center;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       flex-shrink: 0;
     }
@@ -586,6 +678,44 @@
       height: 14px;
     }
 
+    .tx-detail {
+      margin: 0 2px 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-subtle);
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tx-detail-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tx-detail-value {
+      color: var(--text);
+      font-weight: 550;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .tx-work-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--income);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
     .empty-state {
       text-align: center;
       padding: 32px 12px;
@@ -600,6 +730,315 @@
       padding: 4px 0 8px;
     }
 
+    /* Salary preview card */
+    .rate-preview {
+      background: var(--surface-subtle);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .rate-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .rate-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+
+    .rate-item-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .rate-item-val {
+      font-size: 14px;
+      font-weight: 650;
+      color: var(--income);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Category Manager */
+    .cat-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      min-height: 36px;
+    }
+
+    .cat-manage-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .cat-del-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1;
+      padding: 0 2px;
+      cursor: pointer;
+    }
+
+    .cat-del-btn:hover,
+    .cat-del-btn:active {
+      color: var(--danger);
+    }
+
+    .cat-add-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .cat-add-btn {
+      appearance: none;
+      border: none;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Analytics Full-screen Overlay */
+    .overlay-page {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 90;
+      overflow-y: auto;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(36px, env(safe-area-inset-bottom));
+    }
+
+    .overlay-page[hidden] {
+      display: none;
+    }
+
+    .overlay-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .overlay-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 0;
+    }
+
+    .overlay-title {
+      font-size: 17px;
+      font-weight: 650;
+      margin: 0;
+    }
+
+    .period-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .period-label {
+      font-size: 15px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .meta-val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .meta-val.income {
+      color: var(--income);
+    }
+
+    .meta-val.expense {
+      color: var(--expense);
+    }
+
+    /* Stock-style Calendar */
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-cell {
+      appearance: none;
+      border: 1px solid transparent;
+      background: var(--surface-subtle);
+      border-radius: 9px;
+      padding: 6px 2px;
+      min-height: 50px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .cal-cell:active {
+      transform: scale(0.96);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .cal-cell.pos {
+      background: var(--income-soft);
+    }
+
+    .cal-cell.neg {
+      background: var(--expense-soft);
+    }
+
+    .cal-cell.today {
+      border-color: var(--text-secondary);
+    }
+
+    .cal-cell.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .cal-cell.future {
+      opacity: 0.6;
+    }
+
+    .cal-day-num {
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cal-day-val {
+      font-size: 9.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .cal-cell.pos .cal-day-val {
+      color: var(--income);
+    }
+
+    .cal-cell.neg .cal-day-val {
+      color: var(--expense);
+    }
+
+    .day-detail-box {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .day-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 13px;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-detail-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .day-mini-stat {
+      background: var(--surface-subtle);
+      border-radius: 9px;
+      padding: 8px 6px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .day-mini-label {
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .day-mini-val {
+      font-size: 12.5px;
+      font-weight: 650;
+    }
+
+    .day-mini-val.income { color: var(--income); }
+    .day-mini-val.expense { color: var(--expense); }
+
     /* Modal / Sheet */
     .modal-backdrop {
       position: fixed;
@@ -609,7 +1048,7 @@
       align-items: flex-end;
       justify-content: center;
       padding: 12px;
-      z-index: 100;
+      z-index: 120;
     }
 
     .modal-backdrop[hidden] {
@@ -681,18 +1120,6 @@
       margin-top: 4px;
     }
 
-    .secondary-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--text);
-      font-size: 15px;
-      font-weight: 600;
-      padding: 12px 16px;
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-    }
-
     /* Toast */
     .toast {
       position: fixed;
@@ -732,13 +1159,35 @@
     <header class="header">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <path d="M6 6h12M6 10.5h12M12 10.5v8M8 14.5h8"/>
+          <svg viewBox="0 0 180 180" width="28" height="28">
+            <defs>
+              <linearGradient id="logo-bg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#1e2430"/>
+                <stop offset="100%" stop-color="#0c0e12"/>
+              </linearGradient>
+              <linearGradient id="logo-spark" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#10b981"/>
+                <stop offset="55%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#e6fff5"/>
+              </linearGradient>
+            </defs>
+            <rect width="180" height="180" rx="42" fill="url(#logo-bg)"/>
+            <rect x="40" y="92" width="18" height="48" rx="9" fill="#ffffff" fill-opacity="0.38"/>
+            <rect x="68" y="70" width="18" height="70" rx="9" fill="#ffffff" fill-opacity="0.68"/>
+            <rect x="96" y="50" width="18" height="90" rx="9" fill="#ffffff"/>
+            <path d="M138 38l-16 40h20l-18 54 34-62h-22l12-32z" fill="url(#logo-spark)"/>
           </svg>
         </span>
         <span>极简记账</span>
       </div>
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="salary-btn" title="工资设置" aria-label="工资设置">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 7v5l3 2"/>
+          </svg>
+          <span>工资</span>
+        </button>
         <button type="button" class="icon-btn" id="theme-toggle" title="切换深浅主题" aria-label="切换深浅主题">
           <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
         </button>
@@ -746,13 +1195,11 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
           </svg>
-          <span>导出</span>
         </button>
         <button type="button" class="icon-btn" id="import-btn" title="导入 JSON 恢复" aria-label="导入 JSON 恢复">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 15V3m0 0l-4 4m4-4l4 4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
           </svg>
-          <span>导入</span>
         </button>
         <input type="file" id="import-file" accept=".json,application/json" class="sr-only">
       </div>
@@ -766,21 +1213,27 @@
           <input type="month" class="month-input" id="month-picker" aria-label="筛选月份">
           <button type="button" class="month-btn" id="next-month" aria-label="下个月">›</button>
         </div>
-        <button type="button" class="today-jump" id="jump-current-month" hidden>回到本月</button>
+        <div class="month-bar-right">
+          <button type="button" class="today-jump" id="jump-current-month" hidden>回到本月</button>
+        </div>
       </div>
       <div class="summary-grid">
-        <div class="stat">
-          <div class="stat-label" id="expense-label">本月支出</div>
+        <button type="button" class="stat" data-open-analytics="true" aria-label="查看支出详情">
+          <div class="stat-label"><span id="expense-label">本月支出</span></div>
           <div class="stat-value expense" id="sum-expense">¥0.00</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label" id="income-label">本月收入</div>
+        </button>
+        <button type="button" class="stat" data-open-analytics="true" aria-label="查看收入详情">
+          <div class="stat-label"><span id="income-label">本月收入</span></div>
           <div class="stat-value income" id="sum-income">¥0.00</div>
-        </div>
-        <div class="stat">
-          <div class="stat-label">结余</div>
+        </button>
+        <button type="button" class="stat" data-open-analytics="true" aria-label="查看结余详情">
+          <div class="stat-label"><span>结余</span></div>
           <div class="stat-value" id="sum-balance">¥0.00</div>
-        </div>
+        </button>
+      </div>
+      <div class="summary-hint">
+        <span id="salary-hint-text">未设置工资 · 可用于换算工时成本</span>
+        <button type="button" class="summary-hint-link" data-open-analytics="true">收支详情 / 日历 ›</button>
       </div>
     </section>
 
@@ -814,7 +1267,63 @@
       <div id="tx-list"></div>
     </section>
 
-    <div class="footer-note">数据仅保存在本机浏览器 · 支持离线使用与 ?raw= 快捷记账</div>
+    <div class="footer-note">点击支出记录可查看工时成本 · 数据仅保存在本机浏览器</div>
+  </div>
+
+  <!-- Analytics / Stock-Style Calendar Overlay Page -->
+  <div class="overlay-page" id="analytics-view" hidden role="dialog" aria-modal="true" aria-label="收支结余详情">
+    <div class="overlay-inner">
+      <div class="overlay-head">
+        <button type="button" class="icon-btn" id="analytics-back">‹ 返回</button>
+        <h2 class="overlay-title">收支结余详情</h2>
+        <button type="button" class="icon-btn" id="analytics-salary-btn">工资</button>
+      </div>
+
+      <section class="card">
+        <div class="segmented tri" id="period-tabs" role="tablist" aria-label="统计周期">
+          <button type="button" class="seg-btn active" data-period="month" role="tab" aria-selected="true">月</button>
+          <button type="button" class="seg-btn" data-period="quarter" role="tab" aria-selected="false">季</button>
+          <button type="button" class="seg-btn" data-period="year" role="tab" aria-selected="false">年</button>
+        </div>
+        <div class="period-nav">
+          <button type="button" class="month-btn" id="period-prev" aria-label="上一周期">‹</button>
+          <span class="period-label" id="period-label">2026年12月</span>
+          <button type="button" class="month-btn" id="period-next" aria-label="下一周期">›</button>
+        </div>
+        <div class="summary-grid">
+          <div class="stat" style="cursor:default">
+            <div class="stat-label">总支出</div>
+            <div class="stat-value expense" id="p-expense">¥0.00</div>
+          </div>
+          <div class="stat" style="cursor:default">
+            <div class="stat-label">手动收入</div>
+            <div class="stat-value income" id="p-income">¥0.00</div>
+          </div>
+          <div class="stat" style="cursor:default">
+            <div class="stat-label">结余</div>
+            <div class="stat-value" id="p-balance">¥0.00</div>
+          </div>
+        </div>
+        <div class="meta-strip">
+          <span>日均支出：<span class="meta-val" id="p-avg-expense">¥0.00</span></span>
+          <span>较上期结余：<span class="meta-val" id="p-diff">¥0.00</span></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="period-nav">
+          <button type="button" class="month-btn" id="cal-prev" aria-label="上个月日历">‹</button>
+          <span class="period-label" id="cal-month-label">2026年12月</span>
+          <button type="button" class="month-btn" id="cal-next" aria-label="下个月日历">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+
+        <div class="day-detail-box" id="cal-day-detail"></div>
+      </section>
+    </div>
   </div>
 
   <!-- Edit / OCR Confirmation Modal -->
@@ -854,6 +1363,92 @@
     </div>
   </div>
 
+  <!-- Salary Calculator Modal -->
+  <div class="modal-backdrop" id="salary-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="salary-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="salary-modal-title">工资设置 &amp; 工时换算</h3>
+        <button type="button" class="mini-btn" id="salary-close" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="salary-form" novalidate>
+        <div class="segmented" id="salary-mode-seg" role="tablist" aria-label="薪资模式">
+          <button type="button" class="seg-btn active" data-mode="net" role="tab" aria-selected="true">税后到手</button>
+          <button type="button" class="seg-btn" data-mode="gross" role="tab" aria-selected="false">税前估算</button>
+        </div>
+        <div class="field-block">
+          <label class="field-label" for="salary-monthly" id="salary-monthly-label">税后月薪（元）</label>
+          <input type="number" class="field-input" id="salary-monthly" inputmode="decimal" step="1" min="0" placeholder="例如 10000">
+        </div>
+        <div class="field-row equal">
+          <div>
+            <label class="field-label" for="salary-days">每月工作天数</label>
+            <input type="number" class="field-input" id="salary-days" inputmode="decimal" step="0.25" min="1" max="31" value="21.75">
+          </div>
+          <div>
+            <label class="field-label" for="salary-hours">每天工作小时数</label>
+            <input type="number" class="field-input" id="salary-hours" inputmode="decimal" step="0.5" min="1" max="24" value="8">
+          </div>
+        </div>
+        <div class="field-block">
+          <span class="field-label">日历计薪规则</span>
+          <div class="segmented" id="salary-rule-seg" style="margin-bottom:0" role="tablist" aria-label="计薪规则">
+            <button type="button" class="seg-btn active" data-rule="workdays" role="tab" aria-selected="true">仅工作日计薪</button>
+            <button type="button" class="seg-btn" data-rule="daily" role="tab" aria-selected="false">每天均摊</button>
+          </div>
+        </div>
+        <div class="rate-preview">
+          <div class="rate-note" id="salary-net-note">填入月薪后自动实时换算</div>
+          <div class="rate-grid">
+            <div class="rate-item">
+              <div class="rate-item-label">时薪</div>
+              <div class="rate-item-val" id="rate-hour">¥0.00</div>
+            </div>
+            <div class="rate-item">
+              <div class="rate-item-label">日薪</div>
+              <div class="rate-item-val" id="rate-day">¥0.00</div>
+            </div>
+            <div class="rate-item">
+              <div class="rate-item-label">每分钟</div>
+              <div class="rate-item-val" id="rate-min">¥0.00</div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="salary-clear">清空</button>
+          <button type="submit" class="submit-btn">保存设置</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Category Manager Modal -->
+  <div class="modal-backdrop" id="cat-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cat-modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="cat-modal-title">分类管理</h3>
+        <button type="button" class="mini-btn" id="cat-close" aria-label="关闭">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="segmented" id="cat-type-seg" role="tablist" aria-label="分类收支类型">
+        <button type="button" class="seg-btn active" data-type="expense" role="tab" aria-selected="true">支出分类</button>
+        <button type="button" class="seg-btn" data-type="income" role="tab" aria-selected="false">收入分类</button>
+      </div>
+      <div class="cat-list" id="cat-manage-list"></div>
+      <div class="cat-add-row">
+        <input type="text" class="field-input" id="cat-new-input" placeholder="新分类名称（支持 emoji）" maxlength="12" aria-label="新分类名称">
+        <button type="button" class="cat-add-btn" id="cat-add-submit">添加</button>
+      </div>
+      <div class="rate-note" style="margin-bottom:0">删除分类不会影响历史账单，历史账单仍显示原名称。</div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
   <script>
@@ -862,22 +1457,52 @@
 
       const STORAGE_KEY = 'minimal_ledger_records_v1';
       const THEME_KEY = 'minimal_ledger_theme_v1';
-      const CATEGORIES = {
-        expense: ['餐饮', '交通', '购物', '日用', '娱乐', '居住', '医疗', '其他'],
-        income: ['工资', '奖金', '兼职', '理财', '退款', '红包', '其他']
+      const SALARY_KEY = 'minimal_ledger_salary_v1';
+      const CATEGORIES_KEY = 'minimal_ledger_categories_v1';
+
+      const DEFAULT_CATEGORIES = {
+        expense: ['餐饮', '交通', '购物', '日用', '娱乐', '居住', '医疗'],
+        income: ['工资', '奖金', '兼职', '理财', '退款', '红包']
+      };
+
+      const DEFAULT_SALARY = {
+        monthlySalary: 0,
+        salaryMode: 'net', // 'net' | 'gross'
+        workDaysPerMonth: 21.75,
+        workHoursPerDay: 8,
+        payRule: 'workdays' // 'workdays' | 'daily'
       };
 
       const state = {
         records: [],
+        categories: cloneDefaultCategories(),
+        salary: { ...DEFAULT_SALARY },
         selectedMonth: getTodayStr().slice(0, 7),
         entryType: 'expense',
         entryCategory: '餐饮',
+        expandedTxId: null,
         modalMode: null, // 'edit' | 'ocr'
         editingId: null,
         modalType: 'expense',
-        modalCategory: '其他',
+        modalCategory: '餐饮',
+        salaryDraftMode: 'net',
+        salaryDraftRule: 'workdays',
+        catManageType: 'expense',
+        analyticsPeriod: 'month', // 'month' | 'quarter' | 'year'
+        analyticsYear: Number(getTodayStr().slice(0, 4)),
+        analyticsMonth: Number(getTodayStr().slice(5, 7)),
+        analyticsQuarter: Math.floor((Number(getTodayStr().slice(5, 7)) - 1) / 3) + 1,
+        calMonth: getTodayStr().slice(0, 7),
+        calSelectedDate: getTodayStr(),
         toastTimer: null
       };
+
+      function cloneDefaultCategories() {
+        return {
+          expense: DEFAULT_CATEGORIES.expense.slice(),
+          income: DEFAULT_CATEGORIES.income.slice()
+        };
+      }
 
       /* ---------- Date & Formatting Helpers ---------- */
       function pad2(n) {
@@ -887,6 +1512,10 @@
       function getTodayStr() {
         const d = new Date();
         return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function getDaysInMonth(year, month1to12) {
+        return new Date(year, month1to12, 0).getDate();
       }
 
       function isValidDateStr(str) {
@@ -909,6 +1538,21 @@
         return val < 0 ? `-¥${abs}` : `¥${abs}`;
       }
 
+      function formatCompactMoney(num) {
+        const val = Number(num) || 0;
+        const abs = Math.abs(val);
+        const sign = val < 0 ? '-' : '';
+        if (abs >= 10000) return `${sign}${(abs / 10000).toFixed(1)}w`;
+        if (abs >= 1000) return `${sign}${Math.round(abs)}`;
+        if (Number.isInteger(abs)) return `${sign}${abs}`;
+        return `${sign}${abs.toFixed(abs >= 100 ? 0 : 1)}`;
+      }
+
+      function firstGlyph(str) {
+        const arr = Array.from(String(str || ''));
+        return arr.length ? arr[0] : '账';
+      }
+
       function generateId() {
         return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
       }
@@ -928,13 +1572,89 @@
         return names[new Date(y, m - 1, d).getDay()];
       }
 
+      /* ---------- Salary Calculations ---------- */
+      function normalizeSalary(raw) {
+        if (!raw || typeof raw !== 'object') return { ...DEFAULT_SALARY };
+        const monthlySalary = Math.max(0, Number(raw.monthlySalary) || 0);
+        const salaryMode = raw.salaryMode === 'gross' ? 'gross' : 'net';
+        const workDaysPerMonth = Math.min(31, Math.max(1, Number(raw.workDaysPerMonth) || 21.75));
+        const workHoursPerDay = Math.min(24, Math.max(1, Number(raw.workHoursPerDay) || 8));
+        const payRule = raw.payRule === 'daily' ? 'daily' : 'workdays';
+        return { monthlySalary, salaryMode, workDaysPerMonth, workHoursPerDay, payRule };
+      }
+
+      function estimateNetFromGross(gross) {
+        if (gross <= 0) return 0;
+        // 简易中国标准：五险一金约按 17.5% 估算，起征点 5000，月度 7 级超额累进税率
+        const social = gross * 0.175;
+        const taxable = Math.max(0, gross - social - 5000);
+        let tax = 0;
+        if (taxable <= 3000) tax = taxable * 0.03;
+        else if (taxable <= 12000) tax = taxable * 0.1 - 210;
+        else if (taxable <= 25000) tax = taxable * 0.2 - 1410;
+        else if (taxable <= 35000) tax = taxable * 0.25 - 2660;
+        else if (taxable <= 55000) tax = taxable * 0.3 - 4410;
+        else if (taxable <= 80000) tax = taxable * 0.35 - 7160;
+        else tax = taxable * 0.45 - 15160;
+        return Math.max(0, Math.round((gross - social - tax) * 100) / 100);
+      }
+
+      function getNetMonthlySalary(salary) {
+        const s = salary || state.salary;
+        if (!s || s.monthlySalary <= 0) return 0;
+        return s.salaryMode === 'gross' ? estimateNetFromGross(s.monthlySalary) : s.monthlySalary;
+      }
+
+      function getSalaryRates(salary) {
+        const s = salary || state.salary;
+        const net = getNetMonthlySalary(s);
+        const totalHours = s.workDaysPerMonth * s.workHoursPerDay;
+        const hourly = net > 0 && totalHours > 0 ? net / totalHours : 0;
+        const dailyBase = net > 0 ? (s.payRule === 'daily' ? net / 30 : net / s.workDaysPerMonth) : 0;
+        const minute = hourly / 60;
+        return { net, hourly, dailyBase, minute };
+      }
+
+      function getDailySalaryForDate(dateStr, salary) {
+        const s = salary || state.salary;
+        const net = getNetMonthlySalary(s);
+        if (net <= 0 || !isValidDateStr(dateStr)) return 0;
+        const [y, m, d] = dateStr.split('-').map(Number);
+        if (s.payRule === 'daily') {
+          return net / getDaysInMonth(y, m);
+        }
+        const dow = new Date(y, m - 1, d).getDay();
+        return dow >= 1 && dow <= 5 ? net / s.workDaysPerMonth : 0;
+      }
+
       /* ---------- Storage ---------- */
+      function normalizeCategories(raw) {
+        const clean = (arr, fallback) => {
+          if (!Array.isArray(arr)) return fallback.slice();
+          const seen = new Set();
+          const out = [];
+          for (const item of arr) {
+            if (typeof item !== 'string') continue;
+            const trimmed = item.trim().slice(0, 12);
+            if (!trimmed || seen.has(trimmed)) continue;
+            seen.add(trimmed);
+            out.push(trimmed);
+          }
+          return out.length ? out : fallback.slice();
+        };
+        if (!raw || typeof raw !== 'object') return cloneDefaultCategories();
+        return {
+          expense: clean(raw.expense, DEFAULT_CATEGORIES.expense),
+          income: clean(raw.income, DEFAULT_CATEGORIES.income)
+        };
+      }
+
       function normalizeRecord(item) {
         if (!item || typeof item !== 'object') return null;
         const amount = Number(item.amount);
         if (!Number.isFinite(amount) || amount <= 0) return null;
         const type = item.type === 'income' ? 'income' : 'expense';
-        const validCats = CATEGORIES[type];
+        const validCats = state.categories[type] || DEFAULT_CATEGORIES[type];
         const category = typeof item.category === 'string' && item.category.trim()
           ? item.category.trim().slice(0, 12)
           : validCats[0];
@@ -953,6 +1673,42 @@
           date,
           createdAt
         };
+      }
+
+      function loadCategories() {
+        try {
+          const raw = localStorage.getItem(CATEGORIES_KEY);
+          if (!raw) return cloneDefaultCategories();
+          return normalizeCategories(JSON.parse(raw));
+        } catch (err) {
+          return cloneDefaultCategories();
+        }
+      }
+
+      function saveCategories() {
+        try {
+          localStorage.setItem(CATEGORIES_KEY, JSON.stringify(state.categories));
+        } catch (err) {
+          showToast('分类保存失败');
+        }
+      }
+
+      function loadSalary() {
+        try {
+          const raw = localStorage.getItem(SALARY_KEY);
+          if (!raw) return { ...DEFAULT_SALARY };
+          return normalizeSalary(JSON.parse(raw));
+        } catch (err) {
+          return { ...DEFAULT_SALARY };
+        }
+      }
+
+      function saveSalary() {
+        try {
+          localStorage.setItem(SALARY_KEY, JSON.stringify(state.salary));
+        } catch (err) {
+          showToast('工资设置保存失败');
+        }
       }
 
       function loadRecords() {
@@ -1003,7 +1759,7 @@
         });
       }
 
-      /* ---------- iOS Apple Touch Icon (PNG data URI via Canvas) ---------- */
+      /* ---------- iOS Apple Touch Icon (180x180 PNG via Canvas) ---------- */
       function initAppleTouchIcon() {
         try {
           const canvas = document.createElement('canvas');
@@ -1011,55 +1767,87 @@
           canvas.height = 180;
           const ctx = canvas.getContext('2d');
           if (!ctx) return;
-          ctx.fillStyle = '#111827';
+
+          // Dark slate gradient background
+          const bg = ctx.createLinearGradient(0, 0, 180, 180);
+          bg.addColorStop(0, '#1e2430');
+          bg.addColorStop(1, '#0c0e12');
+          ctx.fillStyle = bg;
           ctx.fillRect(0, 0, 180, 180);
-          ctx.strokeStyle = '#ffffff';
-          ctx.lineWidth = 12;
-          ctx.lineCap = 'round';
+
+          // Helper for rounded bar
+          const drawBar = (x, y, w, h, alpha) => {
+            const r = w / 2;
+            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            ctx.beginPath();
+            ctx.moveTo(x + r, y);
+            ctx.lineTo(x + w - r, y);
+            ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+            ctx.lineTo(x + w, y + h - r);
+            ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            ctx.lineTo(x + r, y + h);
+            ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+            ctx.lineTo(x, y + r);
+            ctx.quadraticCurveTo(x, y, x + r, y);
+            ctx.closePath();
+            ctx.fill();
+          };
+
+          drawBar(40, 92, 18, 48, 0.38);
+          drawBar(68, 70, 18, 70, 0.68);
+          drawBar(96, 50, 18, 90, 1.0);
+
+          // Burn-rate emerald spark
+          const spark = ctx.createLinearGradient(122, 132, 158, 38);
+          spark.addColorStop(0, '#10b981');
+          spark.addColorStop(0.55, '#34d399');
+          spark.addColorStop(1, '#e6fff5');
+          ctx.fillStyle = spark;
           ctx.beginPath();
-          ctx.moveTo(52, 54);
-          ctx.lineTo(128, 54);
-          ctx.moveTo(52, 80);
-          ctx.lineTo(128, 80);
-          ctx.moveTo(90, 80);
-          ctx.lineTo(90, 134);
-          ctx.moveTo(62, 104);
-          ctx.lineTo(118, 104);
-          ctx.stroke();
+          ctx.moveTo(138, 38);
+          ctx.lineTo(122, 78);
+          ctx.lineTo(142, 78);
+          ctx.lineTo(124, 132);
+          ctx.lineTo(158, 70);
+          ctx.lineTo(136, 70);
+          ctx.closePath();
+          ctx.fill();
+
           const link = document.getElementById('apple-touch-icon');
           if (link) link.href = canvas.toDataURL('image/png');
         } catch (err) {
-          // Fallback SVG data URI remains in place
+          // Keep inline SVG data URI fallback
         }
       }
 
       /* ---------- OCR Smart Parser ---------- */
       function suggestCategory(type, text) {
         const t = text || '';
+        const list = state.categories[type] || DEFAULT_CATEGORIES[type];
+        const pick = (name) => (list.includes(name) ? name : null);
         if (type === 'income') {
-          if (/退款|退回|退货|冲正/.test(t)) return '退款';
-          if (/工资|薪资|发薪/.test(t)) return '工资';
-          if (/奖金|年终|绩效/.test(t)) return '奖金';
-          if (/红包|转账/.test(t)) return '红包';
-          if (/理财|收益|利息|分红|基金|余额宝/.test(t)) return '理财';
-          if (/兼职|稿费|外快/.test(t)) return '兼职';
-          return '其他';
+          if (/退款|退回|退货|冲正/.test(t) && pick('退款')) return '退款';
+          if (/工资|薪资|发薪/.test(t) && pick('工资')) return '工资';
+          if (/奖金|年终|绩效/.test(t) && pick('奖金')) return '奖金';
+          if (/红包|转账/.test(t) && pick('红包')) return '红包';
+          if (/理财|收益|利息|分红|基金|余额宝/.test(t) && pick('理财')) return '理财';
+          if (/兼职|稿费|外快/.test(t) && pick('兼职')) return '兼职';
+          return list[0];
         }
-        if (/美团|饿了么|肯德基|麦当劳|星巴克|瑞幸|喜茶|奶茶|咖啡|餐厅|饭店|面馆|外卖|餐饮|食堂|早餐|午餐|晚餐|烧烤|火锅|面包|蛋糕/.test(t)) return '餐饮';
-        if (/滴滴|高德|打车|地铁|公交|铁路|12306|火车|机票|航班|加油|停车|高速|哈啰|青桔|出行|单车/.test(t)) return '交通';
-        if (/淘宝|天猫|京东|拼多多|抖音|山姆|盒马|超市|便利店|7-?11|全家|罗森|屈臣氏|苹果|Apple|百货|购物|商店/.test(t)) return '购物';
-        if (/药房|医院|诊所|门诊|体检|医保|医疗|健康/.test(t)) return '医疗';
-        if (/房租|水电|燃气|物业|宽带|话费|联通|移动|电信|充电/.test(t)) return '居住';
-        if (/电影|游戏|Steam|猫眼|淘票票|视频|音乐|会员|网易云|B站|爱奇艺|腾讯视频|KTV|门票/.test(t)) return '娱乐';
-        if (/纸|洗护|快递|顺丰|菜鸟|理发|日用/.test(t)) return '日用';
-        return '其他';
+        if (/美团|饿了么|肯德基|麦当劳|星巴克|瑞幸|喜茶|奶茶|咖啡|餐厅|饭店|面馆|外卖|餐饮|食堂|早餐|午餐|晚餐|烧烤|火锅|面包|蛋糕/.test(t) && pick('餐饮')) return '餐饮';
+        if (/滴滴|高德|打车|地铁|公交|铁路|12306|火车|机票|航班|加油|停车|高速|哈啰|青桔|出行|单车/.test(t) && pick('交通')) return '交通';
+        if (/淘宝|天猫|京东|拼多多|抖音|山姆|盒马|超市|便利店|7-?11|全家|罗森|屈臣氏|苹果|Apple|百货|购物|商店/.test(t) && pick('购物')) return '购物';
+        if (/药房|医院|诊所|门诊|体检|医保|医疗|健康/.test(t) && pick('医疗')) return '医疗';
+        if (/房租|水电|燃气|物业|宽带|话费|联通|移动|电信|充电/.test(t) && pick('居住')) return '居住';
+        if (/电影|游戏|Steam|猫眼|淘票票|视频|音乐|会员|网易云|B站|爱奇艺|腾讯视频|KTV|门票/.test(t) && pick('娱乐')) return '娱乐';
+        if (/纸|洗护|快递|顺丰|菜鸟|理发|日用/.test(t) && pick('日用')) return '日用';
+        return list[0];
       }
 
       function parseOcrText(rawInput) {
         const raw = String(rawInput || '').replace(/\r\n?/g, '\n').trim();
         const lines = raw.split('\n').map((l) => l.trim()).filter(Boolean);
 
-        // 1. Income vs Expense detection
         const incomeRe = /收款|收入|退款|转入|到账|入账|退回|发工资|薪资|收益|分红|报销|收到转账|已存入|红包已存入/;
         const expenseRe = /支付成功|付款成功|消费|扣款|支出|实付|向.+付款|已支付|自动扣款|付款/;
         let type = 'expense';
@@ -1069,7 +1857,6 @@
           type = 'income';
         }
 
-        // 2. Date extraction
         const today = getTodayStr();
         const now = new Date();
         let date = today;
@@ -1088,7 +1875,6 @@
           }
         }
 
-        // 3. Amount extraction (ignore dates, timestamps, order/card numbers)
         function cleanMoneyStr(s) {
           const num = parseFloat(String(s).replace(/[,，\s]/g, ''));
           if (!Number.isFinite(num) || num <= 0 || num > 1000000) return null;
@@ -1103,7 +1889,6 @@
 
         let amount = null;
 
-        // Priority 1: currency-marked (¥/￥/RMB/CNY/元)
         const p1Matches = [];
         const p1Re = /(?:[-+－＋]?\s*(?:¥|￥|RMB|CNY)\s*([0-9]{1,7}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?))|(?:([0-9]{1,7}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)\s*元)/gi;
         let m;
@@ -1124,14 +1909,12 @@
           amount = p1Matches[0].val;
         }
 
-        // Priority 2: keyword-adjacent
         if (amount === null) {
           const p2Re = /(?:实付款|实付|支付成功|付款成功|合计|总计|交易金额|支付金额|收款金额|转账金额|退款金额|消费金额|扣款金额|消费|扣款|金额)\s*[:：]?\s*[-+－＋]?\s*(?:¥|￥|RMB|CNY)?\s*([0-9]{1,7}(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)/i;
           const p2m = raw.match(p2Re);
           if (p2m) amount = cleanMoneyStr(p2m[1]);
         }
 
-        // Priority 3: standalone decimal line
         if (amount === null) {
           for (const line of lines) {
             if (isNoisyLine(line)) continue;
@@ -1146,7 +1929,6 @@
           }
         }
 
-        // 4. Merchant / Note extraction
         let note = '';
         const labelPatterns = [
           /^(?:商户全称|商户名称|收款方|付款方|商品说明|商品|商户|商家|对方账户|对方|交易对象|备注)\s*[:：]\s*(.+)$/,
@@ -1185,14 +1967,7 @@
         note = note.slice(0, 80);
         const category = suggestCategory(type, `${note} ${raw}`);
 
-        return {
-          type,
-          amount,
-          date,
-          note,
-          category,
-          raw
-        };
+        return { type, amount, date, note, category, raw };
       }
 
       function extractRawQueryParam() {
@@ -1223,7 +1998,7 @@
         }
       }
 
-      /* ---------- UI Rendering ---------- */
+      /* ---------- UI Helpers ---------- */
       function showToast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
@@ -1234,30 +2009,62 @@
         }, 2400);
       }
 
-      function renderChips(containerId, type, selectedCat, onSelect) {
-        const container = document.getElementById(containerId);
-        const cats = CATEGORIES[type];
-        const active = cats.includes(selectedCat) ? selectedCat : cats[0];
-        container.innerHTML = cats
-          .map((cat) => `<button type="button" class="chip${cat === active ? ' active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`)
-          .join('');
-        container.querySelectorAll('.chip').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            onSelect(btn.dataset.cat);
-            renderChips(containerId, type, btn.dataset.cat, onSelect);
-          });
-        });
-        return active;
-      }
-
-      function syncSegmented(formEl, type) {
-        formEl.querySelectorAll('.seg-btn').forEach((btn) => {
-          const isActive = btn.dataset.type === type;
+      function syncSegmented(containerEl, attrName, value) {
+        containerEl.querySelectorAll('.seg-btn').forEach((btn) => {
+          const isActive = btn.dataset[attrName] === value;
           btn.classList.toggle('active', isActive);
           btn.setAttribute('aria-selected', String(isActive));
         });
       }
 
+      function renderChips(containerId, type, selectedCat, onSelect, preserveDeleted) {
+        const container = document.getElementById(containerId);
+        const cats = state.categories[type].slice();
+        if (preserveDeleted && selectedCat && !cats.includes(selectedCat)) {
+          cats.push(selectedCat);
+        }
+        const active = cats.includes(selectedCat) ? selectedCat : cats[0];
+        container.innerHTML =
+          cats
+            .map((cat) => `<button type="button" class="chip${cat === active ? ' active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`)
+            .join('') +
+          '<button type="button" class="chip chip-add" data-manage-cats="true">+ 自定义</button>';
+
+        container.querySelectorAll('.chip[data-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            onSelect(btn.dataset.cat);
+            renderChips(containerId, type, btn.dataset.cat, onSelect, preserveDeleted);
+          });
+        });
+        const addBtn = container.querySelector('[data-manage-cats]');
+        if (addBtn) {
+          addBtn.addEventListener('click', () => openCategoryModal(type));
+        }
+        return active;
+      }
+
+      function refreshAllChips() {
+        state.entryCategory = renderChips('entry-categories', state.entryType, state.entryCategory, (cat) => {
+          state.entryCategory = cat;
+        }, false);
+        if (!document.getElementById('modal-backdrop').hidden && state.modalMode) {
+          state.modalCategory = renderChips('modal-categories', state.modalType, state.modalCategory, (cat) => {
+            state.modalCategory = cat;
+          }, state.modalMode === 'edit');
+        }
+      }
+
+      function renderSalaryHint() {
+        const hintEl = document.getElementById('salary-hint-text');
+        const rates = getSalaryRates(state.salary);
+        if (rates.hourly > 0) {
+          hintEl.textContent = `时薪 ${formatMoney(rates.hourly)} · 日薪 ${formatMoney(rates.dailyBase)}`;
+        } else {
+          hintEl.textContent = '未设置工资 · 可用于换算工时成本';
+        }
+      }
+
+      /* ---------- Summary & Transaction List ---------- */
       function renderSummaryAndList() {
         const currentMonth = getTodayStr().slice(0, 7);
         const month = state.selectedMonth;
@@ -1266,6 +2073,8 @@
         document.getElementById('expense-label').textContent = isCurrent ? '本月支出' : '该月支出';
         document.getElementById('income-label').textContent = isCurrent ? '本月收入' : '该月收入';
         document.getElementById('jump-current-month').hidden = isCurrent;
+
+        renderSalaryHint();
 
         const filtered = state.records
           .filter((r) => r.date.startsWith(`${month}-`))
@@ -1297,6 +2106,7 @@
           return;
         }
 
+        const rates = getSalaryRates(state.salary);
         const groups = new Map();
         for (const r of filtered) {
           if (!groups.has(r.date)) groups.set(r.date, []);
@@ -1326,28 +2136,58 @@
             const sign = r.type === 'income' ? '+' : '-';
             const title = r.note || r.category;
             const sub = r.note ? r.category : (r.type === 'income' ? '收入' : '支出');
-            const badgeText = escapeHtml(r.category.slice(0, 1));
-            html += `<div class="tx-row">
-              <div class="tx-badge ${r.type}">${badgeText}</div>
-              <div class="tx-main">
-                <div class="tx-title">${escapeHtml(title)}</div>
-                <div class="tx-sub">${escapeHtml(sub)}</div>
-              </div>
-              <div class="tx-right">
-                <span class="tx-amount ${r.type}">${sign}¥${r.amount.toFixed(2)}</span>
-                <div class="row-actions">
-                  <button type="button" class="mini-btn" data-edit="${escapeHtml(r.id)}" title="编辑" aria-label="编辑">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 20h9M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/>
-                    </svg>
-                  </button>
-                  <button type="button" class="mini-btn danger" data-delete="${escapeHtml(r.id)}" title="删除" aria-label="删除">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/>
-                    </svg>
-                  </button>
+            const badgeText = escapeHtml(firstGlyph(r.category));
+            const isExpanded = state.expandedTxId === r.id;
+
+            let detailHtml = '';
+            if (isExpanded) {
+              let workRow = '';
+              if (r.type === 'expense') {
+                if (rates.hourly > 0) {
+                  const hoursNeeded = (r.amount / rates.hourly).toFixed(2);
+                  workRow = `<div class="tx-detail-row">
+                    <span>工时成本</span>
+                    <span class="tx-detail-value" style="color:var(--expense)">需工作 ${hoursNeeded} 小时</span>
+                  </div>`;
+                } else {
+                  workRow = `<div class="tx-detail-row">
+                    <span>工时成本</span>
+                    <button type="button" class="tx-work-btn" data-open-salary="true">未设置工资，点击去设置 →</button>
+                  </div>`;
+                }
+              }
+              detailHtml = `<div class="tx-detail">
+                <div class="tx-detail-row"><span>日期</span><span class="tx-detail-value">${escapeHtml(r.date)} ${escapeHtml(formatWeekday(r.date))}</span></div>
+                <div class="tx-detail-row"><span>分类</span><span class="tx-detail-value">${escapeHtml(r.category)}</span></div>
+                ${r.note ? `<div class="tx-detail-row"><span>备注</span><span class="tx-detail-value">${escapeHtml(r.note)}</span></div>` : ''}
+                ${workRow}
+              </div>`;
+            }
+
+            html += `<div class="tx-item">
+              <div class="tx-row" data-toggle-detail="${escapeHtml(r.id)}">
+                <div class="tx-badge ${r.type}">${badgeText}</div>
+                <div class="tx-main">
+                  <div class="tx-title">${escapeHtml(title)}</div>
+                  <div class="tx-sub">${escapeHtml(sub)}</div>
+                </div>
+                <div class="tx-right">
+                  <span class="tx-amount ${r.type}">${sign}¥${r.amount.toFixed(2)}</span>
+                  <div class="row-actions">
+                    <button type="button" class="mini-btn" data-edit="${escapeHtml(r.id)}" title="编辑" aria-label="编辑">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                      </svg>
+                    </button>
+                    <button type="button" class="mini-btn danger" data-delete="${escapeHtml(r.id)}" title="删除" aria-label="删除">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6"/>
+                      </svg>
+                    </button>
+                  </div>
                 </div>
               </div>
+              ${detailHtml}
             </div>`;
           }
           html += '</div>';
@@ -1355,20 +2195,370 @@
 
         listEl.innerHTML = html;
 
+        listEl.querySelectorAll('[data-toggle-detail]').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('[data-edit]') || e.target.closest('[data-delete]')) return;
+            const id = row.dataset.toggleDetail;
+            state.expandedTxId = state.expandedTxId === id ? null : id;
+            renderSummaryAndList();
+          });
+        });
         listEl.querySelectorAll('[data-edit]').forEach((btn) => {
-          btn.addEventListener('click', () => openEditModal(btn.dataset.edit));
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openEditModal(btn.dataset.edit);
+          });
         });
         listEl.querySelectorAll('[data-delete]').forEach((btn) => {
-          btn.addEventListener('click', () => deleteRecord(btn.dataset.delete));
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deleteRecord(btn.dataset.delete);
+          });
+        });
+        listEl.querySelectorAll('[data-open-salary]').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openSalaryModal();
+          });
         });
       }
 
-      /* ---------- Modal Logic ---------- */
+      /* ---------- Analytics & Stock-Style Calendar ---------- */
+      function getPeriodRange(period, year, month, quarter) {
+        if (period === 'month') {
+          const days = getDaysInMonth(year, month);
+          return {
+            start: `${year}-${pad2(month)}-01`,
+            end: `${year}-${pad2(month)}-${pad2(days)}`,
+            label: `${year}年${month}月`,
+            days
+          };
+        }
+        if (period === 'quarter') {
+          const startM = (quarter - 1) * 3 + 1;
+          const endM = startM + 2;
+          const endDays = getDaysInMonth(year, endM);
+          let totalDays = 0;
+          for (let m = startM; m <= endM; m++) totalDays += getDaysInMonth(year, m);
+          return {
+            start: `${year}-${pad2(startM)}-01`,
+            end: `${year}-${pad2(endM)}-${pad2(endDays)}`,
+            label: `${year}年 第${quarter}季度`,
+            days: totalDays
+          };
+        }
+        const isLeap = (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+        return {
+          start: `${year}-01-01`,
+          end: `${year}-12-31`,
+          label: `${year}年`,
+          days: isLeap ? 366 : 365
+        };
+      }
+
+      function sumRecordsInRange(start, end) {
+        let expense = 0;
+        let income = 0;
+        for (const r of state.records) {
+          if (r.date >= start && r.date <= end) {
+            if (r.type === 'income') income += r.amount;
+            else expense += r.amount;
+          }
+        }
+        return { expense, income, balance: income - expense };
+      }
+
+      function openAnalyticsView() {
+        const [y, m] = state.selectedMonth.split('-').map(Number);
+        state.analyticsYear = y;
+        state.analyticsMonth = m;
+        state.analyticsQuarter = Math.floor((m - 1) / 3) + 1;
+        state.calMonth = state.selectedMonth;
+        const today = getTodayStr();
+        state.calSelectedDate = today.startsWith(`${state.calMonth}-`) ? today : `${state.calMonth}-01`;
+        document.getElementById('analytics-view').hidden = false;
+        renderAnalytics();
+      }
+
+      function closeAnalyticsView() {
+        document.getElementById('analytics-view').hidden = true;
+      }
+
+      function shiftPeriod(delta) {
+        if (state.analyticsPeriod === 'month') {
+          const ym = shiftMonth(`${state.analyticsYear}-${pad2(state.analyticsMonth)}`, delta);
+          state.analyticsYear = Number(ym.slice(0, 4));
+          state.analyticsMonth = Number(ym.slice(5, 7));
+          state.calMonth = ym;
+          state.calSelectedDate = `${ym}-01`;
+        } else if (state.analyticsPeriod === 'quarter') {
+          let totalQ = state.analyticsYear * 4 + (state.analyticsQuarter - 1) + delta;
+          state.analyticsYear = Math.floor(totalQ / 4);
+          state.analyticsQuarter = (totalQ % 4) + 1;
+        } else {
+          state.analyticsYear += delta;
+        }
+        renderAnalytics();
+      }
+
+      function renderAnalytics() {
+        syncSegmented(document.getElementById('period-tabs'), 'period', state.analyticsPeriod);
+        const cur = getPeriodRange(state.analyticsPeriod, state.analyticsYear, state.analyticsMonth, state.analyticsQuarter);
+        let prevArgs;
+        if (state.analyticsPeriod === 'month') {
+          const pm = shiftMonth(`${state.analyticsYear}-${pad2(state.analyticsMonth)}`, -1);
+          prevArgs = [Number(pm.slice(0, 4)), Number(pm.slice(5, 7)), 1];
+        } else if (state.analyticsPeriod === 'quarter') {
+          const tq = state.analyticsYear * 4 + (state.analyticsQuarter - 1) - 1;
+          prevArgs = [Math.floor(tq / 4), 1, (tq % 4) + 1];
+        } else {
+          prevArgs = [state.analyticsYear - 1, 1, 1];
+        }
+        const prev = getPeriodRange(state.analyticsPeriod, prevArgs[0], prevArgs[1], prevArgs[2]);
+        const curSum = sumRecordsInRange(cur.start, cur.end);
+        const prevSum = sumRecordsInRange(prev.start, prev.end);
+        const diff = curSum.balance - prevSum.balance;
+
+        document.getElementById('period-label').textContent = cur.label;
+        document.getElementById('p-expense').textContent = formatMoney(curSum.expense);
+        document.getElementById('p-income').textContent = formatMoney(curSum.income);
+        const pBal = document.getElementById('p-balance');
+        pBal.textContent = formatMoney(curSum.balance);
+        pBal.classList.toggle('income', curSum.balance > 0);
+        pBal.classList.toggle('expense', curSum.balance < 0);
+
+        document.getElementById('p-avg-expense').textContent = formatMoney(curSum.expense / cur.days);
+        const diffEl = document.getElementById('p-diff');
+        diffEl.textContent = `${diff > 0 ? '+' : ''}${formatMoney(diff)}`;
+        diffEl.className = `meta-val${diff > 0 ? ' income' : diff < 0 ? ' expense' : ''}`;
+
+        renderCalendar();
+      }
+
+      function renderCalendar() {
+        const [y, m] = state.calMonth.split('-').map(Number);
+        document.getElementById('cal-month-label').textContent = `${y}年${m}月`;
+
+        const daysInMonth = getDaysInMonth(y, m);
+        const firstDow = new Date(y, m - 1, 1).getDay(); // 0=Sun..6=Sat
+        const leadingBlanks = (firstDow + 6) % 7; // Monday-first
+        const today = getTodayStr();
+
+        // Index records by date for this month
+        const dayMap = new Map();
+        for (const r of state.records) {
+          if (!r.date.startsWith(`${state.calMonth}-`)) continue;
+          if (!dayMap.has(r.date)) dayMap.set(r.date, { income: 0, expense: 0, items: [] });
+          const entry = dayMap.get(r.date);
+          if (r.type === 'income') entry.income += r.amount;
+          else entry.expense += r.amount;
+          entry.items.push(r);
+        }
+
+        let html = '';
+        for (let i = 0; i < leadingBlanks; i++) {
+          html += '<div class="cal-cell empty" aria-hidden="true"></div>';
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dateStr = `${y}-${pad2(m)}-${pad2(d)}`;
+          const data = dayMap.get(dateStr) || { income: 0, expense: 0, items: [] };
+          const autoSalary = getDailySalaryForDate(dateStr, state.salary);
+          const totalIncome = autoSalary + data.income;
+          const totalExpense = data.expense;
+          const hasData = totalIncome > 0 || totalExpense > 0;
+          const balance = totalIncome - totalExpense;
+
+          const classes = ['cal-cell'];
+          if (hasData) classes.push(balance >= 0 ? 'pos' : 'neg');
+          if (dateStr === today) classes.push('today');
+          if (dateStr === state.calSelectedDate) classes.push('selected');
+          if (dateStr > today) classes.push('future');
+
+          const valText = hasData ? `${balance >= 0 ? '+' : ''}${formatCompactMoney(balance)}` : '';
+          html += `<button type="button" class="${classes.join(' ')}" data-cal-date="${dateStr}">
+            <span class="cal-day-num">${d}</span>
+            <span class="cal-day-val">${escapeHtml(valText)}</span>
+          </button>`;
+        }
+
+        const grid = document.getElementById('cal-grid');
+        grid.innerHTML = html;
+        grid.querySelectorAll('[data-cal-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.calSelectedDate = btn.dataset.calDate;
+            renderCalendar();
+          });
+        });
+
+        renderCalendarDayDetail(dayMap);
+      }
+
+      function renderCalendarDayDetail(dayMap) {
+        const box = document.getElementById('cal-day-detail');
+        const dateStr = state.calSelectedDate;
+        const data = dayMap.get(dateStr) || { income: 0, expense: 0, items: [] };
+        const autoSalary = getDailySalaryForDate(dateStr, state.salary);
+        const totalIncome = autoSalary + data.income;
+        const totalExpense = data.expense;
+        const balance = totalIncome - totalExpense;
+
+        const itemsHtml = [];
+        if (autoSalary > 0) {
+          itemsHtml.push(`<div class="tx-row" style="cursor:default">
+            <div class="tx-badge income">薪</div>
+            <div class="tx-main">
+              <div class="tx-title">自动日薪</div>
+              <div class="tx-sub">${state.salary.payRule === 'daily' ? '每天均摊' : '工作日计薪'}</div>
+            </div>
+            <div class="tx-right"><span class="tx-amount income">+¥${autoSalary.toFixed(2)}</span></div>
+          </div>`);
+        }
+
+        const sorted = data.items.slice().sort((a, b) => b.createdAt - a.createdAt);
+        for (const r of sorted) {
+          const sign = r.type === 'income' ? '+' : '-';
+          itemsHtml.push(`<div class="tx-row" style="cursor:default">
+            <div class="tx-badge ${r.type}">${escapeHtml(firstGlyph(r.category))}</div>
+            <div class="tx-main">
+              <div class="tx-title">${escapeHtml(r.note || r.category)}</div>
+              <div class="tx-sub">${escapeHtml(r.note ? r.category : (r.type === 'income' ? '收入' : '支出'))}</div>
+            </div>
+            <div class="tx-right"><span class="tx-amount ${r.type}">${sign}¥${r.amount.toFixed(2)}</span></div>
+          </div>`);
+        }
+
+        box.innerHTML = `<div class="day-detail-head">
+          <span>${Number(dateStr.slice(5, 7))}月${Number(dateStr.slice(8, 10))}日 ${formatWeekday(dateStr)}</span>
+          <span style="color:${balance >= 0 ? 'var(--income)' : 'var(--expense)'}">${balance >= 0 ? '+' : ''}${formatMoney(balance)}</span>
+        </div>
+        <div class="day-detail-stats">
+          <div class="day-mini-stat">
+            <div class="day-mini-label">总收入(含日薪)</div>
+            <div class="day-mini-val income">${formatMoney(totalIncome)}</div>
+          </div>
+          <div class="day-mini-stat">
+            <div class="day-mini-label">总支出</div>
+            <div class="day-mini-val expense">${formatMoney(totalExpense)}</div>
+          </div>
+          <div class="day-mini-stat">
+            <div class="day-mini-label">当日结余</div>
+            <div class="day-mini-val ${balance >= 0 ? 'income' : 'expense'}">${formatMoney(balance)}</div>
+          </div>
+        </div>
+        ${itemsHtml.length ? itemsHtml.join('') : '<div class="empty-state" style="padding:14px 8px">当日无收入或支出记录</div>'}`;
+      }
+
+      /* ---------- Salary Modal ---------- */
+      function updateSalaryPreview() {
+        const monthly = Math.max(0, parseFloat(document.getElementById('salary-monthly').value) || 0);
+        const days = Math.min(31, Math.max(1, parseFloat(document.getElementById('salary-days').value) || 21.75));
+        const hours = Math.min(24, Math.max(1, parseFloat(document.getElementById('salary-hours').value) || 8));
+        const draft = normalizeSalary({
+          monthlySalary: monthly,
+          salaryMode: state.salaryDraftMode,
+          workDaysPerMonth: days,
+          workHoursPerDay: hours,
+          payRule: state.salaryDraftRule
+        });
+        const rates = getSalaryRates(draft);
+        document.getElementById('salary-monthly-label').textContent =
+          draft.salaryMode === 'gross' ? '税前月薪（元，将按简易标准估算到手）' : '税后月薪（元）';
+        document.getElementById('salary-net-note').textContent =
+          draft.monthlySalary <= 0
+            ? '填入月薪后自动实时换算'
+            : draft.salaryMode === 'gross'
+              ? `估算税后到手约 ${formatMoney(rates.net)} / 月（扣除五险一金与个税估算）`
+              : `税后到手 ${formatMoney(rates.net)} / 月`;
+        document.getElementById('rate-hour').textContent = formatMoney(rates.hourly);
+        document.getElementById('rate-day').textContent = formatMoney(rates.dailyBase);
+        document.getElementById('rate-min').textContent = formatMoney(rates.minute);
+      }
+
+      function openSalaryModal() {
+        state.salaryDraftMode = state.salary.salaryMode;
+        state.salaryDraftRule = state.salary.payRule;
+        syncSegmented(document.getElementById('salary-mode-seg'), 'mode', state.salaryDraftMode);
+        syncSegmented(document.getElementById('salary-rule-seg'), 'rule', state.salaryDraftRule);
+        document.getElementById('salary-monthly').value = state.salary.monthlySalary > 0 ? String(state.salary.monthlySalary) : '';
+        document.getElementById('salary-days').value = String(state.salary.workDaysPerMonth);
+        document.getElementById('salary-hours').value = String(state.salary.workHoursPerDay);
+        updateSalaryPreview();
+        document.getElementById('salary-backdrop').hidden = false;
+      }
+
+      function closeSalaryModal() {
+        document.getElementById('salary-backdrop').hidden = true;
+      }
+
+      /* ---------- Category Manager Modal ---------- */
+      function renderCategoryManager() {
+        const type = state.catManageType;
+        syncSegmented(document.getElementById('cat-type-seg'), 'type', type);
+        const list = state.categories[type];
+        const container = document.getElementById('cat-manage-list');
+        container.innerHTML = list
+          .map((cat) => `<span class="cat-manage-item">
+            <span>${escapeHtml(cat)}</span>
+            <button type="button" class="cat-del-btn" data-del-cat="${escapeHtml(cat)}" aria-label="删除 ${escapeHtml(cat)}">×</button>
+          </span>`)
+          .join('');
+        container.querySelectorAll('[data-del-cat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.delCat;
+            if (state.categories[type].length <= 1) {
+              showToast('至少保留 1 个分类');
+              return;
+            }
+            state.categories[type] = state.categories[type].filter((c) => c !== name);
+            saveCategories();
+            renderCategoryManager();
+            refreshAllChips();
+            showToast(`已删除分类「${name}」`);
+          });
+        });
+      }
+
+      function openCategoryModal(initialType) {
+        state.catManageType = initialType === 'income' ? 'income' : 'expense';
+        document.getElementById('cat-new-input').value = '';
+        renderCategoryManager();
+        document.getElementById('cat-backdrop').hidden = false;
+      }
+
+      function closeCategoryModal() {
+        document.getElementById('cat-backdrop').hidden = true;
+      }
+
+      function addCustomCategory() {
+        const input = document.getElementById('cat-new-input');
+        const name = input.value.trim().slice(0, 12);
+        if (!name) {
+          showToast('请输入分类名称');
+          input.focus();
+          return;
+        }
+        const type = state.catManageType;
+        if (state.categories[type].includes(name)) {
+          showToast('该分类已存在');
+          return;
+        }
+        state.categories[type].push(name);
+        saveCategories();
+        if (state.entryType === type) state.entryCategory = name;
+        if (state.modalMode && state.modalType === type) state.modalCategory = name;
+        input.value = '';
+        renderCategoryManager();
+        refreshAllChips();
+        showToast(`已添加分类「${name}」`);
+      }
+
+      /* ---------- Edit / OCR Modal Logic ---------- */
       function openModal(mode, data) {
         state.modalMode = mode;
         state.editingId = mode === 'edit' ? data.id : null;
         state.modalType = data.type === 'income' ? 'income' : 'expense';
-        state.modalCategory = data.category || CATEGORIES[state.modalType][0];
+        state.modalCategory = data.category || state.categories[state.modalType][0];
 
         const titleEl = document.getElementById('modal-title');
         const ocrBox = document.getElementById('ocr-box');
@@ -1385,14 +2575,14 @@
         }
 
         const form = document.getElementById('modal-form');
-        syncSegmented(form, state.modalType);
+        syncSegmented(form, 'type', state.modalType);
         document.getElementById('modal-amount').value = data.amount !== null && data.amount !== undefined ? String(data.amount) : '';
         document.getElementById('modal-note').value = data.note || '';
         document.getElementById('modal-date').value = data.date && isValidDateStr(data.date) ? data.date : getTodayStr();
 
         state.modalCategory = renderChips('modal-categories', state.modalType, state.modalCategory, (cat) => {
           state.modalCategory = cat;
-        });
+        }, mode === 'edit');
 
         document.getElementById('modal-backdrop').hidden = false;
         if (!document.getElementById('modal-amount').value) {
@@ -1423,17 +2613,20 @@
         const label = rec.note ? `「${rec.note}」` : `「${rec.category}」`;
         if (!window.confirm(`确定删除${label} ¥${rec.amount.toFixed(2)} 吗？`)) return;
         state.records = state.records.filter((r) => r.id !== id);
+        if (state.expandedTxId === id) state.expandedTxId = null;
         saveRecords();
         renderSummaryAndList();
         showToast('已删除');
       }
 
-      /* ---------- Export / Import ---------- */
+      /* ---------- Export / Import (v2: records + salary + categories) ---------- */
       function exportBackup() {
         const payload = {
-          version: 1,
+          version: 2,
           exportedAt: new Date().toISOString(),
-          records: state.records
+          records: state.records,
+          salary: state.salary,
+          categories: state.categories
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
         const url = URL.createObjectURL(blob);
@@ -1444,7 +2637,16 @@
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast(`已导出 ${state.records.length} 条记录`);
+        showToast(`已导出 ${state.records.length} 条记录及配置`);
+      }
+
+      function mergeCategoryLists(base, incoming) {
+        const clean = normalizeCategories(incoming);
+        const mergeOne = (a, b) => Array.from(new Set([...a, ...b]));
+        return {
+          expense: mergeOne(base.expense, clean.expense),
+          income: mergeOne(base.income, clean.income)
+        };
       }
 
       function handleImportFile(file) {
@@ -1458,15 +2660,20 @@
               showToast('导入失败：JSON 格式不支持');
               return;
             }
+            const hasSalary = !Array.isArray(parsed) && parsed && parsed.salary && typeof parsed.salary === 'object';
+            const hasCats = !Array.isArray(parsed) && parsed && parsed.categories && typeof parsed.categories === 'object';
             const valid = list.map(normalizeRecord).filter(Boolean);
-            if (valid.length === 0) {
-              showToast('导入失败：未找到有效账单');
+            if (valid.length === 0 && !hasSalary && !hasCats) {
+              showToast('导入失败：未找到有效数据');
               return;
             }
-            const overwrite = window.confirm(
-              `读取到 ${valid.length} 条有效账单。\n\n点击「确定」：合并到现有账单（按 ID 去重）\n点击「取消」：继续选择是否覆盖现有数据`
+            const extraDesc = [hasSalary ? '工资配置' : '', hasCats ? '自定义分类' : ''].filter(Boolean).join('、');
+            const extraText = extraDesc ? `（含${extraDesc}）` : '';
+
+            const doMerge = window.confirm(
+              `读取到 ${valid.length} 条有效账单${extraText}。\n\n点击「确定」：合并到现有数据（账单按 ID 去重）\n点击「取消」：继续选择是否完全覆盖`
             );
-            if (overwrite) {
+            if (doMerge) {
               const map = new Map(state.records.map((r) => [r.id, r]));
               let added = 0;
               for (const r of valid) {
@@ -1475,13 +2682,33 @@
               }
               state.records = Array.from(map.values());
               saveRecords();
+              if (hasCats) {
+                state.categories = mergeCategoryLists(state.categories, parsed.categories);
+                saveCategories();
+              }
+              if (hasSalary) {
+                state.salary = normalizeSalary(parsed.salary);
+                saveSalary();
+              }
+              refreshAllChips();
               renderSummaryAndList();
-              showToast(`合并完成，新增 ${added} 条`);
-            } else if (window.confirm(`确定用这 ${valid.length} 条记录完全覆盖当前 ${state.records.length} 条账单吗？`)) {
+              if (!document.getElementById('analytics-view').hidden) renderAnalytics();
+              showToast(`合并完成，新增 ${added} 条${extraText}`);
+            } else if (window.confirm(`确定用备份完全覆盖当前 ${state.records.length} 条账单${extraText}吗？`)) {
               state.records = valid;
               saveRecords();
+              if (hasCats) {
+                state.categories = normalizeCategories(parsed.categories);
+                saveCategories();
+              }
+              if (hasSalary) {
+                state.salary = normalizeSalary(parsed.salary);
+                saveSalary();
+              }
+              refreshAllChips();
               renderSummaryAndList();
-              showToast(`已恢复 ${valid.length} 条记录`);
+              if (!document.getElementById('analytics-view').hidden) renderAnalytics();
+              showToast(`已恢复 ${valid.length} 条记录${extraText}`);
             }
           } catch (err) {
             showToast('导入失败：无法解析 JSON');
@@ -1490,26 +2717,28 @@
         reader.readAsText(file, 'utf-8');
       }
 
-      /* ---------- Event Binding ---------- */
+      /* ---------- Init ---------- */
       function init() {
         initAppleTouchIcon();
         initTheme();
 
+        state.categories = loadCategories();
+        state.salary = loadSalary();
         state.records = loadRecords();
+        state.entryCategory = state.categories[state.entryType][0];
+
         document.getElementById('entry-date').value = getTodayStr();
-        state.entryCategory = renderChips('entry-categories', state.entryType, state.entryCategory, (cat) => {
-          state.entryCategory = cat;
-        });
+        refreshAllChips();
 
         // Entry form type toggle
         const entryForm = document.getElementById('entry-form');
         entryForm.querySelectorAll('.seg-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.entryType = btn.dataset.type;
-            syncSegmented(entryForm, state.entryType);
+            syncSegmented(entryForm, 'type', state.entryType);
             state.entryCategory = renderChips('entry-categories', state.entryType, state.entryCategory, (cat) => {
               state.entryCategory = cat;
-            });
+            }, false);
           });
         });
 
@@ -1565,6 +2794,97 @@
           renderSummaryAndList();
         });
 
+        // Open Analytics Overlay
+        document.querySelectorAll('[data-open-analytics]').forEach((el) => {
+          el.addEventListener('click', openAnalyticsView);
+        });
+        document.getElementById('analytics-back').addEventListener('click', closeAnalyticsView);
+        document.getElementById('analytics-salary-btn').addEventListener('click', openSalaryModal);
+        document.querySelectorAll('#period-tabs .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.analyticsPeriod = btn.dataset.period;
+            renderAnalytics();
+          });
+        });
+        document.getElementById('period-prev').addEventListener('click', () => shiftPeriod(-1));
+        document.getElementById('period-next').addEventListener('click', () => shiftPeriod(1));
+        document.getElementById('cal-prev').addEventListener('click', () => {
+          state.calMonth = shiftMonth(state.calMonth, -1);
+          state.calSelectedDate = `${state.calMonth}-01`;
+          renderCalendar();
+        });
+        document.getElementById('cal-next').addEventListener('click', () => {
+          state.calMonth = shiftMonth(state.calMonth, 1);
+          state.calSelectedDate = `${state.calMonth}-01`;
+          renderCalendar();
+        });
+
+        // Salary Modal Controls
+        document.getElementById('salary-btn').addEventListener('click', openSalaryModal);
+        document.getElementById('salary-close').addEventListener('click', closeSalaryModal);
+        document.getElementById('salary-backdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeSalaryModal();
+        });
+        document.querySelectorAll('#salary-mode-seg .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.salaryDraftMode = btn.dataset.mode;
+            syncSegmented(document.getElementById('salary-mode-seg'), 'mode', state.salaryDraftMode);
+            updateSalaryPreview();
+          });
+        });
+        document.querySelectorAll('#salary-rule-seg .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.salaryDraftRule = btn.dataset.rule;
+            syncSegmented(document.getElementById('salary-rule-seg'), 'rule', state.salaryDraftRule);
+            updateSalaryPreview();
+          });
+        });
+        ['salary-monthly', 'salary-days', 'salary-hours'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', updateSalaryPreview);
+        });
+        document.getElementById('salary-clear').addEventListener('click', () => {
+          state.salary = { ...DEFAULT_SALARY };
+          saveSalary();
+          closeSalaryModal();
+          renderSummaryAndList();
+          if (!document.getElementById('analytics-view').hidden) renderCalendar();
+          showToast('已清空工资设置');
+        });
+        document.getElementById('salary-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          state.salary = normalizeSalary({
+            monthlySalary: parseFloat(document.getElementById('salary-monthly').value) || 0,
+            salaryMode: state.salaryDraftMode,
+            workDaysPerMonth: parseFloat(document.getElementById('salary-days').value) || 21.75,
+            workHoursPerDay: parseFloat(document.getElementById('salary-hours').value) || 8,
+            payRule: state.salaryDraftRule
+          });
+          saveSalary();
+          closeSalaryModal();
+          renderSummaryAndList();
+          if (!document.getElementById('analytics-view').hidden) renderCalendar();
+          showToast(state.salary.monthlySalary > 0 ? '工资设置已保存' : '已清除月薪');
+        });
+
+        // Category Manager Modal Controls
+        document.getElementById('cat-close').addEventListener('click', closeCategoryModal);
+        document.getElementById('cat-backdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) closeCategoryModal();
+        });
+        document.querySelectorAll('#cat-type-seg .seg-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.catManageType = btn.dataset.type;
+            renderCategoryManager();
+          });
+        });
+        document.getElementById('cat-add-submit').addEventListener('click', addCustomCategory);
+        document.getElementById('cat-new-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addCustomCategory();
+          }
+        });
+
         // Export / Import
         document.getElementById('export-btn').addEventListener('click', exportBackup);
         document.getElementById('import-btn').addEventListener('click', () => {
@@ -1577,15 +2897,15 @@
           }
         });
 
-        // Modal controls
+        // Edit / OCR Modal controls
         const modalForm = document.getElementById('modal-form');
         modalForm.querySelectorAll('.seg-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             state.modalType = btn.dataset.type;
-            syncSegmented(modalForm, state.modalType);
+            syncSegmented(modalForm, 'type', state.modalType);
             state.modalCategory = renderChips('modal-categories', state.modalType, state.modalCategory, (cat) => {
               state.modalCategory = cat;
-            });
+            }, state.modalMode === 'edit');
           });
         });
 
