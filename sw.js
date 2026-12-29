@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minimal-ledger-v8';
+const CACHE_NAME = 'minimal-ledger-v9';
 const PRECACHE_URLS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
