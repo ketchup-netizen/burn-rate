@@ -1,9 +1,11 @@
 const CACHE_NAME = 'minimal-ledger-v10';
-const PRECACHE_URLS = ['./', './index.html', './manifest.json'];
+const PRECACHE_URLS = ['./', './index.html', './manifest.json', './assets/recap-subscription.webp'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(PRECACHE_URLS.map((url) => cache.add(url).catch(() => {})))
+    )
   );
   self.skipWaiting();
 });
