@@ -2576,13 +2576,15 @@
           <select class="field-select" id="cal-acc-select"></select>
         </div>
         <div class="rate-preview">
-          <div class="rate-note" id="cal-book-bal">当前账面余额：¥0.00</div>
+          <div class="rate-note" id="cal-book-bal" style="margin-bottom:4px">当前账面余额：¥0.00</div>
+          <div class="muted" id="cal-delta-preview" style="font-size:12px">差额：输入实际余额后自动计算</div>
         </div>
         <div class="field-block">
           <label class="field-label" for="cal-actual-input">账户当前实际余额（元）</label>
           <input type="number" class="field-input" id="cal-actual-input" inputmode="decimal" step="0.01" placeholder="输入实际看到的余额" required>
         </div>
-        <div class="muted" style="margin-bottom:12px">提交后将自动生成一笔「余额校准」差额记录；该记录默认不计入月度收支统计和复盘。</div>
+        <div class="muted" style="margin-bottom:6px">请先补记完所有漏记的账单，再输入当前实际余额进行校准</div>
+        <div class="muted" style="margin-bottom:12px">提交后将自动生成一笔「余额校准」差额记录；该记录仅参与账户余额计算，不计入月度收支统计和复盘。</div>
         <div class="modal-actions">
           <button type="button" class="secondary-btn" id="init-bal-clear">取消</button>
           <button type="submit" class="submit-btn">生成校准记录</button>
@@ -3494,13 +3496,30 @@
 
       function normalizeRecord(item) {
         if (!item || typeof item !== 'object') return null;
-        const amount = Number(item.amount);
+        const isCal = Boolean(item.isCalibration || item.type === 'calibration' || item.category === '余额校准');
+        let amount = Number(item.amount);
+        let calibrationDelta = null;
+        if (isCal && Number.isFinite(Number(item.calibrationDelta))) {
+          calibrationDelta = Math.round(Number(item.calibrationDelta) * 100) / 100;
+          amount = Math.abs(calibrationDelta);
+        } else if (isCal && Number.isFinite(amount) && amount < 0) {
+          calibrationDelta = Math.round(amount * 100) / 100;
+          amount = Math.abs(calibrationDelta);
+        } else if (isCal && Number.isFinite(amount) && amount > 0 && item.type !== 'calibration') {
+          calibrationDelta = Math.round((item.type === 'expense' ? -amount : amount) * 100) / 100;
+        }
         if (!Number.isFinite(amount) || amount <= 0) return null;
-        const type = item.type === 'income' ? 'income' : (item.type === 'transfer' ? 'transfer' : 'expense');
-        const validCats = type === 'transfer' ? ['转账'] : (state.categories[type] || DEFAULT_CATEGORIES[type]);
+        const type = isCal
+          ? 'calibration'
+          : (item.type === 'income' ? 'income' : (item.type === 'transfer' ? 'transfer' : 'expense'));
+        const validCats = type === 'transfer'
+          ? ['转账']
+          : (type === 'calibration' ? ['余额校准'] : (state.categories[type] || DEFAULT_CATEGORIES[type]));
         const category = type === 'transfer'
           ? '转账'
-          : (typeof item.category === 'string' && item.category.trim() ? item.category.trim().slice(0, 12) : validCats[0]);
+          : (type === 'calibration'
+            ? '余额校准'
+            : (typeof item.category === 'string' && item.category.trim() ? item.category.trim().slice(0, 12) : validCats[0]));
         const subCategory = typeof item.subCategory === 'string' ? item.subCategory.trim().slice(0, 12) : '';
         const date = typeof item.date === 'string' && isValidDateStr(item.date) ? item.date : getTodayStr();
         const note = typeof item.note === 'string' ? item.note.trim().slice(0, 80) : '';
@@ -3533,7 +3552,12 @@
         if (item.installmentIndex) rec.installmentIndex = Number(item.installmentIndex);
         if (item.installmentTotal) rec.installmentTotal = Number(item.installmentTotal);
         rec.time = (typeof item.time === 'string' && /^\d{2}:\d{2}$/.test(item.time)) ? item.time : '';
-        rec.isCalibration = Boolean(item.isCalibration || item.category === '余额校准');
+        rec.isCalibration = isCal;
+        if (isCal) {
+          rec.calibrationDelta = calibrationDelta !== null
+            ? calibrationDelta
+            : (item.type === 'expense' ? -rec.amount : rec.amount);
+        }
         rec.ledgerId = (typeof item.ledgerId === 'string' && item.ledgerId.trim()) ? item.ledgerId.trim() : 'default';
         rec.currency = (typeof item.currency === 'string' && item.currency.trim()) ? item.currency.trim().toUpperCase() : 'CNY';
         rec.origAmount = Number.isFinite(Number(item.origAmount)) && Number(item.origAmount) > 0 ? Math.round(Number(item.origAmount) * 100) / 100 : rec.amount;
@@ -3542,7 +3566,14 @@
       }
 
       function isCalibrationRecord(r) {
-        return Boolean(r && (r.isCalibration || r.category === '余额校准'));
+        return Boolean(r && (r.isCalibration || r.type === 'calibration' || r.category === '余额校准'));
+      }
+
+      function getCalibrationDelta(r) {
+        if (!r) return 0;
+        if (Number.isFinite(Number(r.calibrationDelta))) return Math.round(Number(r.calibrationDelta) * 100) / 100;
+        const amt = Number(r.amount) || 0;
+        return r.type === 'expense' ? -Math.abs(amt) : Math.abs(amt);
       }
 
       function migrateV120Data() {
@@ -3642,7 +3673,7 @@
         const today = getTodayStr();
         let prevExp = 0;
         for (const r of ledgerRecords()) {
-          if (r.type === 'expense' && r.date.startsWith(`${prevYm}-`) && !isFutureRecurringRecord(r, today)) {
+          if (r.type === 'expense' && r.date.startsWith(`${prevYm}-`) && !isFutureRecurringRecord(r, today) && !isCalibrationRecord(r)) {
             prevExp += r.amount;
           }
         }
@@ -3842,7 +3873,11 @@
         }
         for (const r of state.records) {
           if (isFutureRecurringRecord(r, today)) continue;
-          if (r.type === 'transfer') {
+          if (isCalibrationRecord(r)) {
+            if (r.accountId && map[r.accountId] !== undefined) {
+              map[r.accountId] += getCalibrationDelta(r);
+            }
+          } else if (r.type === 'transfer') {
             if (r.accountId && map[r.accountId] !== undefined) map[r.accountId] -= r.amount;
             if (r.toAccountId && map[r.toAccountId] !== undefined) map[r.toAccountId] += r.amount;
           } else if (r.type === 'income') {
@@ -3850,6 +3885,9 @@
           } else {
             if (r.accountId && map[r.accountId] !== undefined) map[r.accountId] -= r.amount;
           }
+        }
+        for (const id of Object.keys(map)) {
+          map[id] = Math.round(map[id] * 100) / 100;
         }
         return map;
       }
@@ -4443,13 +4481,16 @@
       }
 
       function renderTxItemHtml(r, rates) {
-        const sign = r.type === 'income' ? '+' : (r.type === 'transfer' ? '⇄ ' : '-');
+        const isCal = isCalibrationRecord(r);
+        const calDelta = isCal ? getCalibrationDelta(r) : 0;
+        const sign = isCal ? (calDelta >= 0 ? '+' : '-') : (r.type === 'income' ? '+' : (r.type === 'transfer' ? '⇄ ' : '-'));
+        const amtCls = isCal ? (calDelta >= 0 ? 'income' : 'expense') : r.type;
         const fromAcc = getAccountName(r.accountId);
         const toAcc = getAccountName(r.toAccountId);
         const title = r.type === 'transfer'
           ? (r.note || `${fromAcc || '账户'} → ${toAcc || '账户'}`)
           : (r.note || (r.subCategory ? `${r.category} · ${r.subCategory}` : r.category));
-        const badgeText = r.type === 'transfer' ? '转' : escapeHtml(firstGlyph(r.category));
+        const badgeText = isCal ? '校' : (r.type === 'transfer' ? '转' : escapeHtml(firstGlyph(r.category)));
 
         const pills = [];
         if (r.type !== 'transfer') {
@@ -4505,13 +4546,13 @@
 
         return `<div class="tx-item">
           <div class="tx-row" data-toggle-detail="${escapeHtml(r.id)}">
-            <div class="tx-badge ${r.type}">${badgeText}</div>
+            <div class="tx-badge ${amtCls}">${badgeText}</div>
             <div class="tx-main">
               <div class="tx-title">${escapeHtml(title)}</div>
               <div class="tx-sub">${pills.join('')}</div>
             </div>
             <div class="tx-right">
-              <span class="tx-amount ${r.type}">${sign}¥${r.amount.toFixed(2)}</span>
+              <span class="tx-amount ${amtCls}">${sign}¥${r.amount.toFixed(2)}</span>
               <div class="row-actions">
                 <button type="button" class="mini-btn" data-edit="${escapeHtml(r.id)}" aria-label="编辑">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 113 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
@@ -4608,7 +4649,7 @@
       }
 
       function effectiveExpense(r) {
-        if (r.type !== 'expense') return 0;
+        if (r.type !== 'expense' || isCalibrationRecord(r)) return 0;
         if (state.excludeReimbursed && r.special && r.special.kind === 'reimburse' && r.special.status === 'settled') return 0;
         return r.amount;
       }
@@ -4970,7 +5011,7 @@
         const today = getTodayStr();
         const dayMap = new Map();
         for (const r of state.records) {
-          if (!r.date.startsWith(`${state.calMonth}-`) || r.type === 'transfer' || isFutureRecurringRecord(r, today)) continue;
+          if (!r.date.startsWith(`${state.calMonth}-`) || r.type === 'transfer' || isFutureRecurringRecord(r, today) || isCalibrationRecord(r)) continue;
           if (!dayMap.has(r.date)) dayMap.set(r.date, { income: 0, expense: 0, items: [] });
           const e = dayMap.get(r.date);
           if (r.type === 'income') e.income += r.amount;
@@ -5408,15 +5449,30 @@
 
       function openInitBalModal(preselectAccId) {
         const sel = document.getElementById('cal-acc-select');
+        const actualInput = document.getElementById('cal-actual-input');
+        const deltaEl = document.getElementById('cal-delta-preview');
         fillAccountSelect(sel, preselectAccId || (state.accounts[0] && state.accounts[0].id), false);
         const balances = computeAccountBalances();
         const updateBook = () => {
           const id = sel.value;
-          document.getElementById('cal-book-bal').textContent = `当前账面余额：${formatMoney(balances[id] || 0)}`;
+          const curBal = balances[id] || 0;
+          document.getElementById('cal-book-bal').textContent = `当前账面余额：${formatMoney(curBal)}`;
+          const rawVal = actualInput.value;
+          if (rawVal === '' || !Number.isFinite(parseFloat(rawVal))) {
+            deltaEl.textContent = '差额：输入实际余额后自动计算';
+            deltaEl.style.color = '';
+          } else {
+            const delta = Math.round((parseFloat(rawVal) - curBal) * 100) / 100;
+            deltaEl.textContent = delta === 0
+              ? '差额：¥0.00（与账面一致，不生成记录）'
+              : `将生成校准差额：${delta > 0 ? '+' : '-'}${formatMoneyRaw(Math.abs(delta))}（${delta > 0 ? '调增' : '调减'}）`;
+            deltaEl.style.color = delta > 0 ? 'var(--income)' : (delta < 0 ? 'var(--expense)' : '');
+          }
         };
+        actualInput.value = '';
         updateBook();
         sel.onchange = updateBook;
-        document.getElementById('cal-actual-input').value = '';
+        actualInput.oninput = updateBook;
         document.getElementById('init-bal-backdrop').hidden = false;
       }
 
@@ -6068,22 +6124,23 @@
         document.getElementById('init-bal-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const accId = document.getElementById('cal-acc-select').value;
-          const actual = parseFloat(document.getElementById('cal-actual-input').value);
-          if (!accId || !Number.isFinite(actual)) { showToast('请选择账户并输入实际余额'); return; }
+          const actualBalance = parseFloat(document.getElementById('cal-actual-input').value);
+          if (!accId || !Number.isFinite(actualBalance)) { showToast('请选择账户并输入实际余额'); return; }
           const balances = computeAccountBalances();
-          const book = balances[accId] || 0;
-          const diff = Math.round((actual - book) * 100) / 100;
-          if (Math.abs(diff) < 0.01) {
+          const currentBalance = Math.round((balances[accId] || 0) * 100) / 100;
+          const delta = Math.round((actualBalance - currentBalance) * 100) / 100;
+          if (delta === 0) {
             document.getElementById('init-bal-backdrop').hidden = true;
             showToast('账面与实际余额一致，无需校准');
             return;
           }
           const rec = normalizeRecord({
             id: generateId('cal'),
-            type: diff > 0 ? 'income' : 'expense',
-            amount: Math.abs(diff),
+            type: 'calibration',
+            amount: Math.abs(delta),
+            calibrationDelta: delta,
             category: '余额校准',
-            note: `余额校准（${getAccountName(accId)}：${formatMoneyRaw(book)} → ${formatMoneyRaw(actual)}）`,
+            note: `余额校准（${getAccountName(accId)}：${formatMoneyRaw(currentBalance)} → ${formatMoneyRaw(actualBalance)}）`,
             date: getTodayStr(),
             accountId: accId,
             ledgerId: activeLedgerId(),
@@ -6094,7 +6151,7 @@
           writeJSON(STORAGE_KEY, state.records);
           document.getElementById('init-bal-backdrop').hidden = true;
           switchTab(state.activeTab);
-          showToast(`已生成校准记录（${diff > 0 ? '+' : '-'}${formatMoneyRaw(Math.abs(diff))}）`);
+          showToast(`已生成校准记录（${delta > 0 ? '+' : '-'}${formatMoneyRaw(Math.abs(delta))}）`);
         });
 
         // Budget Modal
@@ -6918,6 +6975,8 @@
           recapDeckEl.innerHTML = recapCards.map((c, idx) => {
             if (c.isCover) {
               return `<div class="recap-card" style="background:${c.theme.bg};" data-rc-idx="${idx}">
+                <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="" onload="const p=this.parentElement;if(p)p.classList.add('has-img');" onerror="this.remove()">
+                <div class="recap-bg-scrim"></div>
                 <svg class="recap-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${c.theme.icon}</svg>
                 <div class="recap-content" style="max-width:92%">
                   <div>
