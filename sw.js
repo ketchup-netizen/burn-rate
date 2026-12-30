@@ -1,6 +1,5 @@
-const CACHE_NAME = 'minimal-ledger-v10';
-const PRECACHE_URLS = ['./', './index.html', './manifest.json', './assets/recap-subscription.webp'];
-
+const CACHE_NAME = 'spendwise-v11';
+const PRECACHE_URLS = ['./', './index.html', './manifest.json', './assets/app-icon.png', './assets/recap-subscription.webp'];
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
