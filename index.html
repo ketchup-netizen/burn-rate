@@ -1452,14 +1452,6 @@
       overflow-y: auto;
     }
 
-    .recap-card.has-img {
-      background: none !important;
-    }
-
-    .recap-card.has-img .recap-watermark {
-      display: none !important;
-    }
-
     .recap-deck.slide-in-right {
       animation: recapSlideRight 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -1520,6 +1512,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: #1C1C1E;
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.18);
       box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
@@ -1539,13 +1532,6 @@
       height: 100%;
       object-fit: cover;
       z-index: 0;
-    }
-
-    .recap-bg-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.32) 60%, rgba(0, 0, 0, 0.18) 100%);
-      z-index: 1;
     }
 
     .recap-watermark {
@@ -1570,6 +1556,7 @@
       justify-content: space-between;
       height: 100%;
       max-width: 78%;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
     }
 
     .recap-cat-tag {
@@ -6974,10 +6961,8 @@
 
           recapDeckEl.innerHTML = recapCards.map((c, idx) => {
             if (c.isCover) {
-              return `<div class="recap-card" style="background:${c.theme.bg};" data-rc-idx="${idx}">
-                <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="" onload="const p=this.parentElement;if(p)p.classList.add('has-img');" onerror="this.remove()">
-                <div class="recap-bg-scrim"></div>
-                <svg class="recap-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${c.theme.icon}</svg>
+              return `<div class="recap-card" data-rc-idx="${idx}">
+                <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="">
                 <div class="recap-content" style="max-width:92%">
                   <div>
                     <div class="recap-cat-tag">${escapeHtml(c.cat)}</div>
@@ -6999,10 +6984,8 @@
                 </div>
               </div>`;
             }
-            return `<div class="recap-card" style="background:${c.theme.bg};" data-rc-idx="${idx}">
-              <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="" onload="const p=this.parentElement;if(p)p.classList.add('has-img');" onerror="this.remove()">
-              <div class="recap-bg-scrim"></div>
-              <svg class="recap-watermark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">${c.theme.icon}</svg>
+            return `<div class="recap-card" data-rc-idx="${idx}">
+              <img class="recap-bg-img" src="./assets/recap-${c.theme.key}.webp" alt="">
               <div class="recap-content" style="max-width:90%">
                 <div>
                   <div class="recap-cat-tag">${escapeHtml(c.cat)} · ${c.count} 笔</div>
@@ -7017,11 +7000,36 @@
             </div>`;
           }).join('');
 
-          recapDeckEl.querySelectorAll('.recap-card').forEach((card) => card.addEventListener('click', () => {
-            if (performance.now() < recapSuppressClickUntil) return;
-            state.recapExpanded = !state.recapExpanded;
-            applyRecapLayout(true, 'ease');
-          }));
+          recapDeckEl.querySelectorAll('.recap-card').forEach((card) => {
+            const idx = Number(card.dataset.rcIdx);
+            const c = recapCards[idx];
+            const img = card.querySelector('.recap-bg-img');
+            const applyFallback = () => {
+              if (!c || card.dataset.fbApplied) return;
+              card.dataset.fbApplied = '1';
+              if (img) img.remove();
+              card.style.background = c.theme.bg;
+              const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+              svg.setAttribute('class', 'recap-watermark');
+              svg.setAttribute('viewBox', '0 0 24 24');
+              svg.setAttribute('fill', 'none');
+              svg.setAttribute('stroke', 'currentColor');
+              svg.setAttribute('stroke-width', '1.4');
+              svg.setAttribute('stroke-linecap', 'round');
+              svg.setAttribute('stroke-linejoin', 'round');
+              svg.innerHTML = c.theme.icon;
+              card.insertBefore(svg, card.firstChild);
+            };
+            if (img) {
+              img.addEventListener('error', applyFallback, { once: true });
+              if (img.complete && img.naturalWidth === 0) applyFallback();
+            }
+            card.addEventListener('click', () => {
+              if (performance.now() < recapSuppressClickUntil) return;
+              state.recapExpanded = !state.recapExpanded;
+              applyRecapLayout(true, 'ease');
+            });
+          });
 
           applyRecapLayout(false, 'ease');
           if (slideDir) {

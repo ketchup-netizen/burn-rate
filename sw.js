@@ -1,5 +1,18 @@
-const CACHE_NAME = 'minimal-ledger-v12';
-const PRECACHE_URLS = ['./', './index.html', './manifest.json', './assets/recap-subscription.webp', './assets/recap-cover.webp'];
+const CACHE_NAME = 'minimal-ledger-v13';
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './manifest.json',
+  './assets/app-icon.png',
+  './assets/recap-cover.webp',
+  './assets/recap-dining.webp',
+  './assets/recap-transport.webp',
+  './assets/recap-shopping.webp',
+  './assets/recap-entertainment.webp',
+  './assets/recap-housing.webp',
+  './assets/recap-medical.webp',
+  './assets/recap-subscription.webp'
+];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
