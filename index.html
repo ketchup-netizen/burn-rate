@@ -1452,6 +1452,52 @@
       overflow-y: auto;
     }
 
+    .signed-input-wrap {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .signed-input-wrap .field-input {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .sign-toggle {
+      display: flex;
+      flex-shrink: 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .sign-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 0 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .sign-toggle-btn.active-neg {
+      background: var(--expense);
+      color: #ffffff;
+    }
+
+    .sign-toggle-btn.active-pos {
+      background: var(--income);
+      color: #ffffff;
+    }
+
     .recap-deck.slide-in-right {
       animation: recapSlideRight 280ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -2567,8 +2613,14 @@
           <div class="muted" id="cal-delta-preview" style="font-size:12px">差额：输入实际余额后自动计算</div>
         </div>
         <div class="field-block">
-          <label class="field-label" for="cal-actual-input">账户当前实际余额（元）</label>
-          <input type="number" class="field-input" id="cal-actual-input" inputmode="decimal" step="0.01" placeholder="输入实际看到的余额" required>
+          <label class="field-label" for="cal-actual-input" id="cal-actual-label">账户当前实际余额（元）</label>
+          <div class="signed-input-wrap">
+            <div class="sign-toggle" role="group" aria-label="正负切换">
+              <button type="button" class="sign-toggle-btn" id="cal-sign-neg">- 欠款</button>
+              <button type="button" class="sign-toggle-btn" id="cal-sign-pos">+ 余额</button>
+            </div>
+            <input type="text" class="field-input" id="cal-actual-input" inputmode="decimal" autocomplete="off" placeholder="输入实际看到的余额" required>
+          </div>
         </div>
         <div class="muted" style="margin-bottom:6px">请先补记完所有漏记的账单，再输入当前实际余额进行校准</div>
         <div class="muted" style="margin-bottom:12px">提交后将自动生成一笔「余额校准」差额记录；该记录仅参与账户余额计算，不计入月度收支统计和复盘。</div>
@@ -2637,7 +2689,14 @@
         </div>
         <div class="field-block">
           <label class="field-label" for="acc-init" id="acc-init-label">初始余额（元）</label>
-          <input type="number" class="field-input" id="acc-init" inputmode="decimal" step="0.01" placeholder="0.00">
+          <div class="signed-input-wrap">
+            <div class="sign-toggle" role="group" aria-label="正负切换">
+              <button type="button" class="sign-toggle-btn" id="acc-sign-neg">- 负债</button>
+              <button type="button" class="sign-toggle-btn" id="acc-sign-pos">+ 余额</button>
+            </div>
+            <input type="text" class="field-input" id="acc-init" inputmode="decimal" autocomplete="off" placeholder="0.00">
+          </div>
+          <div class="muted" id="acc-init-preview" style="font-size:12px;margin-top:4px"></div>
         </div>
         <div id="acc-credit-fields" hidden>
           <div class="field-row tri">
@@ -5434,32 +5493,131 @@
         document.getElementById('tag-backdrop').hidden = false;
       }
 
-      function openInitBalModal(preselectAccId) {
+      let accInitSign = 1;
+      let calSign = 1;
+
+      function parseSignedAmount(rawStr, sign) {
+        const cleaned = String(rawStr == null ? '' : rawStr)
+          .trim()
+          .replace(/[\s,]/g, '')
+          .replace(/－/g, '-')
+          .replace(/＋/g, '+');
+        if (!cleaned) return { empty: true, valid: true, value: 0, detectedSign: null };
+        let detectedSign = null;
+        let numPart = cleaned;
+        if (cleaned.startsWith('-')) {
+          detectedSign = -1;
+          numPart = cleaned.slice(1);
+        } else if (cleaned.startsWith('+')) {
+          detectedSign = 1;
+          numPart = cleaned.slice(1);
+        }
+        if (!/^\d+(\.\d*)?$|^\.\d+$/.test(numPart)) {
+          return { empty: false, valid: false, value: 0, detectedSign };
+        }
+        const n = parseFloat(numPart);
+        if (!Number.isFinite(n)) {
+          return { empty: false, valid: false, value: 0, detectedSign };
+        }
+        const appliedSign = detectedSign !== null ? detectedSign : (sign < 0 ? -1 : 1);
+        const rounded = Math.round(n * 100) / 100;
+        const val = rounded === 0 ? 0 : appliedSign * rounded;
+        return { empty: false, valid: true, value: val, detectedSign };
+      }
+
+      function syncAccInitUI(forceDefaultSign) {
+        const isCredit = document.getElementById('acc-type').value === 'credit';
+        document.getElementById('acc-credit-fields').hidden = !isCredit;
+        document.getElementById('acc-init-label').textContent = isCredit ? '初始欠款 / 余额（元）' : '初始余额（元）';
+        const input = document.getElementById('acc-init');
+        input.placeholder = isCredit ? '如 1500（默认记为欠款）' : '0.00';
+        const negBtn = document.getElementById('acc-sign-neg');
+        const posBtn = document.getElementById('acc-sign-pos');
+        negBtn.textContent = isCredit ? '- 欠款' : '- 负债';
+        posBtn.textContent = isCredit ? '+ 溢缴' : '+ 余额';
+        if (forceDefaultSign) accInitSign = isCredit ? -1 : 1;
+        negBtn.classList.toggle('active-neg', accInitSign < 0);
+        posBtn.classList.toggle('active-pos', accInitSign >= 0);
+        const preview = document.getElementById('acc-init-preview');
+        if (!preview) return;
+        const parsed = parseSignedAmount(input.value, accInitSign);
+        if (parsed.empty) {
+          preview.textContent = isCredit ? '提示：输入正数金额即可，左侧默认已选「- 欠款」' : '实际将保存为：¥0.00';
+          preview.style.color = '';
+        } else if (!parsed.valid) {
+          preview.textContent = '请输入有效数字（如 1500 或 1500.50）';
+          preview.style.color = 'var(--expense)';
+        } else if (parsed.value < 0) {
+          preview.textContent = `实际将保存为：-${formatMoneyRaw(Math.abs(parsed.value))}（${isCredit ? '信用卡欠款' : '负债'}）`;
+          preview.style.color = 'var(--expense)';
+        } else if (parsed.value > 0) {
+          preview.textContent = `实际将保存为：+${formatMoneyRaw(parsed.value)}（${isCredit ? '溢缴款/可用正额' : '可用余额'}）`;
+          preview.style.color = 'var(--income)';
+        } else {
+          preview.textContent = '实际将保存为：¥0.00';
+          preview.style.color = '';
+        }
+      }
+
+      function syncCalUI(forceDefaultSign) {
         const sel = document.getElementById('cal-acc-select');
         const actualInput = document.getElementById('cal-actual-input');
         const deltaEl = document.getElementById('cal-delta-preview');
-        fillAccountSelect(sel, preselectAccId || (state.accounts[0] && state.accounts[0].id), false);
+        const labelEl = document.getElementById('cal-actual-label');
+        const negBtn = document.getElementById('cal-sign-neg');
+        const posBtn = document.getElementById('cal-sign-pos');
         const balances = computeAccountBalances();
-        const updateBook = () => {
-          const id = sel.value;
-          const curBal = balances[id] || 0;
-          document.getElementById('cal-book-bal').textContent = `当前账面余额：${formatMoney(curBal)}`;
-          const rawVal = actualInput.value;
-          if (rawVal === '' || !Number.isFinite(parseFloat(rawVal))) {
-            deltaEl.textContent = '差额：输入实际余额后自动计算';
-            deltaEl.style.color = '';
-          } else {
-            const delta = Math.round((parseFloat(rawVal) - curBal) * 100) / 100;
-            deltaEl.textContent = delta === 0
-              ? '差额：¥0.00（与账面一致，不生成记录）'
-              : `将生成校准差额：${delta > 0 ? '+' : '-'}${formatMoneyRaw(Math.abs(delta))}（${delta > 0 ? '调增' : '调减'}）`;
-            deltaEl.style.color = delta > 0 ? 'var(--income)' : (delta < 0 ? 'var(--expense)' : '');
-          }
-        };
+        const id = sel.value;
+        const acc = getAccountById(id);
+        const isCredit = Boolean(acc && acc.type === 'credit');
+        const curBal = balances[id] || 0;
+        document.getElementById('cal-book-bal').textContent = `当前账面余额：${formatMoney(curBal)}`;
+        if (labelEl) labelEl.textContent = isCredit ? '当前实际欠款 / 余额（元）' : '账户当前实际余额（元）';
+        actualInput.placeholder = isCredit ? '如 1500（默认记为欠款）' : '输入实际看到的余额';
+        negBtn.textContent = isCredit ? '- 欠款' : '- 负债';
+        posBtn.textContent = isCredit ? '+ 溢缴' : '+ 余额';
+        if (forceDefaultSign) calSign = isCredit ? -1 : (curBal < 0 ? -1 : 1);
+        negBtn.classList.toggle('active-neg', calSign < 0);
+        posBtn.classList.toggle('active-pos', calSign >= 0);
+        const parsed = parseSignedAmount(actualInput.value, calSign);
+        if (parsed.empty) {
+          deltaEl.textContent = '差额：输入实际余额后自动计算';
+          deltaEl.style.color = '';
+        } else if (!parsed.valid) {
+          deltaEl.textContent = '请输入有效数字（如 1500 或 1500.50）';
+          deltaEl.style.color = 'var(--expense)';
+        } else {
+          const actualVal = parsed.value;
+          const delta = Math.round((actualVal - curBal) * 100) / 100;
+          const actualText = actualVal < 0
+            ? `-${formatMoneyRaw(Math.abs(actualVal))}`
+            : formatMoneyRaw(actualVal);
+          deltaEl.textContent = delta === 0
+            ? `实际 ${actualText} · 差额：¥0.00（与账面一致，不生成记录）`
+            : `实际 ${actualText} · 将生成校准差额：${delta > 0 ? '+' : '-'}${formatMoneyRaw(Math.abs(delta))}（${delta > 0 ? '调增' : '调减'}）`;
+          deltaEl.style.color = delta > 0 ? 'var(--income)' : (delta < 0 ? 'var(--expense)' : '');
+        }
+      }
+
+      function openInitBalModal(preselectAccId) {
+        const sel = document.getElementById('cal-acc-select');
+        const actualInput = document.getElementById('cal-actual-input');
+        fillAccountSelect(sel, preselectAccId || (state.accounts[0] && state.accounts[0].id), false);
         actualInput.value = '';
-        updateBook();
-        sel.onchange = updateBook;
-        actualInput.oninput = updateBook;
+        syncCalUI(true);
+        sel.onchange = () => syncCalUI(true);
+        actualInput.oninput = () => {
+          const raw = actualInput.value;
+          const first = raw.trim().charAt(0);
+          if (first === '-' || first === '－') {
+            calSign = -1;
+            actualInput.value = raw.trim().slice(1);
+          } else if (first === '+' || first === '＋') {
+            calSign = 1;
+            actualInput.value = raw.trim().slice(1);
+          }
+          syncCalUI(false);
+        };
         document.getElementById('init-bal-backdrop').hidden = false;
       }
 
@@ -5482,13 +5640,17 @@
         document.getElementById('account-modal-title').textContent = acc ? '编辑账户' : '添加账户';
         document.getElementById('acc-name').value = acc ? acc.name : '';
         document.getElementById('acc-type').value = acc ? acc.type : 'debit';
-        document.getElementById('acc-init').value = acc ? String(acc.initialBalance) : '';
+        if (acc) {
+          const bal = Number(acc.initialBalance) || 0;
+          accInitSign = bal < 0 ? -1 : (bal > 0 ? 1 : (acc.type === 'credit' ? -1 : 1));
+          document.getElementById('acc-init').value = bal === 0 ? '' : String(Math.abs(bal));
+        } else {
+          document.getElementById('acc-init').value = '';
+        }
         document.getElementById('acc-limit').value = acc && acc.limit ? String(acc.limit) : '';
         document.getElementById('acc-bill-day').value = acc && acc.billingDay ? String(acc.billingDay) : '5';
         document.getElementById('acc-due-day').value = acc && acc.dueDay ? String(acc.dueDay) : '25';
-        const isCredit = document.getElementById('acc-type').value === 'credit';
-        document.getElementById('acc-credit-fields').hidden = !isCredit;
-        document.getElementById('acc-init-label').textContent = isCredit ? '初始余额（欠款填负数，如 -1500）' : '初始余额（元）';
+        syncAccInitUI(!acc);
         document.getElementById('account-backdrop').hidden = false;
       }
 
@@ -6108,11 +6270,14 @@
         document.getElementById('init-bal-close').addEventListener('click', () => { document.getElementById('init-bal-backdrop').hidden = true; });
         document.getElementById('init-bal-clear').addEventListener('click', () => { document.getElementById('init-bal-backdrop').hidden = true; });
         document.getElementById('init-bal-backdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.hidden = true; });
+        document.getElementById('cal-sign-neg').addEventListener('click', () => { calSign = -1; syncCalUI(false); });
+        document.getElementById('cal-sign-pos').addEventListener('click', () => { calSign = 1; syncCalUI(false); });
         document.getElementById('init-bal-form').addEventListener('submit', (e) => {
           e.preventDefault();
           const accId = document.getElementById('cal-acc-select').value;
-          const actualBalance = parseFloat(document.getElementById('cal-actual-input').value);
-          if (!accId || !Number.isFinite(actualBalance)) { showToast('请选择账户并输入实际余额'); return; }
+          const parsedActual = parseSignedAmount(document.getElementById('cal-actual-input').value, calSign);
+          if (!accId || parsedActual.empty || !parsedActual.valid) { showToast('请选择账户并输入有效的实际余额'); return; }
+          const actualBalance = parsedActual.value;
           const balances = computeAccountBalances();
           const currentBalance = Math.round((balances[accId] || 0) * 100) / 100;
           const delta = Math.round((actualBalance - currentBalance) * 100) / 100;
@@ -6168,22 +6333,42 @@
         document.getElementById('account-close').addEventListener('click', () => { document.getElementById('account-backdrop').hidden = true; });
         document.getElementById('account-cancel').addEventListener('click', () => { document.getElementById('account-backdrop').hidden = true; });
         document.getElementById('account-backdrop').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.hidden = true; });
-        document.getElementById('acc-type').addEventListener('change', (e) => {
-          const isC = e.target.value === 'credit';
-          document.getElementById('acc-credit-fields').hidden = !isC;
-          document.getElementById('acc-init-label').textContent = isC ? '初始余额（欠款填负数，如 -1500）' : '初始余额（元）';
+        document.getElementById('acc-type').addEventListener('change', () => {
+          syncAccInitUI(true);
+        });
+        document.getElementById('acc-sign-neg').addEventListener('click', () => {
+          accInitSign = -1;
+          syncAccInitUI(false);
+        });
+        document.getElementById('acc-sign-pos').addEventListener('click', () => {
+          accInitSign = 1;
+          syncAccInitUI(false);
+        });
+        document.getElementById('acc-init').addEventListener('input', (e) => {
+          const raw = e.target.value;
+          const first = raw.trim().charAt(0);
+          if (first === '-' || first === '－') {
+            accInitSign = -1;
+            e.target.value = raw.trim().slice(1);
+          } else if (first === '+' || first === '＋') {
+            accInitSign = 1;
+            e.target.value = raw.trim().slice(1);
+          }
+          syncAccInitUI(false);
         });
         document.getElementById('account-form').addEventListener('submit', (e) => {
           e.preventDefault();
           if (!state.editingAccountId && state.accounts.length >= 15) { showToast('最多支持 15 个账户'); return; }
           const name = document.getElementById('acc-name').value.trim();
           if (!name) { showToast('请输入账户名称'); return; }
+          const parsedInit = parseSignedAmount(document.getElementById('acc-init').value, accInitSign);
+          if (!parsedInit.valid) { showToast('请输入有效的初始余额'); return; }
           const type = document.getElementById('acc-type').value;
           const accObj = {
             id: state.editingAccountId || generateId('acc'),
             name,
             type,
-            initialBalance: Math.round((parseFloat(document.getElementById('acc-init').value) || 0) * 100) / 100
+            initialBalance: parsedInit.value
           };
           if (type === 'credit') {
             accObj.limit = Math.max(0, parseFloat(document.getElementById('acc-limit').value) || 0);

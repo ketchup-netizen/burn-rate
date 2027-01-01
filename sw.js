@@ -1,4 +1,4 @@
-const CACHE_NAME = 'minimal-ledger-v13';
+const CACHE_NAME = 'minimal-ledger-v14';
 const PRECACHE_URLS = [
   './',
   './index.html',
