@@ -2356,7 +2356,7 @@
 
     <div class="footer-wrap">
       <div style="margin-top: 6px; opacity: 0.7; font-size: 12px; text-align: center;">Designed by Blueboy · Powered by Gemini</div>
-      <div style="margin-top: 4px; opacity: 0.5; font-size: 11px; text-align: center;">© 2026 · v1.2.1</div>
+      <div id="app-version-footer" style="margin-top: 4px; opacity: 0.5; font-size: 11px; text-align: center; cursor: pointer;" title="点击查看更新日志">© 2026 · v1.2.2</div>
     </div>
   </div>
 
@@ -3031,6 +3031,18 @@
     </div>
   </div>
 
+  <!-- What's New / Release Notes Modal -->
+  <div class="modal-backdrop" id="whats-new-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="whats-new-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="modal-title" id="whats-new-title">更新日志</h3>
+        <button type="button" class="mini-btn" id="whats-new-close">×</button>
+      </div>
+      <ul id="whats-new-list" style="margin:6px 0 16px;padding-left:18px;font-size:13.5px;line-height:1.65;color:var(--text-primary);display:flex;flex-direction:column;gap:6px"></ul>
+      <button type="button" class="submit-btn" id="whats-new-ok" style="width:100%">知道了</button>
+    </div>
+  </div>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
   <script>
     (function () {
@@ -3038,6 +3050,16 @@
 
       /* ---------- Storage Keys ---------- */
       const STORAGE_KEY = 'minimal_ledger_records_v1';
+      const APP_VERSION = 'v1.2.2';
+      const LAST_SEEN_VERSION_KEY = 'minimal_ledger_last_seen_version_v1';
+      const RELEASE_NOTES = {
+        version: APP_VERSION,
+        items: [
+          '新增版本更新弹窗：每次版本升级后自动提示本次更新要点',
+          '修复手机端信用卡初始余额与余额校准无法输入负号的问题（支持一键切换「- 欠款 / + 溢缴」）',
+          '优化复盘卡片视觉：毛玻璃背景图不再叠加 CSS 遮罩'
+        ]
+      };
       const THEME_KEY = 'minimal_ledger_theme_v1';
       const SALARY_KEY = 'minimal_ledger_salary_v1';
       const CATEGORIES_KEY = 'minimal_ledger_categories_v1';
@@ -7490,6 +7512,40 @@
         if (state.privacy.pinEnabled && state.privacy.pinHash) {
           document.getElementById('pin-lock-overlay').hidden = false;
         }
+        // What's New / Release Notes Modal
+        const openWhatsNewModal = () => {
+          const titleEl = document.getElementById('whats-new-title');
+          const listEl = document.getElementById('whats-new-list');
+          const backdropEl = document.getElementById('whats-new-backdrop');
+          if (!titleEl || !listEl || !backdropEl) return;
+          titleEl.textContent = `已更新至 ${RELEASE_NOTES.version}`;
+          listEl.innerHTML = RELEASE_NOTES.items.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+          backdropEl.hidden = false;
+        };
+        const dismissWhatsNewModal = () => {
+          localStorage.setItem(LAST_SEEN_VERSION_KEY, APP_VERSION);
+          const backdropEl = document.getElementById('whats-new-backdrop');
+          if (backdropEl) backdropEl.hidden = true;
+        };
+        const checkShowWhatsNew = () => {
+          if (localStorage.getItem(LAST_SEEN_VERSION_KEY) === APP_VERSION) return;
+          if (!localStorage.getItem(TOUR_KEY) && !localStorage.getItem(STORAGE_KEY)) {
+            localStorage.setItem(LAST_SEEN_VERSION_KEY, APP_VERSION);
+            return;
+          }
+          const pinOverlay = document.getElementById('pin-lock-overlay');
+          const tourOverlay = document.getElementById('tour-overlay');
+          if ((pinOverlay && !pinOverlay.hidden) || (tourOverlay && !tourOverlay.hidden)) return;
+          openWhatsNewModal();
+        };
+        document.getElementById('whats-new-close').addEventListener('click', dismissWhatsNewModal);
+        document.getElementById('whats-new-ok').addEventListener('click', dismissWhatsNewModal);
+        document.getElementById('whats-new-backdrop').addEventListener('click', (e) => {
+          if (e.target === e.currentTarget) dismissWhatsNewModal();
+        });
+        const versionFooterEl = document.getElementById('app-version-footer');
+        if (versionFooterEl) versionFooterEl.addEventListener('click', openWhatsNewModal);
+
         document.getElementById('pin-pad').querySelectorAll('[data-pk]').forEach((btn) => btn.addEventListener('click', () => {
           const k = btn.dataset.pk;
           if (k === 'C') state.pinBuffer = '';
@@ -7501,6 +7557,7 @@
               document.getElementById('pin-lock-overlay').hidden = true;
               state.pinBuffer = '';
               updatePinDots();
+              checkShowWhatsNew();
             } else {
               document.getElementById('pin-error-msg').textContent = '密码错误，请重试';
               state.pinBuffer = '';
@@ -7534,6 +7591,7 @@
         const finishTour = () => {
           localStorage.setItem(TOUR_KEY, '1');
           document.getElementById('tour-overlay').hidden = true;
+          checkShowWhatsNew();
         };
         document.getElementById('tour-skip').addEventListener('click', finishTour);
         document.getElementById('tour-next').addEventListener('click', () => {
@@ -7544,6 +7602,7 @@
           renderTourStep();
           document.getElementById('tour-overlay').hidden = false;
         }
+        checkShowWhatsNew();
 
         // Prevent iOS Safari pinch-zoom and rapid double-tap zoom
         document.addEventListener('gesturestart', (e) => { e.preventDefault(); });
